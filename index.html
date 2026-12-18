@@ -130,7 +130,6 @@ textarea.inp{resize:vertical;min-height:80px}
 .cdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .cd{overflow:hidden}
 .cd .em{font-size:30px}
-.cd .stripe{position:absolute;left:0;top:0;bottom:0;width:6px}
 /* Sheet */
 .ov{position:fixed;inset:0;background:rgba(15,30,25,.35);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px;animation:fade .15s}
 .sheet{background:#fff;border-radius:22px;width:min(480px,100%);max-height:90vh;overflow-y:auto;padding:20px 22px 22px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
@@ -154,6 +153,29 @@ textarea.inp{resize:vertical;min-height:80px}
 .soonpage{max-width:620px}
 .soonpage ul{margin:8px 0 0;padding-left:20px;color:var(--ink2)}
 .soonpage li{margin:4px 0}
+.schoolTop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.subgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.subj{overflow:hidden;padding-left:22px}.subj .stripe,.cd .stripe{position:absolute;left:0;top:0;bottom:0;width:6px}
+.addsub{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--ink3);border:2px dashed #d3ddd9;box-shadow:none;background:transparent;min-height:170px}
+.addsub:hover{color:var(--acc);border-color:var(--accMid)}
+.glist{display:flex;flex-wrap:wrap;gap:6px}
+.gchip{display:inline-grid;place-items:center;min-width:34px;height:30px;padding:0 8px;border-radius:9px;border:1.5px solid var(--line);font-weight:700;font-size:14px;background:#fff}
+.gchip.big{border-width:2.5px;background:#f6faf9}
+.finTop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;align-items:start}
+.finRows{margin-top:12px;display:grid;gap:4px;font-size:14px}.finRows div{display:flex;justify-content:space-between}.finRows span{color:var(--ink2)}
+.txrow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 4px;border-bottom:1px solid #eef2f1;border-radius:0}
+.txrow:last-child{border-bottom:0}.txrow:hover{background:#f6faf9}
+.txrow .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none}
+.catpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}
+.catpick button{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:11px;border:1.5px solid var(--line);font-size:13px;font-weight:600;text-align:left}
+.catpick button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
+.seg{flex-wrap:wrap}
+@media (max-width:900px){ .schoolTop{grid-template-columns:minmax(0,1fr)} .schoolTop>.card{grid-column:auto!important} }
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.area{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;min-height:130px}
+.area .aic{width:44px;height:44px;border-radius:13px;background:var(--accSoft);color:var(--acc);display:grid;place-items:center;margin-bottom:4px}
+.area .aic svg{width:24px;height:24px}.area b{font-size:16px}.area .muted{font-size:12.5px}
+.area:hover{box-shadow:0 0 0 2px var(--accMid),var(--sh)}.area.soonA{opacity:.55}
 /* Responsive */
 @media (max-width:1180px){ .dash{grid-template-columns:repeat(3,minmax(0,1fr))} .w.s4{grid-column:span 3} }
 @media (max-width:900px){
@@ -169,6 +191,8 @@ textarea.inp{resize:vertical;min-height:80px}
   .top{padding-top:env(safe-area-inset-top)}
 }
 @media (max-width:560px){
+  .top{flex-wrap:wrap} .top .grow{display:none}
+  .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
   .dash{grid-template-columns:minmax(0,1fr)}
   .w.s1,.w.s2,.w.s3,.w.s4{grid-column:span 1}
   .hero .clock{font-size:46px}
@@ -189,7 +213,7 @@ textarea.inp{resize:vertical;min-height:80px}
    Daten: localStorage „kompass_v1“ + GitHub-Sicherung (kompass-daten.json)
    Formkurve: wird nur gelesen (formkurve-daten.json im Repo formkurve-daten)
    ===================================================================== */
-const VERSION='1.0 · Etappe 1';
+const VERSION='2.0 · Etappe 2';
 const KEY='kompass_v1', SYNC_KEY='kompass_sync', FK_CACHE='kompass_fk_cache', DATA_PATH='kompass-daten.json';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -261,39 +285,57 @@ const WTYPES={
  fk_week:{n:'Formkurve Woche',d:'Trainingstage dieser Woche als Balken',span:2},
  fk_event:{n:'Wettkampf (Formkurve)',d:'Nächster Wettkampf aus Formkurve',span:1},
  apps:{n:'Weitere Apps',d:'Schnellstart deiner Apps',span:2},
- note:{n:'Schnellnotiz',d:'Freier Notizzettel',span:1}
+ note:{n:'Schnellnotiz',d:'Freier Notizzettel',span:1},
+ schule:{n:'Schule',d:'Gesamtschnitt, Fächer, offene Lern-Notizen',span:1},
+ lernen:{n:'Lern-Notizen',d:'Was du bald lernen willst, zum Abhaken',span:1},
+ finanzen:{n:'Finanzen',d:'Was diesen Monat übrig ist + Ausgaben nach Kategorie',span:1},
+ budget:{n:'Budgets',d:'Budget je Kategorie mit Balken',span:1},
+ faellig:{n:'Bald abgebucht',d:'Anstehende Abbuchungen und Merker',span:1}
 };
+const DEFAULT_SUBJECTS=[['f_ema','Elektrische Maschinen und Antriebe','#185fa5'],['f_robo','Robotertechnik','#7c3aed']];
+const DEFAULT_CATS=[['k_leb','Lebensmittel','🛒','#4d7c0f',0,0],['k_ess','Essen gehen','🍕','#c2410c',0,0],['k_frei','Freizeit','🎉','#be185d',0,0],
+ ['k_sport','Sport','🏋️','#0f6e56',0,0],['k_kleid','Kleidung','👕','#7c3aed',0,0],['k_mob','Mobilität','🚗','#185fa5',0,0],
+ ['k_wohn','Wohnen','🏠','#b7791f',0,1],['k_abo','Abos & Handy','📱','#0e7490',0,1],['k_vers','Versicherungen','🛡️','#475569',0,1],['k_sonst','Sonstiges','📦','#64748b',0,0]];
 function defaults(){
-  const t=Date.now();
-  return {v:1,mod:0,
+  const t=0; // Standardwerte gelten als „uralt“, damit beim ersten Abgleich die gesicherten Daten gewinnen
+  return {v:2,mod:0,
     settings:{name:'Julian',motto:'Schritt für Schritt zum Techniker.',u:t},
     dash:[{id:'w1',type:'clock',span:2},{id:'w2',type:'countdown',span:1,opt:{}},{id:'w3',type:'fk_today',span:1},
           {id:'w4',type:'today',span:1},{id:'w5',type:'week',span:1},{id:'w6',type:'fk_week',span:2},
+          {id:'w9',type:'schule',span:1},{id:'w10',type:'finanzen',span:1},{id:'w11',type:'faellig',span:1},
           {id:'w7',type:'apps',span:3},{id:'w8',type:'note',span:1}],
     dashU:t,
-    tasks:[], countdowns:[{id:uid(),name:'Abschlussprüfung Techniker',date:'2027-07-01',emoji:'🎓',color:'#0f6e56',u:t}],
+    tasks:[], countdowns:[{id:'cd_abschluss',name:'Abschlussprüfung Techniker',date:'2027-07-01',emoji:'🎓',color:'#0f6e56',u:t,def:1}],
     apps:DEFAULT_APPS.map(([name,icon,url,color,desc],i)=>({id:'app'+i,name,icon,url,color,desc,ord:i,u:t})),
-    note:{text:'',u:t}};
+    note:{text:'',u:t},
+    subjects:DEFAULT_SUBJECTS.map(([id,name,color],i)=>({id,name,color,ord:i,u:t,def:1})), grades:[], learn:[],
+    cats:DEFAULT_CATS.map(([id,name,icon,color,budget,fix],i)=>({id,name,icon,color,budget,fix,ord:i,u:t,def:1})),
+    fixed:[], tx:[], pending:[]};
 }
 let D;
 function load(){
   let raw=null; try{ raw=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
   D=raw?Object.assign(defaults(),raw):defaults();
   D.settings=Object.assign(defaults().settings,D.settings||{});
+  if(raw&&(raw.v||1)<2){ // Etappe 2: neue Kacheln einmalig aufs Dashboard
+    let at=Math.max(0,D.dash.findIndex(w=>w.type==="apps"));
+    for(const [id,type] of [['w9','schule'],['w10','finanzen'],['w11','faellig']]) if(!D.dash.some(w=>w.type===type)) D.dash.splice(at++,0,{id,type,span:1});
+    D.v=2; D.dashU=Date.now(); try{ localStorage.setItem(KEY,JSON.stringify(D)); }catch(e){}
+  }
 }
 function save(silent){
   D.mod=Date.now();
   try{ localStorage.setItem(KEY,JSON.stringify(D)); }catch(e){ toast('Speichern auf diesem Gerät fehlgeschlagen'); }
   syncSchedule();
 }
-const touch=o=>{o.u=Date.now();return o;};
+const touch=o=>{o.u=Date.now();delete o.def;return o;};
 
 /* ---------- UI-Zustand ---------- */
 const ui={view:'start',editing:false};
 const NAV=[
  ['start','Start','home'],['planer','Tagesplaner','plan'],['countdowns','Countdowns','cd'],['apps','Weitere Apps','apps'],
  ['-','Bereiche'],
- ['schule','Schule','school',1],['finanzen','Finanzen','money',1],['schlaf','Schlaf','sleep',1],['kueche','Küche','food',1],['buecher','Bücher','book',1],['reise','Reiseatlas','travel',1],
+ ['schule','Schule','school'],['finanzen','Finanzen','money'],['schlaf','Schlaf','sleep',1],['kueche','Küche','food',1],['buecher','Bücher','book',1],['reise','Reiseatlas','travel',1],
  ['-'],
  ['einstellungen','Einstellungen','gear']
 ];
@@ -302,8 +344,8 @@ function renderNav(){
     NAV.map(n=>n[0]==='-'?(n[1]?`<div class="navlbl">${n[1]}</div>`:'<div class="navsep"></div>'):
       `<button class="nav ${ui.view===n[0]?'on':''}" data-go="${n[0]}">${I(n[2])}${n[1]}${n[3]?'<span class="soon">bald</span>':''}</button>`).join('')+
     `<div class="sideFoot"><button class="cloud" id="cloudBtn" data-go="einstellungen">${cloudDot()}</button></div>`;
-  const bn=[['start','Start','home'],['planer','Planer','plan'],['countdowns','Countdown','cd'],['apps','Apps','apps'],['mehr','Mehr','gear']];
-  $('#bottom').innerHTML=bn.map(n=>`<button class="${ui.view===n[0]||(n[0]==='mehr'&&!['start','planer','countdowns','apps'].includes(ui.view))?'on':''}" data-go="${n[0]}">${I(n[2])}${n[1]}</button>`).join('');
+  const bn=[['start','Start','home'],['planer','Planer','plan'],['schule','Schule','school'],['finanzen','Finanzen','money'],['mehr','Mehr','apps']];
+  $('#bottom').innerHTML=bn.map(n=>`<button class="${ui.view===n[0]||(n[0]==='mehr'&&!['start','planer','schule','finanzen'].includes(ui.view))?'on':''}" data-go="${n[0]}">${I(n[2])}${n[1]}</button>`).join('');
 }
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]'); if(!g) return;
@@ -314,7 +356,7 @@ function go(v){ ui.view=v; ui.editing=false; render(); window.scrollTo(0,0); }
 function render(){
   renderNav();
   const v=$('#view');
-  const map={start:viewStart,planer:viewPlaner,countdowns:viewCountdowns,apps:viewApps,einstellungen:viewSettings,mehr:viewMehr};
+  const map={start:viewStart,planer:viewPlaner,countdowns:viewCountdowns,apps:viewApps,einstellungen:viewSettings,mehr:viewMehr,schule:viewSchule,finanzen:viewFinanzen};
   (map[ui.view]||viewSoon)(v);
 }
 function topbar(title,sub,right=''){ return `<div class="top"><div><h1>${title}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div><div class="grow"></div>${right}</div>`; }
@@ -394,6 +436,17 @@ const WB={
    const d=diffDays(today(),e.date);
    return wh('Wettkampf')+`<div style="font-size:26px">🏁</div><div class="row" style="align-items:baseline;gap:6px"><span class="cdnum">${d}</span><b>${d===1?'Tag':'Tage'}</b></div><div style="font-weight:650">${esc(e.name||e.type)}</div><div class="muted" style="font-size:13px">${fmtLong(e.date)}${e.km?` · ${String(e.km).replace('.',',')} km`:''}</div>`; },
  apps(){ return wh('Weitere Apps','apps','Verwalten')+`<div class="appgrid">${sortedApps().map(appTile).join('')}</div>`; },
+ schule(){ const tot=totalAvg(), ol=openLearn();
+   return wh('Schule','schule')+`<div class="row" style="align-items:baseline;gap:8px"><span class="cdnum" style="color:${gradeColor(tot)}">${fmtG(tot)}</span><span class="muted" style="font-size:13px">Gesamtschnitt</span></div>
+   <div style="margin-top:8px">${sortedSubjects().filter(s=>subjectAvg(s.id)!=null).slice(0,4).map(s=>`<div class="row" style="font-size:13px;padding:2px 0"><i class="dot" style="background:${s.color}"></i><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.name)}</span><b style="color:${gradeColor(subjectAvg(s.id))}">${fmtG(subjectAvg(s.id))}</b></div>`).join('')}</div>
+   ${ol.length?`<div class="muted" style="font-size:12.5px;margin-top:8px;border-top:1px solid #eef2f1;padding-top:8px">Bald lernen: <b style="color:var(--ink)">${esc(ol[0].text)}</b>${ol.length>1?` + ${ol.length-1} weitere`:''}</div>`:''}`; },
+ lernen(){ const ol=openLearn(); return wh(`Lern-Notizen · ${ol.length} offen`,'schule')+(ol.length?ol.slice(0,6).map(learnHtml).join(''):'<div class="empty">Nichts offen.</div>')+`<div class="add"><input placeholder="+ Lern-Notiz (Enter)" data-addlearn=""></div>`; },
+ finanzen(){ const mk=ym(today()), st=monthStats(mk);
+   return wh(`Finanzen · ${MON[+mk.slice(5)-1]}`,'finanzen')+`<div class="row" style="align-items:baseline;gap:6px"><span class="cdnum" style="font-size:34px;color:${st.left<0?'#dc2626':'var(--acc)'}">${eur0(st.left)}</span><span class="muted" style="font-size:13px">übrig</span></div>
+   <div class="row" style="gap:12px;margin-top:10px;align-items:center;flex-wrap:wrap">${donut(st.byCat,96).replace(/<text[^]*?<\/text>/g,'')}<div style="flex:1;min-width:150px">${legend(st.byCat,4,1)||'<div class="empty">Noch keine Ausgaben.</div>'}</div></div>`; },
+ budget(){ const mk=ym(today()), st=monthStats(mk), b=sortedCats().filter(c=>c.budget>0);
+   return wh('Budgets','finanzen')+(b.length?b.map(c=>budgetBar(c,st.varByCat[c.id]||0)).join(''):'<div class="empty">Noch keine Budgets gesetzt.</div>'); },
+ faellig(){ const u=upcoming(); return wh('Bald abgebucht','finanzen')+(u.length?u.slice(0,5).map(pendingHtml).join(''):'<div class="empty">Nichts in den nächsten 14 Tagen.</div>')+(u.length?`<div class="row" style="margin-top:8px;font-size:13px"><span class="muted" style="flex:1">Summe</span><b>${eur(u.reduce((s,p)=>s+(p.amount||0),0))}</b></div>`:''); },
  note(w){ return wh('Schnellnotiz')+`<textarea class="inp" data-note style="flex:1;min-height:110px;border:0;background:#f6f9f8" placeholder="Gedanken, Ideen, Merker …">${esc(D.note.text||'')}</textarea>`; }
 };
 function fkMissing(){ return `<div class="empty">Formkurve ist noch nicht verbunden.<br><a href="#" data-go="einstellungen" style="color:var(--acc);font-weight:650">In den Einstellungen verbinden →</a></div>`; }
@@ -407,13 +460,13 @@ function bindWidgets(v){
     if(a==='del'){ D.dash.splice(i,1); }
     if(a==='opt'){ return widgetOpt(w); }
     D.dashU=Date.now(); save(); render(); });
-  bindTasks(v);
+  bindTasks(v); bindLearn(v); bindFin(v);
   const n=$('[data-note]',v); if(n){ let t; n.oninput=()=>{ clearTimeout(t); t=setTimeout(()=>{ D.note={text:n.value,u:Date.now()}; save(); },600); }; }
   $$('[data-applink]',v).forEach(a=>a.onclick=e=>{ e.preventDefault(); const ap=D.apps.find(x=>x.id===a.dataset.applink); if(ap) editApp(ap); });
 }
 function addWidget(){
   const sb=sheet('Kachel hinzufügen',`<div class="picker">${Object.entries(WTYPES).map(([k,t])=>`<button class="pick" data-t="${k}"><b>${t.n}</b><span>${t.d}</span></button>`).join('')}</div>
-   <p class="muted" style="font-size:12.5px;margin:14px 0 0">Weitere Kacheln (Finanzen, Schule, Schlaf, Küche, Bücher, Reisen) kommen mit den nächsten Etappen.</p>`);
+   <p class="muted" style="font-size:12.5px;margin:14px 0 0">Weitere Kacheln (Schlaf, Küche, Bücher, Reisen) kommen mit den nächsten Etappen.</p>`);
   $$('[data-t]',sb).forEach(b=>b.onclick=()=>{ D.dash.push({id:uid(),type:b.dataset.t,span:WTYPES[b.dataset.t].span,opt:{}}); D.dashU=Date.now(); save(); closeSheet(); render(); toast('Kachel hinzugefügt'); });
 }
 function widgetOpt(w){
@@ -545,6 +598,238 @@ function editApp(a){
   if(o) $('#aX',sb).onclick=()=>{ D.apps=D.apps.filter(x=>x.id!==o.id); save(); closeSheet(); render(); };
 }
 
+/* ================= SCHULE ================= */
+const sortedSubjects=()=>D.subjects.slice().sort((a,b)=>(a.ord??99)-(b.ord??99)||a.name.localeCompare(b.name));
+function parseGrade(t){ t=String(t||'').trim().replace(',','.'); const m=t.match(/^([1-6](?:\.\d{1,2})?)\s*([+-])?$/); if(!m) return null;
+  let v=parseFloat(m[1]); if(m[2]==='+') v-=0.3; if(m[2]==='-') v+=0.3; return Math.min(6,Math.max(0.7,Math.round(v*100)/100)); }
+const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+function subjectAvg(id){ const g=D.grades.filter(x=>x.sub===id); const big=avg(g.filter(x=>x.big).map(x=>x.v)), small=avg(g.filter(x=>!x.big).map(x=>x.v));
+  if(big==null&&small==null) return null; if(big==null) return small; if(small==null) return big; return (2*big+small)/3; }
+function totalAvg(){ const a=D.subjects.map(s=>subjectAvg(s.id)).filter(x=>x!=null); return avg(a); }
+const fmtG=v=>v==null?'–':v.toFixed(2).replace('.',',');
+const gradeColor=v=>v==null?'var(--ink3)':v<=1.5?'#0f6e56':v<=2.5?'#4d7c0f':v<=3.5?'#b7791f':v<=4.5?'#c2410c':'#dc2626';
+const openLearn=()=>D.learn.filter(x=>!x.done).sort((a,b)=>(b.prio||0)-(a.prio||0)||(a.u-b.u));
+function learnHtml(l){ const s=D.subjects.find(x=>x.id===l.sub);
+  return `<div class="task ${l.done?'done':''}" data-learn="${l.id}"><button class="tick" data-lk="toggle" aria-label="Abhaken">${I('check')}</button>
+   <div class="tt">${l.prio?'<span title="Wichtig" style="color:var(--warn);font-weight:700">! </span>':''}${esc(l.text)}${s?` <span class="fkchip" style="background:${s.color}1a;color:${s.color}">${esc(s.name)}</span>`:''}</div>
+   <div class="tact"><button class="ibtn" data-lk="edit" title="Bearbeiten">${I('edit')}</button></div></div>`; }
+function bindLearn(v){
+  $$('[data-lk]',v).forEach(b=>b.onclick=e=>{ e.stopPropagation(); const l=D.learn.find(x=>x.id===b.closest('[data-learn]').dataset.learn); if(!l) return;
+    if(b.dataset.lk==='toggle'){ l.done=!l.done; touch(l); save(); render(); } else editLearn(l); });
+  $$('[data-addlearn]',v).forEach(inp=>inp.onkeydown=e=>{ if(e.key==='Enter'&&inp.value.trim()){ D.learn.push({id:uid(),text:inp.value.trim(),sub:inp.dataset.addlearn||'',done:false,u:Date.now()}); save(); render(); const a=$(`[data-addlearn="${inp.dataset.addlearn}"]`); if(a) a.focus(); }});
+}
+function editLearn(l){
+  const o=l; l=l?{...l}:{id:uid(),text:'',sub:'',done:false,prio:0};
+  const sb=sheet(o?'Lern-Notiz bearbeiten':'Neue Lern-Notiz',`<div class="field"><span>Was willst du lernen?</span><input class="inp" id="lT" value="${esc(l.text)}" placeholder="z. B. Heyland-Kreis nochmal durchrechnen"></div>
+    <div class="field"><span>Fach (optional)</span><select class="inp" id="lS"><option value="">– ohne Fach –</option>${sortedSubjects().map(s=>`<option value="${s.id}" ${s.id===l.sub?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div>
+    <label class="row" style="margin-bottom:14px"><input type="checkbox" id="lP" ${l.prio?'checked':''} style="width:18px;height:18px">Wichtig (steht oben)</label>
+    <div class="row">${o?`<button class="btn danger" id="lX">${I('trash')}Löschen</button>`:''}<div class="grow"></div><button class="btn pri" id="lOk">Speichern</button></div>`);
+  $('#lOk',sb).onclick=()=>{ l.text=$('#lT',sb).value.trim(); if(!l.text){ toast('Text fehlt'); return; } l.sub=$('#lS',sb).value; l.prio=$('#lP',sb).checked?1:0; touch(l); if(o) Object.assign(o,l); else D.learn.push(l); save(); closeSheet(); render(); };
+  if(o) $('#lX',sb).onclick=()=>{ D.learn=D.learn.filter(x=>x.id!==o.id); save(); closeSheet(); render(); toast('Gelöscht'); };
+}
+function viewSchule(v){
+  const tot=totalAvg(), subs=sortedSubjects(), ol=openLearn(), done=D.learn.filter(x=>x.done);
+  v.innerHTML=topbar('Schule','Noten der Technikerschule · Schulaufgaben zählen doppelt (2 : 1)',`<button class="btn" id="newSub">${I('plus')}Fach</button><button class="btn pri" id="newGrade">${I('plus')}Note</button>`)+
+  `<div class="schoolTop">
+    <div class="card"><div class="lbl">Gesamtschnitt</div><div class="big" style="margin-top:8px;color:${gradeColor(tot)}">${fmtG(tot)}</div><div class="muted" style="font-size:13px;margin-top:4px">${D.grades.length} Noten in ${subs.filter(s=>subjectAvg(s.id)!=null).length} Fächern</div></div>
+    <div class="card" style="grid-column:span 2"><div class="wh" style="display:flex;margin-bottom:6px"><div class="lbl" style="flex:1">Bald lernen · ${ol.length} offen</div><button class="btn sm ghost" id="newLearn">${I('plus')}Notiz</button></div>
+      ${ol.length?ol.map(learnHtml).join(''):'<div class="empty">Nichts offen – stark!</div>'}
+      <div class="add"><input placeholder="+ Was willst du bald lernen? (Enter)" data-addlearn=""></div>
+      ${done.length?`<details style="margin-top:10px"><summary class="muted" style="cursor:pointer;font-size:13px">${done.length} erledigt</summary>${done.map(learnHtml).join('')}<button class="btn sm ghost" id="clrLearn" style="margin-top:6px">Erledigte löschen</button></details>`:''}
+    </div></div>
+  <div class="row wrap" style="margin:22px 0 10px;gap:10px"><div class="weekhead" style="margin:0;flex:1">Fächer</div><span class="muted" style="font-size:12.5px"><b class="gchip big" style="height:22px;font-size:11px">2</b> Schulaufgabe (doppelt) &nbsp;<b class="gchip" style="height:22px;font-size:11px">2</b> Ex / Kurzarbeit</span></div>
+  <div class="subgrid">${subs.map(s=>{ const a=subjectAvg(s.id), g=D.grades.filter(x=>x.sub===s.id).sort((x,y)=>(y.date||'').localeCompare(x.date||'')), lc=D.learn.filter(x=>x.sub===s.id&&!x.done).length;
+    return `<div class="card subj" data-sub="${s.id}"><span class="stripe" style="background:${s.color}"></span>
+      <div class="row"><b style="flex:1;font-size:16px">${esc(s.name)}</b><button class="ibtn" data-sa="edit" title="Fach bearbeiten">${I('edit')}</button></div>
+      <div class="row" style="align-items:baseline;gap:8px;margin:6px 0 8px"><span class="cdnum" style="font-size:36px;color:${gradeColor(a)}">${fmtG(a)}</span><span class="muted" style="font-size:13px">Schnitt</span>${lc?`<span class="chip" style="margin-left:auto">${lc} zu lernen</span>`:''}</div>
+      <div class="glist">${g.length?g.map(x=>`<button class="gchip ${x.big?'big':''}" data-gid="${x.id}" title="${esc(x.name||'')} ${x.date?fmtShort(x.date):''}" style="border-color:${gradeColor(x.v)};color:${gradeColor(x.v)}">${esc(x.raw||fmtG(x.v))}</button>`).join(''):'<span class="muted" style="font-size:13px">Noch keine Noten</span>'}</div>
+      <div class="row" style="margin-top:10px"><div class="grow"></div><button class="btn sm" data-sa="grade">${I('plus')}Note</button></div></div>`; }).join('')}
+    <button class="card subj addsub" id="newSub2">${I('plus','style="width:26px;height:26px"')}<b>Fach hinzufügen</b></button></div>`;
+  $('#newSub').onclick=$('#newSub2').onclick=()=>editSubject();
+  $('#newGrade').onclick=()=>editGrade();
+  $('#newLearn').onclick=()=>editLearn();
+  $('#clrLearn')?.addEventListener('click',()=>{ D.learn=D.learn.filter(x=>!x.done); save(); render(); });
+  $$('[data-sa]',v).forEach(b=>b.onclick=()=>{ const s=D.subjects.find(x=>x.id===b.closest('[data-sub]').dataset.sub); if(b.dataset.sa==='edit') editSubject(s); else editGrade(null,s.id); });
+  $$('[data-gid]',v).forEach(b=>b.onclick=()=>editGrade(D.grades.find(x=>x.id===b.dataset.gid)));
+  bindLearn(v);
+}
+function editSubject(s){
+  const o=s; s=s?{...s}:{id:uid(),name:'',color:COLORS[D.subjects.length%COLORS.length],ord:D.subjects.length};
+  const n=o?D.grades.filter(x=>x.sub===o.id).length:0;
+  const sb=sheet(o?'Fach bearbeiten':'Neues Fach',`<div class="field"><span>Name</span><input class="inp" id="sN" value="${esc(s.name)}" placeholder="z. B. Steuerungstechnik"></div>
+   <div class="field"><span>Farbe</span><div class="swatches">${COLORS.map(x=>`<button class="sw ${x===s.color?'on':''}" data-c="${x}" style="background:${x}"></button>`).join('')}</div></div>
+   <div class="row">${o?`<button class="btn danger" id="sX">${I('trash')}Löschen</button>`:''}<div class="grow"></div><button class="btn pri" id="sOk">Speichern</button></div>
+   ${o&&n?`<p class="muted" style="font-size:12.5px;margin:10px 0 0">Beim Löschen werden auch die ${n} Noten dieses Fachs gelöscht.</p>`:''}`);
+  $$('[data-c]',sb).forEach(b=>b.onclick=()=>{ s.color=b.dataset.c; $$('[data-c]',sb).forEach(x=>x.classList.toggle('on',x===b)); });
+  $('#sOk',sb).onclick=()=>{ s.name=$('#sN',sb).value.trim(); if(!s.name){ toast('Name fehlt'); return; } touch(s); if(o) Object.assign(o,s); else D.subjects.push(s); save(); closeSheet(); render(); };
+  if(o) $('#sX',sb).onclick=()=>{ const go2=()=>{ D.subjects=D.subjects.filter(x=>x.id!==o.id); D.grades=D.grades.filter(x=>x.sub!==o.id); save(); closeSheet(); render(); toast('Fach gelöscht'); };
+    if(!n) return go2(); const b=$('#sX',sb); if(b.dataset.sure) return go2(); b.dataset.sure=1; b.innerHTML=I('trash')+'Wirklich löschen?'; };
+}
+function editGrade(g,subId){
+  if(!D.subjects.length){ toast('Leg zuerst ein Fach an'); return editSubject(); }
+  const o=g; g=g?{...g}:{id:uid(),sub:subId||sortedSubjects()[0].id,big:false,raw:'',v:null,name:'',date:today()};
+  const sb=sheet(o?'Note bearbeiten':'Neue Note',`<div class="field"><span>Fach</span><select class="inp" id="gS">${sortedSubjects().map(s=>`<option value="${s.id}" ${s.id===g.sub?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div>
+   <div class="row" style="gap:10px;align-items:flex-start"><div class="field" style="width:120px"><span>Note</span><input class="inp" id="gV" value="${esc(g.raw||'')}" placeholder="2, 2- oder 2,3" inputmode="decimal" style="font-size:20px;font-weight:700"></div>
+    <div class="field" style="flex:1"><span>Art</span><div class="seg" id="gB"><button data-b="1" class="${g.big?'on':''}">Groß (Schulaufgabe)</button><button data-b="0" class="${g.big?'':'on'}">Klein (Ex)</button></div></div></div>
+   <div id="gErr" style="color:var(--warn);font-size:13px;margin:-6px 0 8px"></div>
+   <div class="field"><span>Thema (optional)</span><input class="inp" id="gN" value="${esc(g.name||'')}" placeholder="z. B. Heyland-Kreis"></div>
+   <div class="field"><span>Datum</span><input class="inp" type="date" id="gD" value="${g.date||''}"></div>
+   <div class="row">${o?`<button class="btn danger" id="gX">${I('trash')}Löschen</button>`:''}<div class="grow"></div><button class="btn pri" id="gOk">Speichern</button></div>`);
+  $$('[data-b]',sb).forEach(b=>b.onclick=()=>{ g.big=b.dataset.b==='1'; $$('[data-b]',sb).forEach(x=>x.classList.toggle('on',x===b)); });
+  $('#gV',sb).oninput=()=>{ $('#gErr',sb).textContent=''; };
+  $('#gOk',sb).onclick=()=>{ const raw=$('#gV',sb).value.trim(), v=parseGrade(raw); if(v==null){ $('#gErr',sb).textContent='Bitte eine Note von 1 bis 6 eingeben, z. B. 2, 2- oder 2,3'; return; }
+    g.raw=raw.replace('.',','); g.v=v; g.sub=$('#gS',sb).value; g.name=$('#gN',sb).value.trim(); g.date=$('#gD',sb).value; touch(g); if(o) Object.assign(o,g); else D.grades.push(g); save(); closeSheet(); render(); toast(`Gespeichert · neuer Schnitt ${fmtG(subjectAvg(g.sub))}`); };
+  if(o) $('#gX',sb).onclick=()=>{ D.grades=D.grades.filter(x=>x.id!==o.id); save(); closeSheet(); render(); toast('Note gelöscht'); };
+}
+
+/* ================= FINANZEN ================= */
+const eur=n=>(n<0?'−':'')+Math.abs(n).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const eur0=n=>(n<0?'−':'')+Math.round(Math.abs(n)).toLocaleString('de-DE')+' €';
+const parseEur=t=>{ t=String(t||'').replace(/[€\s]/g,''); if(/,/.test(t)) t=t.replace(/\./g,'').replace(',','.'); const v=parseFloat(t); return isFinite(v)?Math.round(v*100)/100:null; };
+const ym=s=>s.slice(0,7);
+const RHY={m:'monatlich',q:'vierteljährlich',h:'halbjährlich',y:'jährlich'}, RHYN={m:1,q:3,h:6,y:12};
+function fixedInMonth(f,mk){ const n=RHYN[f.rhythm||'m']; if(n===1) return true; const m=+mk.slice(5,7); return ((m-(f.month||1))%n+n)%n===0; }
+const monthEq=f=>f.amount/RHYN[f.rhythm||'m'];
+const sortedCats=()=>D.cats.slice().sort((a,b)=>(a.ord??99)-(b.ord??99));
+const catOf=id=>D.cats.find(c=>c.id===id)||{name:'Ohne Kategorie',icon:'📦',color:'#94a3b8'};
+function monthStats(mk){
+  const fx=D.fixed.filter(f=>fixedInMonth(f,mk)), tx=D.tx.filter(t=>ym(t.date)===mk);
+  const inc=fx.filter(f=>f.kind==='in').reduce((s,f)=>s+f.amount,0)+tx.filter(t=>t.kind==='in').reduce((s,t)=>s+t.amount,0);
+  const fixOut=fx.filter(f=>f.kind!=='in').reduce((s,f)=>s+f.amount,0), varOut=tx.filter(t=>t.kind!=='in').reduce((s,t)=>s+t.amount,0);
+  const byCat={}; fx.filter(f=>f.kind!=='in').forEach(f=>byCat[f.cat]=(byCat[f.cat]||0)+f.amount); tx.filter(t=>t.kind!=='in').forEach(t=>byCat[t.cat]=(byCat[t.cat]||0)+t.amount);
+  const varByCat={}; tx.filter(t=>t.kind!=='in').forEach(t=>varByCat[t.cat]=(varByCat[t.cat]||0)+t.amount);
+  return {inc,fixOut,varOut,left:inc-fixOut-varOut,byCat,varByCat,tx};
+}
+function donut(byCat,size=150){
+  const ent=Object.entries(byCat).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]); const tot=ent.reduce((s,e)=>s+e[1],0);
+  const r=size/2-12, c=2*Math.PI*r; let off=0;
+  const segs=tot?ent.map(([k,v])=>{ const len=v/tot*c; const el=`<circle r="${r}" cx="${size/2}" cy="${size/2}" fill="none" stroke="${catOf(k).color}" stroke-width="20" stroke-dasharray="${Math.max(0,len-2)} ${c}" stroke-dashoffset="${-off}" transform="rotate(-90 ${size/2} ${size/2})"><title>${esc(catOf(k).name)}: ${eur(v)}</title></circle>`; off+=len; return el; }).join('')
+    :`<circle r="${r}" cx="${size/2}" cy="${size/2}" fill="none" stroke="#e8eeec" stroke-width="20"/>`;
+  return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" style="flex:none">${segs}<text x="50%" y="47%" text-anchor="middle" style="font-size:12px;fill:var(--ink3)">Ausgaben</text><text x="50%" y="60%" text-anchor="middle" style="font-size:15px;font-weight:700;fill:var(--ink)">${eur0(tot)}</text></svg>`;
+}
+function legend(byCat,max=99,compact){ const ent=Object.entries(byCat).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]); const tot=ent.reduce((s,e)=>s+e[1],0);
+  return ent.slice(0,max).map(([k,v])=>`<div class="row" style="font-size:13px;padding:3px 0"><i class="dot" style="background:${catOf(k).color}"></i><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(catOf(k).icon)} ${esc(catOf(k).name)}</span><b style="white-space:nowrap">${eur0(v)}</b>${compact?'':`<span class="muted" style="width:38px;text-align:right">${Math.round(v/tot*100)}%</span>`}</div>`).join(''); }
+function nextDue(f,from){ // nächster Abbuchungstag ab 'from'
+  for(let i=0;i<400;i++){ const d=addDays(from,i); const dd=parse(d); const last=new Date(dd.getFullYear(),dd.getMonth()+1,0).getDate();
+    if(dd.getDate()===Math.min(f.day||1,last)&&fixedInMonth(f,ym(d))) return d; } return null; }
+function upcoming(days=14){ const t=today(), end=addDays(t,days);
+  const auto=D.fixed.filter(f=>f.kind!=='in').map(f=>({f,d:nextDue(f,t)})).filter(x=>x.d&&x.d<=end).map(x=>({id:'auto_'+x.f.id,text:x.f.name,amount:x.f.amount,date:x.d,auto:1}));
+  const man=D.pending.filter(p=>!p.done);
+  return [...man,...auto].sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')); }
+function pendingHtml(p){ const d=p.date?diffDays(today(),p.date):null;
+  return `<div class="task" ${p.auto?'':`data-pend="${p.id}"`}>${p.auto?`<span class="tick" style="border-style:dashed" title="Automatisch aus Fixkosten"></span>`:`<button class="tick" data-pk="toggle" aria-label="Erledigt">${I('check')}</button>`}
+    <div class="tt">${esc(p.text)}<div class="muted" style="font-size:12px">${p.date?(d===0?'heute':d===1?'morgen':d<0?`seit ${-d} T fällig`:`in ${d} Tagen · ${fmtShort(p.date)}`):'ohne Datum'}${p.auto?' · Fixkosten':''}</div></div>
+    <b style="white-space:nowrap;${p.auto?'color:var(--ink2)':''}">${p.amount!=null?eur(p.amount):''}</b>${p.auto?'':`<div class="tact"><button class="ibtn" data-pk="edit">${I('edit')}</button></div>`}</div>`; }
+function bindFin(v){
+  $$('[data-pk]',v).forEach(b=>b.onclick=e=>{ e.stopPropagation(); const p=D.pending.find(x=>x.id===b.closest('[data-pend]').dataset.pend); if(!p) return;
+    if(b.dataset.pk==='toggle'){ p.done=true; touch(p); save(); render(); toast('Als abgebucht markiert'); } else editPending(p); });
+}
+function editPending(p){
+  const o=p; p=p?{...p}:{id:uid(),text:'',amount:null,date:'',done:false};
+  const sb=sheet(o?'Merker bearbeiten':'Bald abgebucht',`<div class="field"><span>Was wird abgebucht?</span><input class="inp" id="pT" value="${esc(p.text)}" placeholder="z. B. Kfz-Steuer, Klassenfahrt, Amazon-Bestellung"></div>
+   <div class="row" style="gap:10px"><div class="field" style="flex:1"><span>Betrag (optional)</span><input class="inp" id="pA" inputmode="decimal" value="${p.amount!=null?String(p.amount).replace('.',','):''}" placeholder="0,00"></div>
+   <div class="field" style="flex:1"><span>Ungefähr wann (optional)</span><input class="inp" type="date" id="pD" value="${p.date||''}"></div></div>
+   <div class="row">${o?`<button class="btn danger" id="pX">${I('trash')}Löschen</button>`:''}<div class="grow"></div><button class="btn pri" id="pOk">Speichern</button></div>`);
+  $('#pOk',sb).onclick=()=>{ p.text=$('#pT',sb).value.trim(); if(!p.text){ toast('Text fehlt'); return; } p.amount=parseEur($('#pA',sb).value); p.date=$('#pD',sb).value; touch(p); if(o) Object.assign(o,p); else D.pending.push(p); save(); closeSheet(); render(); };
+  if(o) $('#pX',sb).onclick=()=>{ D.pending=D.pending.filter(x=>x.id!==o.id); save(); closeSheet(); render(); };
+}
+ui.finMonth=ym(today()); ui.finTab='uebersicht';
+function viewFinanzen(v){
+  const mk=ui.finMonth, st=monthStats(mk), [y,m]=mk.split('-').map(Number);
+  const tabs=[['uebersicht','Übersicht'],['buchungen','Buchungen'],['fixkosten','Fixkosten & Einnahmen'],['budgets','Budgets']];
+  let h=topbar('Finanzen','Haushaltsplan',`<button class="btn" id="addIn">${I('plus')}Einnahme</button><button class="btn pri" id="addOut">${I('plus')}Ausgabe</button>`)+
+   `<div class="row wrap" style="margin-bottom:16px;gap:10px"><div class="row" style="background:#fff;border-radius:12px;padding:3px;box-shadow:var(--sh)"><button class="ibtn" id="mPrev">${I('left')}</button><b style="min-width:130px;text-align:center">${MON[m-1]} ${y}</b><button class="ibtn" id="mNext">${I('right')}</button></div>
+    <div class="seg">${tabs.map(t=>`<button data-ft="${t[0]}" class="${ui.finTab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div></div>`;
+  if(ui.finTab==='uebersicht'){
+    const budgeted=sortedCats().filter(c=>c.budget>0);
+    h+=`<div class="finTop">
+      <div class="card"><div class="lbl">Übrig im ${MON[m-1]}</div><div class="big" style="margin-top:8px;color:${st.left<0?'#dc2626':'var(--acc)'}">${eur0(st.left)}</div>
+        <div class="finRows"><div><span>Einnahmen</span><b style="color:var(--acc)">${eur(st.inc)}</b></div><div><span>Fixkosten</span><b>− ${eur(st.fixOut)}</b></div><div><span>Ausgaben</span><b>− ${eur(st.varOut)}</b></div></div>
+        ${st.inc?`<div class="prog" style="margin-top:12px;height:10px"><i style="width:${Math.min(100,(st.fixOut+st.varOut)/st.inc*100)}%;background:${st.left<0?'#dc2626':'var(--acc)'}"></i></div><div class="muted" style="font-size:12px;margin-top:4px">${Math.round((st.fixOut+st.varOut)/st.inc*100)} % der Einnahmen ausgegeben</div>`:'<div class="muted" style="font-size:12.5px;margin-top:10px">Trag unter „Fixkosten & Einnahmen“ dein regelmäßiges Einkommen ein.</div>'}</div>
+      <div class="card"><div class="lbl" style="margin-bottom:10px">Ausgaben nach Kategorie</div><div class="row" style="gap:16px;align-items:center;flex-wrap:wrap">${donut(st.byCat)}<div style="flex:1;min-width:220px">${legend(st.byCat)||'<div class="empty">Noch keine Ausgaben in diesem Monat.</div>'}</div></div></div>
+      <div class="card"><div class="wh" style="display:flex;margin-bottom:8px"><div class="lbl" style="flex:1">Bald abgebucht</div><button class="btn sm ghost" id="addPend">${I('plus')}Merker</button></div>${upcoming().map(pendingHtml).join('')||'<div class="empty">Nichts in den nächsten 14 Tagen.</div>'}</div>
+      <div class="card"><div class="wh" style="display:flex;margin-bottom:8px"><div class="lbl" style="flex:1">Budgets (variabel)</div><a class="go" href="#" id="toBud" style="font-size:12.5px;color:var(--acc);font-weight:650;text-decoration:none">Einstellen →</a></div>
+        ${budgeted.length?budgeted.map(c=>budgetBar(c,st.varByCat[c.id]||0)).join(''):'<div class="empty">Noch keine Budgets gesetzt.</div>'}</div>
+    </div>`;
+  }
+  if(ui.finTab==='buchungen'){
+    const tx=st.tx.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.u-a.u);
+    h+=`<div class="card">${tx.length?tx.map(t=>{const c=catOf(t.cat);return `<button class="txrow" data-tx="${t.id}"><span class="ic" style="background:${t.kind==='in'?'#e1f5ee':c.color+'1f'}">${t.kind==='in'?'💶':esc(c.icon)}</span><div style="flex:1;min-width:0;text-align:left"><b>${esc(t.note||(t.kind==='in'?'Einnahme':c.name))}</b><div class="muted" style="font-size:12.5px">${fmtShort(t.date)} · ${t.kind==='in'?'Einnahme':esc(c.name)}</div></div><b style="color:${t.kind==='in'?'var(--acc)':'var(--ink)'}">${t.kind==='in'?'+':'−'} ${eur(t.amount)}</b></button>`;}).join(''):'<div class="empty">Keine Buchungen in diesem Monat. Oben rechts „Ausgabe“ tippen.</div>'}</div>`;
+  }
+  if(ui.finTab==='fixkosten'){
+    const outs=D.fixed.filter(f=>f.kind!=='in').sort((a,b)=>monthEq(b)-monthEq(a)), ins=D.fixed.filter(f=>f.kind==='in');
+    const sumO=outs.reduce((s,f)=>s+monthEq(f),0), sumI=ins.reduce((s,f)=>s+monthEq(f),0);
+    const row=f=>`<button class="txrow" data-fx="${f.id}"><span class="ic" style="background:${f.kind==='in'?'#e1f5ee':catOf(f.cat).color+'1f'}">${f.kind==='in'?'💶':esc(catOf(f.cat).icon)}</span><div style="flex:1;min-width:0;text-align:left"><b>${esc(f.name)}</b><div class="muted" style="font-size:12.5px">${RHY[f.rhythm||'m']} · am ${f.day||1}.${f.kind==='in'?'':' · '+esc(catOf(f.cat).name)}</div></div><div style="text-align:right"><b>${eur(f.amount)}</b>${(f.rhythm||'m')!=='m'?`<div class="muted" style="font-size:12px">≈ ${eur(monthEq(f))}/Monat</div>`:''}</div></button>`;
+    h+=`<div class="finTop" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))">
+      <div class="card"><div class="wh" style="display:flex;margin-bottom:6px"><div class="lbl" style="flex:1">Fixkosten · ≈ ${eur(sumO)} / Monat</div><button class="btn sm" id="addFixO">${I('plus')}Fixkosten</button></div>${outs.map(row).join('')||'<div class="empty">Miete, Handy, Versicherungen, Abos … hier eintragen.</div>'}</div>
+      <div class="card"><div class="wh" style="display:flex;margin-bottom:6px"><div class="lbl" style="flex:1">Regelmäßige Einnahmen · ≈ ${eur(sumI)} / Monat</div><button class="btn sm" id="addFixI">${I('plus')}Einnahme</button></div>${ins.map(row).join('')||'<div class="empty">Gehalt, Aufstiegs-BAföG, Kindergeld … hier eintragen.</div>'}
+        ${sumI?`<div class="row" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><span style="flex:1">Nach Fixkosten frei verfügbar</span><b style="color:${sumI-sumO<0?'#dc2626':'var(--acc)'}">≈ ${eur(sumI-sumO)} / Monat</b></div>`:''}</div></div>`;
+  }
+  if(ui.finTab==='budgets'){
+    h+=`<div class="card" style="max-width:720px"><p class="muted" style="margin:0 0 12px;font-size:13.5px">Monatsbudget für deine variablen Ausgaben. 0 = kein Budget. Balken zeigen den aktuellen Monat.</p>
+      ${sortedCats().map(c=>`<div class="row" style="padding:8px 0;border-bottom:1px solid #eef2f1;gap:10px"><span style="font-size:20px;width:28px">${esc(c.icon)}</span><button style="flex:1;text-align:left;font-weight:600" data-cat="${c.id}">${esc(c.name)}${c.fix?' <span class="muted" style="font-size:12px;font-weight:500">· meist Fixkosten</span>':''}</button>
+        <span class="muted" style="font-size:13px;white-space:nowrap">${eur0(st.varByCat[c.id]||0)} /</span><input class="inp" data-bud="${c.id}" inputmode="decimal" value="${c.budget?String(c.budget).replace('.',','):''}" placeholder="0" style="width:90px;text-align:right"></div>`).join('')}
+      <div class="row" style="margin-top:14px"><button class="btn" id="addCat">${I('plus')}Kategorie</button><div class="grow"></div><span class="muted" style="font-size:13px">Summe: <b>${eur0(D.cats.reduce((s,c)=>s+(c.budget||0),0))}</b> / Monat</span></div></div>`;
+  }
+  v.innerHTML=h;
+  $('#mPrev').onclick=()=>{ ui.finMonth=ym(iso(new Date(y,m-2,1))); render(); };
+  $('#mNext').onclick=()=>{ ui.finMonth=ym(iso(new Date(y,m,1))); render(); };
+  $$('[data-ft]',v).forEach(b=>b.onclick=()=>{ ui.finTab=b.dataset.ft; render(); });
+  $('#addOut').onclick=()=>editTx(null,'out'); $('#addIn').onclick=()=>editTx(null,'in');
+  $('#addPend')?.addEventListener('click',()=>editPending());
+  $('#toBud')?.addEventListener('click',e=>{ e.preventDefault(); ui.finTab='budgets'; render(); });
+  $('#addFixO')?.addEventListener('click',()=>editFixed(null,'out')); $('#addFixI')?.addEventListener('click',()=>editFixed(null,'in'));
+  $$('[data-tx]',v).forEach(b=>b.onclick=()=>editTx(D.tx.find(x=>x.id===b.dataset.tx)));
+  $$('[data-fx]',v).forEach(b=>b.onclick=()=>editFixed(D.fixed.find(x=>x.id===b.dataset.fx)));
+  $$('[data-bud]',v).forEach(i=>i.onchange=()=>{ const c=D.cats.find(x=>x.id===i.dataset.bud); c.budget=parseEur(i.value)||0; touch(c); save(); render(); });
+  $$('[data-cat]',v).forEach(b=>b.onclick=()=>editCat(D.cats.find(x=>x.id===b.dataset.cat)));
+  $('#addCat')?.addEventListener('click',()=>editCat());
+  bindFin(v);
+}
+function budgetBar(c,spent){ const p=c.budget?spent/c.budget*100:0, col=p>100?'#dc2626':p>85?'#b7791f':c.color;
+  return `<div style="margin:8px 0"><div class="row" style="font-size:13.5px"><span style="flex:1">${esc(c.icon)} ${esc(c.name)}</span><b>${eur0(spent)}</b><span class="muted">&nbsp;/ ${eur0(c.budget)}</span></div><div class="prog" style="margin-top:4px"><i style="width:${Math.min(100,p)}%;background:${col}"></i></div>${p>100?`<div style="font-size:12px;color:#dc2626;margin-top:2px">${eur0(spent-c.budget)} über Budget</div>`:''}</div>`; }
+function catSelect(sel,onlyVar){ return sortedCats().map(c=>`<option value="${c.id}" ${c.id===sel?'selected':''}>${esc(c.icon)} ${esc(c.name)}</option>`).join(''); }
+function editTx(t,kind){
+  const o=t; t=t?{...t}:{id:uid(),kind:kind||'out',amount:null,cat:'k_leb',date:ui.finMonth===ym(today())?today():ui.finMonth+'-01',note:''};
+  const sb=sheet(o?(t.kind==='in'?'Einnahme':'Ausgabe')+' bearbeiten':(t.kind==='in'?'Neue Einnahme':'Neue Ausgabe'),`<div class="field"><span>Betrag in €</span><input class="inp" id="xA" inputmode="decimal" value="${t.amount!=null?String(t.amount).replace('.',','):''}" placeholder="0,00" style="font-size:24px;font-weight:700"></div>
+   <div id="xErr" style="color:var(--warn);font-size:13px;margin:-6px 0 8px"></div>
+   ${t.kind==='in'?'':`<div class="field"><span>Kategorie</span><div class="catpick">${sortedCats().map(c=>`<button data-xc="${c.id}" class="${c.id===t.cat?'on':''}" style="--c:${c.color}"><span>${esc(c.icon)}</span>${esc(c.name)}</button>`).join('')}</div></div>`}
+   <div class="row" style="gap:10px"><div class="field" style="flex:1"><span>Notiz (optional)</span><input class="inp" id="xN" value="${esc(t.note||'')}" placeholder="${t.kind==='in'?'z. B. Nebenjob, Rückzahlung':'z. B. Edeka, Kino'}"></div><div class="field" style="width:160px"><span>Datum</span><input class="inp" type="date" id="xD" value="${t.date}"></div></div>
+   <div class="row">${o?`<button class="btn danger" id="xX">${I('trash')}Löschen</button>`:''}<div class="grow"></div><button class="btn pri" id="xOk">Speichern</button></div>`);
+  $$('[data-xc]',sb).forEach(b=>b.onclick=()=>{ t.cat=b.dataset.xc; $$('[data-xc]',sb).forEach(x=>x.classList.toggle('on',x===b)); });
+  $('#xA',sb).oninput=()=>$('#xErr',sb).textContent='';
+  $('#xOk',sb).onclick=()=>{ const a=parseEur($('#xA',sb).value); if(!a||a<0){ $('#xErr',sb).textContent='Bitte einen Betrag eingeben, z. B. 12,50'; return; }
+    t.amount=a; t.note=$('#xN',sb).value.trim(); t.date=$('#xD',sb).value||today(); touch(t); if(o) Object.assign(o,t); else D.tx.push(t); save(); closeSheet(); render(); toast('Gespeichert'); };
+  if(o) $('#xX',sb).onclick=()=>{ D.tx=D.tx.filter(x=>x.id!==o.id); save(); closeSheet(); render(); toast('Gelöscht'); };
+}
+function editFixed(f,kind){
+  const o=f; f=f?{...f}:{id:uid(),kind:kind||'out',name:'',amount:null,cat:'k_wohn',rhythm:'m',month:+today().slice(5,7),day:1};
+  const sb=sheet(o?esc(o.name):(f.kind==='in'?'Regelmäßige Einnahme':'Neue Fixkosten'),`<div class="field"><span>Name</span><input class="inp" id="fN" value="${esc(f.name)}" placeholder="${f.kind==='in'?'z. B. Aufstiegs-BAföG':'z. B. Miete, Handyvertrag, Netflix'}"></div>
+   <div class="row" style="gap:10px"><div class="field" style="flex:1"><span>Betrag in €</span><input class="inp" id="fA" inputmode="decimal" value="${f.amount!=null?String(f.amount).replace('.',','):''}" placeholder="0,00"></div>
+   <div class="field" style="width:110px"><span>Am Tag</span><input class="inp" id="fD" type="number" min="1" max="31" value="${f.day||1}"></div></div>
+   <div class="row" style="gap:10px"><div class="field" style="flex:1"><span>Rhythmus</span><select class="inp" id="fR">${Object.entries(RHY).map(([k,n])=>`<option value="${k}" ${k===(f.rhythm||'m')?'selected':''}>${n}</option>`).join('')}</select></div>
+   <div class="field" style="flex:1" id="fMw"><span>Erstmals im Monat</span><select class="inp" id="fM">${MON.map((n,i)=>`<option value="${i+1}" ${i+1===(f.month||1)?'selected':''}>${n}</option>`).join('')}</select></div></div>
+   ${f.kind==='in'?'':`<div class="field"><span>Kategorie</span><select class="inp" id="fC">${catSelect(f.cat)}</select></div>`}
+   <div id="fErr" style="color:var(--warn);font-size:13px;margin:-4px 0 8px"></div>
+   <div class="row">${o?`<button class="btn danger" id="fX">${I('trash')}Löschen</button>`:''}<div class="grow"></div><button class="btn pri" id="fOk">Speichern</button></div>`);
+  const sm=()=>{ $('#fMw',sb).style.visibility=$('#fR',sb).value==='m'?'hidden':'visible'; }; sm(); $('#fR',sb).onchange=sm;
+  $('#fOk',sb).onclick=()=>{ f.name=$('#fN',sb).value.trim(); const a=parseEur($('#fA',sb).value); if(!f.name||!a){ $('#fErr',sb).textContent='Name und Betrag eintragen'; return; }
+    f.amount=a; f.day=Math.min(31,Math.max(1,+$('#fD',sb).value||1)); f.rhythm=$('#fR',sb).value; f.month=+$('#fM',sb).value; if($('#fC',sb)) f.cat=$('#fC',sb).value;
+    touch(f); if(o) Object.assign(o,f); else D.fixed.push(f); save(); closeSheet(); render(); };
+  if(o) $('#fX',sb).onclick=()=>{ D.fixed=D.fixed.filter(x=>x.id!==o.id); save(); closeSheet(); render(); };
+}
+function editCat(c){
+  const o=c; c=c?{...c}:{id:uid(),name:'',icon:'📦',color:COLORS[D.cats.length%COLORS.length],budget:0,ord:D.cats.length};
+  const used=o?D.tx.filter(t=>t.cat===o.id).length+D.fixed.filter(f=>f.cat===o.id).length:0;
+  const sb=sheet(o?'Kategorie bearbeiten':'Neue Kategorie',`<div class="row" style="gap:10px"><div class="field" style="width:80px"><span>Symbol</span><input class="inp" id="cI" value="${esc(c.icon)}" style="text-align:center;font-size:20px"></div><div class="field" style="flex:1"><span>Name</span><input class="inp" id="cN2" value="${esc(c.name)}"></div></div>
+   <div class="field"><span>Farbe</span><div class="swatches">${COLORS.map(x=>`<button class="sw ${x===c.color?'on':''}" data-c="${x}" style="background:${x}"></button>`).join('')}</div></div>
+   <div class="row">${o&&!used?`<button class="btn danger" id="cX2">${I('trash')}Löschen</button>`:''}<div class="grow"></div><button class="btn pri" id="cOk">Speichern</button></div>
+   ${used?`<p class="muted" style="font-size:12.5px;margin:10px 0 0">Wird von ${used} Buchungen verwendet und kann deshalb nicht gelöscht werden.</p>`:''}`);
+  $$('[data-c]',sb).forEach(b=>b.onclick=()=>{ c.color=b.dataset.c; $$('[data-c]',sb).forEach(x=>x.classList.toggle('on',x===b)); });
+  $('#cOk',sb).onclick=()=>{ c.name=$('#cN2',sb).value.trim(); c.icon=$('#cI',sb).value.trim()||'📦'; if(!c.name){ toast('Name fehlt'); return; } touch(c); if(o) Object.assign(o,c); else D.cats.push(c); save(); closeSheet(); render(); };
+  if(o&&!used) $('#cX2',sb).onclick=()=>{ D.cats=D.cats.filter(x=>x.id!==o.id); save(); closeSheet(); render(); };
+}
+
 /* ================= BALD-SEITEN ================= */
 const SOON={
  schule:['Schule','school',['Noten pro Fach mit Gewichtung und Durchschnitt','Lern-Notizen ohne Datum („was ich bald lernen muss“)','Kachel fürs Dashboard: Schnitt + offene Lern-Notizen']],
@@ -559,9 +844,11 @@ function viewSoon(v){
   v.innerHTML=topbar(s[0],'Kommt in einer der nächsten Etappen')+`<div class="card soonpage"><div class="row" style="gap:12px"><span class="ic" style="width:46px;height:46px;border-radius:14px;background:var(--accSoft);color:var(--acc);display:grid;place-items:center">${I(s[1],'style="width:24px;height:24px"')}</span><b style="font-size:17px">Geplant für diesen Bereich</b></div><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
 }
 function viewMehr(v){
-  v.innerHTML=topbar('Mehr')+`<div class="picker">${NAV.filter(n=>n[0]!=='-'&&!['start','planer','countdowns','apps'].includes(n[0])).map(n=>`<button class="pick" data-go="${n[0]}"><div class="row">${I(n[2],'style="width:20px;height:20px;color:var(--acc)"')}<b style="margin:0">${n[1]}</b></div><span>${n[3]?'kommt bald':'&nbsp;'}</span></button>`).join('')}</div>`;
+  const sub={countdowns:()=>{const c=upcomingCountdowns()[0];return c?`${diffDays(today(),c.date)} Tage · ${esc(c.name)}`:'Keine Countdowns';},apps:()=>`${D.apps.length} Apps`,
+    schule:()=>`Schnitt ${fmtG(totalAvg())} · ${openLearn().length} zu lernen`,finanzen:()=>`${eur0(monthStats(ym(today())).left)} übrig`,
+    planer:()=>`${tasksOn(today()).filter(t=>!t.done).length} offen heute`,einstellungen:()=>'Sicherung, Name, Backup'};
+  v.innerHTML=topbar('Alle Bereiche')+`<div class="areas">${NAV.filter(n=>n[0]!=='-'&&n[0]!=='start').map(n=>`<button class="card area ${n[3]?'soonA':''}" data-go="${n[0]}"><span class="aic">${I(n[2])}</span><b>${n[1]}</b><span class="muted">${n[3]?'kommt bald':(sub[n[0]]?sub[n[0]]():'')}</span></button>`).join('')}</div>`;
 }
-
 /* ================= EINSTELLUNGEN ================= */
 function viewSettings(v){
   const fkS=FK.cfg();
@@ -607,7 +894,7 @@ let SY={}; try{ SY=JSON.parse(localStorage.getItem(SYNC_KEY)||'{}'); }catch(e){ 
 const sySave=()=>{ try{ localStorage.setItem(SYNC_KEY,JSON.stringify(SY)); }catch(e){} };
 const syncOn=()=>!!(SY.owner&&SY.repo&&SY.token);
 let syState='idle', syMsg='', syT=null, syBusy=null;
-const COLLS=['tasks','countdowns','apps'];
+const COLLS=['tasks','countdowns','apps','subjects','grades','learn','cats','fixed','tx','pending'];
 function cloudDot(){ const c=!syncOn()?'#d97706':syState==='err'?'#dc2626':syState==='sync'?'#185fa5':'#0f6e56';
   const t=!syncOn()?'Nur auf diesem Gerät':syState==='err'?'Sync-Fehler':syState==='sync'?'Synchronisiere …':'Gesichert';
   return `<span class="dot" style="background:${c}"></span>${t}`; }
@@ -637,7 +924,7 @@ const baseOf=d=>{ const b={}; for(const c of COLLS) b[c]=(d[c]||[]).map(x=>x.id)
 function mergeData(loc,rem,base){
   const out={...rem,...loc};
   for(const c of COLLS){
-    const L=loc[c]||[], R=rem[c]||[], B=new Set((base&&base[c])||[]);
+    const L=(loc[c]||[]).filter(x=>base||!(x.def&&!x.u)||rem[c]==null), R=rem[c]||[], B=new Set((base&&base[c])||[]);
     const lm=new Map(L.map(x=>[x.id,x])), rm=new Map(R.map(x=>[x.id,x])); const res=[];
     for(const x of L){ if(!rm.has(x.id)){ if(B.has(x.id)) continue; res.push(x); continue; } const y=rm.get(x.id); res.push((y.u||0)>(x.u||0)?y:x); }
     for(const x of R){ if(lm.has(x.id)||B.has(x.id)) continue; res.push(x); }
