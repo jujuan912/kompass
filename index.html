@@ -290,7 +290,7 @@ textarea.inp{resize:vertical;min-height:80px}
    Daten: localStorage „kompass_v1“ + GitHub-Sicherung (kompass-daten.json)
    Formkurve: wird nur gelesen (formkurve-daten.json im Repo formkurve-daten)
    ===================================================================== */
-const VERSION='6.1 · Etappe 6';
+const VERSION='6.2 · Etappe 6';
 const KEY='kompass_v1', SYNC_KEY='kompass_sync', FK_CACHE='kompass_fk_cache', DATA_PATH='kompass-daten.json';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1783,18 +1783,20 @@ window.addEventListener('online',()=>syncNow());
 
 /* ================= FORMKURVE (nur lesen) ================= */
 function localFkSync(){ try{ const s=JSON.parse(localStorage.getItem('formkurve_sync')||'null'); return s&&s.token?s:null; }catch(e){ return null; } }
+const fkScore=d=>d?(d.workouts||[]).length:-1;
 const FK={
   data:null, at:0, err:'', src:'',
   cfg(){ try{ return Object.assign({repo:'formkurve-daten'},JSON.parse(localStorage.getItem('kompass_fk')||'{}')); }catch(e){ return {repo:'formkurve-daten'}; } },
   setCfg(c){ try{ localStorage.setItem('kompass_fk',JSON.stringify(c)); }catch(e){} },
   init(){ try{ const c=JSON.parse(localStorage.getItem(FK_CACHE)||'null'); if(c){ FK.data=c.data; FK.at=c.at; FK.src=c.src; } }catch(e){}
     // gleiches Gerät + gleiche Adresse: Formkurve-Daten direkt aus dem Browser lesen (immer aktuell)
-    try{ const loc=JSON.parse(localStorage.getItem('formkurve_v1')||'null'); if(loc&&loc.plans&&(loc.mod||0)>=(FK.data&&FK.data.mod||0)){ FK.data=loc; FK.src='lokal'; FK.at=Date.now(); } }catch(e){} },
+    try{ const loc=JSON.parse(localStorage.getItem('formkurve_v1')||'null'); if(loc&&loc.plans&&(loc.mod||0)>=(FK.data&&FK.data.mod||0)&&fkScore(loc)>=fkScore(FK.data)){ FK.data=loc; FK.src='lokal'; FK.at=Date.now(); } }catch(e){} },
   async refresh(force){
     if(!syncOn()) return; if(!force&&Date.now()-FK.at<5*60e3&&FK.src==='github') return;
     try{ const res=await readJson((p,o)=>ghFetch(SY.owner,FK.cfg().repo,SY.token,p,o),'formkurve-daten.json');
       if(!res){ FK.err='Datei formkurve-daten.json nicht gefunden'; return; }
-      const d=res.doc.data||res.doc; if(!FK.data||FK.src!=='lokal'||(d.mod||0)>=(FK.data.mod||0)){ FK.data=d; FK.src='github'; }
+      const d=res.doc.data||res.doc; // GitHub gewinnt, außer die Kopie auf diesem Gerät ist neuer UND hat mindestens genauso viele Workouts (verhindert, dass eine leere Alt-Kopie alles verdeckt)
+      if(!FK.data||FK.src!=='lokal'||(d.mod||0)>=(FK.data.mod||0)||fkScore(d)>fkScore(FK.data)){ FK.data=d; FK.src='github'; }
       FK.at=Date.now(); FK.err='';
       try{ localStorage.setItem(FK_CACHE,JSON.stringify({data:FK.data,at:FK.at,src:FK.src})); }catch(e){}
       if(ui.view==='start'||ui.view==='planer') render();
