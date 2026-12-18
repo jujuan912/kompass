@@ -189,6 +189,51 @@ textarea.inp{resize:vertical;min-height:80px}
 .mpick button{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:11px;border:1.5px solid var(--line);text-align:left}
 .mpick button.on{border-color:var(--acc);background:var(--accSoft)}.mpick .muted{font-size:12.5px}
 @media (max-width:900px){ .shopgrid{grid-template-columns:minmax(0,1fr)} }
+.bookTop,.sleepTop,.atlasTop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bookgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.book{display:flex;flex-direction:column;gap:4px;text-align:left}.book:hover{box-shadow:0 0 0 2px var(--accMid),var(--sh)}
+.book .why{font-size:13.5px;color:var(--ink2);margin-top:4px;font-style:italic}
+.stars{color:#d9e1de;font-size:13px;letter-spacing:1px;white-space:nowrap}.stars i{font-style:normal}.stars i.on{color:#e8a317}.stars.big{font-size:20px}
+.starpick{display:flex;align-items:center;gap:2px}.starpick button{font-size:30px;color:#d9e1de;line-height:1;padding:0 2px}.starpick button.on{color:#e8a317}
+.tonight{background:#185fa5;color:#fff}
+.sbarea{position:relative;display:flex;gap:6px;height:130px;align-items:flex-end;margin-top:8px}
+.sbarea .c{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;cursor:pointer}
+.sbarea i{display:block;width:100%;max-width:30px;border-radius:7px 7px 3px 3px}
+.sbarea em{position:absolute;left:0;right:0;border-top:2px dashed #8fb5a8;pointer-events:none}
+.slab{display:flex;gap:6px;margin-top:4px}.slab span{flex:1;text-align:center;font-size:11px;color:var(--ink3);font-weight:650;line-height:1.3}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cmp>div{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:12px;background:#f6f9f8}.cmp b{font-size:24px}.cmp .muted{font-size:12.5px}
+.mapcard{padding:12px}.worldmap{width:100%;height:auto;display:block;background:#eef5fb;border-radius:12px}
+.mapwrap{position:relative}.worldmap{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}.worldmap:active{cursor:grabbing}
+.mapbtns{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px;background:#fff;border-radius:12px;padding:4px;box-shadow:var(--sh)}
+.worldmap path{stroke:#fff;stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer;transition:opacity .15s}.worldmap path:hover{opacity:.75}
+.landgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.land{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.bucketHero{background:var(--acc);color:#fff}
+.ring{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#9fe1cb calc(var(--p)*1%),rgba(255,255,255,.18) 0)}
+.ring b{width:84px;height:84px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:24px;color:#fff}
+@media (max-width:900px){ .bookTop,.sleepTop,.atlasTop{grid-template-columns:minmax(0,1fr)} .bookTop>.card,.sleepTop>.card{grid-column:auto!important} .cmp{grid-template-columns:1fr} }
+.jstats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.jstats .card{padding:12px 14px}
+.jchip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:20px;border:1.5px solid var(--line);font-size:12.5px;font-weight:600;background:#fff}
+.jchip.off{opacity:.4;text-decoration:line-through}.jchip.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
+.jboard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.jcol{background:#e9efed;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:120px}
+@media (min-width:901px){.jcol{max-height:78vh;overflow-y:auto}}
+.jhead{display:flex;align-items:center;gap:8px;padding:2px 4px 4px}.jhead i{width:10px;height:10px;border-radius:50%}.jhead .muted{margin-left:auto;font-weight:700}
+.jcard{background:#fff;border-radius:12px;padding:10px 12px;text-align:left;border-left:4px solid;box-shadow:var(--sh);display:flex;flex-direction:column;gap:1px}.jcard:hover{box-shadow:0 0 0 2px var(--accMid),var(--sh)}
+.jr{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:20px;white-space:nowrap}
+.japps{margin-top:6px;font-size:12px;display:flex;flex-direction:column;gap:2px}
+.jres{font-size:10.5px;font-weight:700;padding:0 6px;border-radius:5px;color:#fff;background:#8a94a3}.jres.absage{background:#c0392b}.jres.zusage{background:#0f6e56}.jres.gespraech{background:#7c3aed}
+.jtag{font-size:11px;font-weight:650;padding:1px 7px;border-radius:20px;border:1.5px solid var(--line);color:var(--ink2)}
+.jcolsel{display:none;margin-bottom:10px}
+.jappl{display:flex;flex-direction:column;gap:8px}.jappr{display:grid;grid-template-columns:140px 1fr 110px 130px auto;gap:6px;align-items:center}.jappr .inp{padding:7px 8px}
+@media (max-width:1100px){ .jstats{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:900px){ .jcolsel{display:inline-flex} .jboard{grid-template-columns:minmax(0,1fr)} .jcol{display:none} .jcol.cur{display:flex} .jappr{grid-template-columns:1fr 1fr;padding:8px;border-radius:10px;background:#f6f9f8} }
+.goalHero{background:var(--acc);color:#fff}
+.gcats{display:flex;flex-direction:column;gap:8px;min-width:240px;flex:1}
+.goalgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.goal.won{box-shadow:0 0 0 2px #e8a317,var(--sh)}
+.gstep{gap:8px;padding:3px 0;font-size:14px;cursor:pointer}.gstep input{width:17px;height:17px;accent-color:var(--acc)}
+.gwid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px 18px}
 .areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .area{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;min-height:130px}
 .area .aic{width:44px;height:44px;border-radius:13px;background:var(--accSoft);color:var(--acc);display:grid;place-items:center;margin-bottom:4px}
@@ -231,7 +276,7 @@ textarea.inp{resize:vertical;min-height:80px}
    Daten: localStorage „kompass_v1“ + GitHub-Sicherung (kompass-daten.json)
    Formkurve: wird nur gelesen (formkurve-daten.json im Repo formkurve-daten)
    ===================================================================== */
-const VERSION='3.0 · Etappe 3';
+const VERSION='6.0 · Etappe 6';
 const KEY='kompass_v1', SYNC_KEY='kompass_sync', FK_CACHE='kompass_fk_cache', DATA_PATH='kompass-daten.json';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -276,6 +321,8 @@ const P={
  cloud:'<path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5z"/>',
  out:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
  note:'<path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 13h8M8 17h5"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+ brief:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
  arrowd:'<path d="M12 4v14M6 12l6 6 6-6"/>'
 };
 const I=(n,extra='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${extra}>${P[n]||''}</svg>`;
@@ -284,14 +331,12 @@ const I=(n,extra='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor
 const COLORS=['#0f6e56','#185fa5','#7c3aed','#c2410c','#b7791f','#be185d','#0e7490','#4d7c0f','#475569'];
 const DEFAULT_APPS=[
  ['Formkurve','🏋️','https://jujuan912.github.io/formkurve/','#0f6e56','Training & Ernährung'],
- ['Schreibwerk','✍️','','#185fa5','Texte & Word-Dateien'],
- ['PDF-Werkstatt','📄','','#c2410c','PDFs bearbeiten'],
- ['Tabellenwerk','📊','','#4d7c0f','Tabellen'],
+ ['Schreibwerk','✍️','https://jujuan912.github.io/schreibwerk/','#185fa5','Texte & Word-Dateien'],
+ ['PDF-Werkstatt','📄','https://jujuan912.github.io/pdf-werkstatt/PDF-Werkstatt.html','#c2410c','PDFs bearbeiten'],
+ ['Tabellenwerk','📊','https://jujuan912.github.io/Tabellenwerk/','#4d7c0f','Tabellen'],
  ['Wohnwerk','🛋️','https://jujuan912.github.io/wohnwerk/','#b7791f','Wohnung planen'],
  ['Stiftblock','🖊️','https://jujuan912.github.io/stiftblock/','#7c3aed','Notizen mit Stift'],
- ['Sprachkurve','🗣️','https://jujuan912.github.io/sprachkurve/','#0e7490','Sprachen lernen'],
- ['Reiseatlas','🌍','','#be185d','Reisen'],
- ['Bewerbungsübersicht','💼','','#475569','Bewerbungen']
+ ['Sprachkurve','🗣️','https://jujuan912.github.io/sprachkurve/','#0e7490','Sprachen lernen']
 ];
 const WTYPES={
  clock:{n:'Uhr & Datum',d:'Uhrzeit, Datum, Begrüßung, Motto',span:2},
@@ -310,7 +355,13 @@ const WTYPES={
  budget:{n:'Budgets',d:'Budget je Kategorie mit Balken',span:1},
  faellig:{n:'Bald abgebucht',d:'Anstehende Abbuchungen und Merker',span:1},
  essen:{n:'Essensplan',d:'Was es heute und morgen gibt',span:1},
- einkauf:{n:'Einkaufsliste',d:'Offene Artikel zum Abhaken',span:1}
+ einkauf:{n:'Einkaufsliste',d:'Offene Artikel zum Abhaken',span:1},
+ schlaf:{n:'Schlaf',d:'Letzte Nacht, Ø 7 Tage, Empfehlung für heute',span:1},
+ schlafchart:{n:'Schlaf-Verlauf',d:'14 Nächte als Balken mit Training',span:2},
+ buch:{n:'Bücher',d:'Was du gerade liest + Anzahl gelesen',span:1},
+ reise:{n:'Reisen',d:'Bereiste Länder + Bucketlist-Fortschritt',span:1},
+ bewerbung:{n:'Bewerbungen',d:'Offene Bewerbungen, Nachfassen, Wiedervorlagen',span:1},
+ ziele:{n:'Jahresziele',d:'Ziele des Jahres mit Fortschritt je Bereich',span:2}
 };
 const DEFAULT_SUBJECTS=[['f_ema','Elektrische Maschinen und Antriebe','#185fa5'],['f_robo','Robotertechnik','#7c3aed']];
 const DEFAULT_CATS=[['k_leb','Lebensmittel','🛒','#4d7c0f',0,0],['k_ess','Essen gehen','🍕','#c2410c',0,0],['k_frei','Freizeit','🎉','#be185d',0,0],
@@ -318,11 +369,11 @@ const DEFAULT_CATS=[['k_leb','Lebensmittel','🛒','#4d7c0f',0,0],['k_ess','Esse
  ['k_wohn','Wohnen','🏠','#b7791f',0,1],['k_abo','Abos & Handy','📱','#0e7490',0,1],['k_vers','Versicherungen','🛡️','#475569',0,1],['k_sonst','Sonstiges','📦','#64748b',0,0]];
 function defaults(){
   const t=0; // Standardwerte gelten als „uralt“, damit beim ersten Abgleich die gesicherten Daten gewinnen
-  return {v:3,mod:0,
+  return {v:6,mod:0,
     settings:{name:'Julian',motto:'Schritt für Schritt zum Techniker.',u:t},
-    dash:[{id:'w1',type:'clock',span:2},{id:'w2',type:'countdown',span:1,opt:{}},{id:'w3',type:'fk_today',span:1},
+    dash:[{id:'w1',type:'clock',span:2},{id:'w18',type:'ziele',span:2},{id:'w2',type:'countdown',span:1,opt:{}},{id:'w3',type:'fk_today',span:1},
           {id:'w4',type:'today',span:1},{id:'w5',type:'week',span:1},{id:'w6',type:'fk_week',span:2},
-          {id:'w9',type:'schule',span:1},{id:'w10',type:'finanzen',span:1},{id:'w11',type:'faellig',span:1},{id:'w12',type:'essen',span:1},{id:'w13',type:'einkauf',span:1},
+          {id:'w9',type:'schule',span:1},{id:'w10',type:'finanzen',span:1},{id:'w11',type:'faellig',span:1},{id:'w12',type:'essen',span:1},{id:'w13',type:'einkauf',span:1},{id:'w14',type:'schlaf',span:1},{id:'w15',type:'buch',span:1},{id:'w16',type:'reise',span:1},{id:'w17',type:'bewerbung',span:1},
           {id:'w7',type:'apps',span:3},{id:'w8',type:'note',span:1}],
     dashU:t,
     tasks:[], countdowns:[{id:'cd_abschluss',name:'Abschlussprüfung Techniker',date:'2027-07-01',emoji:'🎓',color:'#0f6e56',u:t,def:1}],
@@ -330,7 +381,7 @@ function defaults(){
     note:{text:'',u:t},
     subjects:DEFAULT_SUBJECTS.map(([id,name,color],i)=>({id,name,color,ord:i,u:t,def:1})), grades:[], learn:[],
     cats:DEFAULT_CATS.map(([id,name,icon,color,budget,fix],i)=>({id,name,icon,color,budget,fix,ord:i,u:t,def:1})),
-    fixed:[], tx:[], pending:[], recipes:[], meals:[], preps:[], shopx:[], shopck:[]};
+    fixed:[], tx:[], pending:[], recipes:[], meals:[], preps:[], shopx:[], shopck:[], books:[], sleep:[], lands:[], bucket:[], jobs:[], goals:[]};
 }
 let D;
 function load(){
@@ -347,6 +398,23 @@ function load(){
     for(const [id,type] of [['w12','essen'],['w13','einkauf']]) if(!D.dash.some(w=>w.type===type)) D.dash.splice(at++,0,{id,type,span:1});
     D.v=3; D.dashU=Date.now(); try{ localStorage.setItem(KEY,JSON.stringify(D)); }catch(e){}
   }
+  if(raw&&(raw.v||1)<4){ // Etappe 4: Schlaf, Bücher, Reisen
+    let at=D.dash.findIndex(w=>w.type==='apps'); if(at<0) at=D.dash.length;
+    for(const [id,type] of [['w14','schlaf'],['w15','buch'],['w16','reise']]) if(!D.dash.some(w=>w.type===type)) D.dash.splice(at++,0,{id,type,span:1});
+    D.v=4; D.dashU=Date.now(); try{ localStorage.setItem(KEY,JSON.stringify(D)); }catch(e){}
+  }
+  if(raw&&(raw.v||1)<5){ // Etappe 5: Bewerbungen + Links der Apps
+    let at=D.dash.findIndex(w=>w.type==='apps'); if(at<0) at=D.dash.length;
+    if(!D.dash.some(w=>w.type==='bewerbung')) D.dash.splice(at,0,{id:'w17',type:'bewerbung',span:1});
+    const L={Schreibwerk:'https://jujuan912.github.io/schreibwerk/',Tabellenwerk:'https://jujuan912.github.io/Tabellenwerk/','PDF-Werkstatt':'https://jujuan912.github.io/pdf-werkstatt/PDF-Werkstatt.html',Wohnwerk:'https://jujuan912.github.io/wohnwerk/'};
+    D.apps.forEach(a=>{ if(!a.url&&L[a.name]){ a.url=L[a.name]; a.u=Date.now(); } });
+    D.apps=D.apps.filter(a=>!(!a.url&&['Reiseatlas','Bewerbungsübersicht'].includes(a.name)));
+    D.v=5; D.dashU=Date.now(); try{ localStorage.setItem(KEY,JSON.stringify(D)); }catch(e){}
+  }
+  if(raw&&(raw.v||1)<6){ // Jahresziele: Kachel direkt nach Uhr & Datum
+    if(!D.dash.some(w=>w.type==='ziele')){ const at=D.dash.findIndex(w=>w.type==='clock'); D.dash.splice(at+1,0,{id:'w18',type:'ziele',span:2}); }
+    D.v=6; D.dashU=Date.now(); try{ localStorage.setItem(KEY,JSON.stringify(D)); }catch(e){}
+  }
 }
 function save(silent){
   D.mod=Date.now();
@@ -358,9 +426,9 @@ const touch=o=>{o.u=Date.now();delete o.def;return o;};
 /* ---------- UI-Zustand ---------- */
 const ui={view:'start',editing:false};
 const NAV=[
- ['start','Start','home'],['planer','Tagesplaner','plan'],['countdowns','Countdowns','cd'],['apps','Weitere Apps','apps'],
+ ['start','Start','home'],['ziele','Ziele','target'],['planer','Tagesplaner','plan'],['countdowns','Countdowns','cd'],['apps','Weitere Apps','apps'],
  ['-','Bereiche'],
- ['schule','Schule','school'],['finanzen','Finanzen','money'],['schlaf','Schlaf','sleep',1],['kueche','Küche','food'],['buecher','Bücher','book',1],['reise','Reiseatlas','travel',1],
+ ['schule','Schule','school'],['finanzen','Finanzen','money'],['schlaf','Schlaf','sleep'],['kueche','Küche','food'],['buecher','Bücher','book'],['reise','Reiseatlas','travel'],['bewerbungen','Bewerbungen','brief'],
  ['-'],
  ['einstellungen','Einstellungen','gear']
 ];
@@ -381,7 +449,7 @@ function go(v){ ui.view=v; ui.editing=false; render(); window.scrollTo(0,0); }
 function render(){
   renderNav();
   const v=$('#view');
-  const map={start:viewStart,planer:viewPlaner,countdowns:viewCountdowns,apps:viewApps,einstellungen:viewSettings,mehr:viewMehr,schule:viewSchule,finanzen:viewFinanzen,kueche:viewKueche};
+  const map={start:viewStart,planer:viewPlaner,countdowns:viewCountdowns,apps:viewApps,einstellungen:viewSettings,mehr:viewMehr,schule:viewSchule,finanzen:viewFinanzen,kueche:viewKueche,buecher:viewBuecher,schlaf:viewSchlaf,reise:viewReise,bewerbungen:viewBewerbungen,ziele:viewZiele};
   (map[ui.view]||viewSoon)(v);
 }
 function topbar(title,sub,right=''){ return `<div class="top"><div><h1>${title}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div><div class="grow"></div>${right}</div>`; }
@@ -475,6 +543,21 @@ const WB={
  essen(){ const t=today(), pr=prepsOf(monday(t)).filter(Boolean).map(p=>recipeOf(p.recipe)).filter(Boolean);
    return wh('Essensplan','kueche')+`<div style="margin-bottom:10px;padding:8px 10px;border-radius:11px;background:#f1f6f4"><div class="muted" style="font-size:12px;font-weight:700">🍱 MEAL PREP DIESE WOCHE</div><div style="font-size:14px;font-weight:600;margin-top:2px">${pr.length?pr.map(r=>esc(r.name)).join(' · '):'<span style="color:var(--ink3);font-weight:500">noch nicht gewählt</span>'}</div></div>`+[0,1].map(i=>{ const d=addDays(t,i); return `<div style="margin-bottom:8px"><div class="muted" style="font-size:12px;font-weight:700">${i?'MORGEN':'HEUTE'}</div>${SLOTS.map(([k,n])=>{ const m=mealAt(d,k); return `<button class="row" data-ms="${d}|${k}" style="width:100%;padding:4px 0;font-size:14px;text-align:left"><span class="muted" style="width:52px;font-size:12.5px">${n}</span><span style="flex:1;${m?'font-weight:600':'color:var(--ink3)'}">${m?esc(mealLabel(m)):'– planen'}</span></button>`; }).join('')}</div>`; }).join(''); },
  einkauf(){ const l=shopList(7), open=l.filter(x=>!x.state); return wh(`Einkaufsliste · ${open.length} offen`,'kueche')+(open.length?open.slice(0,6).map(shopRow).join('')+(open.length>6?`<div class="muted" style="font-size:12.5px;margin-top:6px">+ ${open.length-6} weitere</div>`:''):'<div class="empty">Nichts offen.</div>')+`<div class="add"><input id="shopAdd" placeholder="+ Artikel (Enter)"></div>`; },
+ schlaf(){ const t=today(), e=D.sleep.find(x=>x.id===t), st=sleepStats(7), tn=sleepTonight();
+   return wh('Schlaf','schlaf')+(e?`<div class="row" style="align-items:baseline;gap:6px"><span class="cdnum" style="font-size:34px;color:${sleepDur(e)>=sleepGoal()?'var(--acc)':'#b7791f'}">${fmtH(sleepDur(e))}</span><span class="muted" style="font-size:13px">letzte Nacht</span></div>`:`<button class="btn sm pri" id="wSl">🌙 Letzte Nacht eintragen</button>`)+
+   `<div class="muted" style="font-size:13px;margin-top:6px">Ø 7 Tage: <b style="color:var(--ink)">${fmtH(st.avg)}</b></div><div style="margin-top:10px;padding:8px 10px;border-radius:11px;background:#f1f6f4;font-size:13.5px">Heute bis <b>${fmtMin(tn.bed)}</b> ins Bett<div class="muted" style="font-size:12px">${esc(tn.why)}</div></div>`; },
+ schlafchart(){ return wh('Schlaf · 14 Nächte','schlaf')+sleepChart(14); },
+ buch(){ const r=D.books.filter(b=>b.status==='reading'), n=D.books.filter(b=>b.status!=='reading').length;
+   return wh('Bücher','buecher')+`<div class="muted" style="font-size:12px;font-weight:700">📖 LESE GERADE</div>${r.length?r.map(b=>`<div style="font-weight:650;margin-top:2px">${esc(b.title)}</div>`).join(''):'<div class="muted" style="font-size:13.5px">nichts</div>'}<div class="row" style="align-items:baseline;gap:6px;margin-top:10px"><span class="cdnum" style="font-size:30px">${n}</span><span class="muted" style="font-size:13px">Bücher gelesen</span></div>`; },
+ reise(){ const v=visited().length, all=D.bucket.length, d=D.bucket.filter(b=>b.done).length, nx=D.bucket.find(b=>!b.done);
+   return wh('Reisen','reise')+`<div class="row" style="align-items:baseline;gap:6px"><span class="cdnum" style="font-size:34px;color:var(--acc)">${v}</span><span class="muted" style="font-size:13px">Länder bereist</span></div>
+   <div style="margin-top:10px;font-size:13px"><div class="row"><span style="flex:1">Bucketlist</span><b>${d}/${all}</b></div><div class="prog" style="margin-top:4px"><i style="width:${all?d/all*100:0}%"></i></div>${nx?`<div class="muted" style="font-size:12.5px;margin-top:6px">Als Nächstes: <b style="color:var(--ink)">${esc(nx.text)}</b></div>`:''}</div>`; },
+ bewerbung(){ const st=jStats(), todo=st.overdue.length+st.wv.filter(a=>a.absage.wv<=today()).length;
+   return wh('Bewerbungen','bewerbungen')+`<div class="row" style="gap:14px">${[['beworben',st.sent,''],['offen',st.open,'#185fa5'],['Zusagen',st.yes,'#0f6e56']].map(([l,n,c])=>`<div><div style="font-size:26px;font-weight:700;${c?`color:${c}`:''}">${n}</div><div class="muted" style="font-size:12px">${l}</div></div>`).join('')}</div>
+   ${todo?`<div style="margin-top:10px;padding:8px 10px;border-radius:11px;background:var(--amberSoft);color:var(--amber);font-size:13.5px;font-weight:600">${st.overdue.length?`📞 ${st.overdue.length}× nachfassen`:''}${st.overdue.length&&st.wv.filter(a=>a.absage.wv<=today()).length?' · ':''}${st.wv.filter(a=>a.absage.wv<=today()).length?`🔁 ${st.wv.filter(a=>a.absage.wv<=today()).length} Wiedervorlage`:''}</div>`:`<div class="muted" style="font-size:13px;margin-top:10px">${st.firms} Firmen auf der Liste</div>`}`; },
+ ziele(){ const y=ui.gYear, gs=goalsOf(y); if(!gs.length) return wh(`Ziele ${y}`,'ziele','Anlegen')+'<div class="empty">Noch keine Jahresziele – leg fest, was du dieses Jahr erreichen willst.</div>';
+   return wh(`Ziele ${y} · ${gs.filter(g=>gPct(g)>=100).length}/${gs.length} erreicht`,'ziele')+`<div class="gwid">${GCATS.map(([k,n,c,ic])=>{ const cg=gs.filter(g=>g.cat===k); if(!cg.length) return ''; const p=Math.round(avg(cg.map(gPct)));
+     return `<div><div class="row" style="font-size:13.5px"><span style="flex:1;font-weight:650">${ic} ${n}</span><b style="color:${c}">${p}%</b></div><div class="prog" style="margin:4px 0 2px"><i style="width:${p}%;background:${c}"></i></div><div class="muted" style="font-size:12px">${cg.length} Ziel${cg.length>1?'e':''} · ${cg.filter(g=>gPct(g)>=100).length} erreicht</div></div>`; }).join('')}</div>`; },
  note(w){ return wh('Schnellnotiz')+`<textarea class="inp" data-note style="flex:1;min-height:110px;border:0;background:#f6f9f8" placeholder="Gedanken, Ideen, Merker …">${esc(D.note.text||'')}</textarea>`; }
 };
 function fkMissing(){ return `<div class="empty">Formkurve ist noch nicht verbunden.<br><a href="#" data-go="einstellungen" style="color:var(--acc);font-weight:650">In den Einstellungen verbinden →</a></div>`; }
@@ -488,13 +571,13 @@ function bindWidgets(v){
     if(a==='del'){ D.dash.splice(i,1); }
     if(a==='opt'){ return widgetOpt(w); }
     D.dashU=Date.now(); save(); render(); });
-  bindTasks(v); bindLearn(v); bindFin(v); bindShop(v); $$('[data-ms]',v).forEach(b=>b.onclick=()=>{ const [d,s2]=b.dataset.ms.split('|'); planMeal(d,s2); });
+  bindTasks(v); bindLearn(v); bindFin(v); bindShop(v); $('#wSl',v)?.addEventListener('click',()=>editSleep()); $$('[data-ms]',v).forEach(b=>b.onclick=()=>{ const [d,s2]=b.dataset.ms.split('|'); planMeal(d,s2); });
   const n=$('[data-note]',v); if(n){ let t; n.oninput=()=>{ clearTimeout(t); t=setTimeout(()=>{ D.note={text:n.value,u:Date.now()}; save(); },600); }; }
   $$('[data-applink]',v).forEach(a=>a.onclick=e=>{ e.preventDefault(); const ap=D.apps.find(x=>x.id===a.dataset.applink); if(ap) editApp(ap); });
 }
 function addWidget(){
   const sb=sheet('Kachel hinzufügen',`<div class="picker">${Object.entries(WTYPES).map(([k,t])=>`<button class="pick" data-t="${k}"><b>${t.n}</b><span>${t.d}</span></button>`).join('')}</div>
-   <p class="muted" style="font-size:12.5px;margin:14px 0 0">Weitere Kacheln (Schlaf, Bücher, Reisen) kommen mit den nächsten Etappen.</p>`);
+   `);
   $$('[data-t]',sb).forEach(b=>b.onclick=()=>{ D.dash.push({id:uid(),type:b.dataset.t,span:WTYPES[b.dataset.t].span,opt:{}}); D.dashU=Date.now(); save(); closeSheet(); render(); toast('Kachel hinzugefügt'); });
 }
 function widgetOpt(w){
@@ -1043,6 +1126,450 @@ function importFkRecipes(){ const F=fk(); const list=(F&&F.recipes||[]).filter(r
     ings:(r.ings||[]).map(z=>({name:z.name+(z.brand?` (${z.brand})`:''),qty:z.g!=null?Math.round(z.g*10)/10:null,unit:z.g!=null?'g':''})),u:Date.now()}); n++; }
   save(); render(); toast(`${n} Rezept${n==1?'':'e'} übernommen`); }
 
+/* ================= BÜCHER ================= */
+ui.bTab='read'; ui.bq='';
+const stars=(n,big)=>`<span class="stars${big?' big':''}">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}">★</i>`).join('')}</span>`;
+function viewBuecher(v){
+  const read=D.books.filter(b=>b.status!=='reading').sort((a,b)=>(b.fin||'').localeCompare(a.fin||'')||b.u-a.u), reading=D.books.filter(b=>b.status==='reading');
+  const q=ui.bq.toLowerCase(), list=read.filter(b=>!q||(b.title+' '+(b.author||'')).toLowerCase().includes(q));
+  const avgR=avg(read.filter(b=>b.r).map(b=>b.r));
+  let h=topbar('Bücher','Was du gelesen hast und wie du es fandest',`<button class="btn" id="bExp">${I('out')}Für KI exportieren</button><button class="btn pri" id="bNew">${I('plus')}Buch</button>`);
+  h+=`<div class="bookTop"><div class="card"><div class="lbl">Gelesen</div><div class="big" style="margin-top:6px">${read.length}</div><div class="muted" style="font-size:13px">${avgR?`Ø ${avgR.toFixed(1).replace('.',',')} Sterne`:'noch keine Bewertung'} · ${read.filter(b=>(b.fin||'').startsWith(String(new Date().getFullYear()))).length} dieses Jahr</div></div>
+    <div class="card" style="grid-column:span 2"><div class="wh" style="display:flex;margin-bottom:6px"><div class="lbl" style="flex:1">📖 Lese gerade</div><button class="btn sm ghost" id="bNewR">${I('plus')}Buch</button></div>
+    ${reading.length?reading.map(b=>`<div class="row" style="padding:8px 0;border-bottom:1px solid #eef2f1;gap:10px"><div style="flex:1;min-width:0"><b>${esc(b.title)}</b><div class="muted" style="font-size:12.5px">${[esc(b.author||''),b.start?`seit ${fmtShort(b.start)}`:''].filter(Boolean).join(' · ')}</div></div><button class="btn sm pri" data-bf="${b.id}">${I('check')}Fertig</button><button class="ibtn" data-be="${b.id}">${I('edit')}</button></div>`).join(''):'<div class="empty">Gerade kein Buch – leg eins an, das du liest.</div>'}</div></div>
+   <div class="row wrap" style="margin:20px 0 10px;gap:10px"><div class="weekhead" style="margin:0;flex:1">Gelesene Bücher</div><input class="inp" id="bq" value="${esc(ui.bq)}" placeholder="Suchen …" style="max-width:260px"></div>
+   <div class="bookgrid">${list.map(b=>`<button class="card book" data-be="${b.id}"><div class="row" style="align-items:flex-start;gap:8px"><b style="flex:1;font-size:15.5px">${esc(b.title)}</b>${stars(b.r||0)}</div>
+     <div class="muted" style="font-size:12.5px">${esc(b.author||'')}${b.fin?`${b.author?' · ':''}${b.fin.length===4?b.fin:fmtShort(b.fin)}`:''}</div>
+     ${b.why?`<div class="why">„${esc(b.why)}“</div>`:'<div class="muted" style="font-size:12.5px;font-style:italic">Noch keine Begründung</div>'}</button>`).join('')||'<div class="empty">Noch keine gelesenen Bücher.</div>'}</div>`;
+  v.innerHTML=h;
+  $('#bNew').onclick=()=>editBook(null,'read'); $('#bNewR').onclick=()=>editBook(null,'reading');
+  $$('[data-be]',v).forEach(b=>b.onclick=()=>editBook(D.books.find(x=>x.id===b.dataset.be)));
+  $$('[data-bf]',v).forEach(b=>b.onclick=()=>{ const bk=D.books.find(x=>x.id===b.dataset.bf); editBook(bk,'read',true); });
+  const bq=$('#bq',v); bq.oninput=()=>{ ui.bq=bq.value; const p=bq.selectionStart; render(); const n=$('#bq'); n.focus(); n.setSelectionRange(p,p); };
+  $('#bExp').onclick=exportBooks;
+}
+function editBook(b,status,finishing){
+  const o=b; b=b?{...b}:{id:uid(),title:'',author:'',status:status||'read',r:0,why:'',fin:status==='reading'?'':today(),start:status==='reading'?today():''};
+  if(finishing){ b.status='read'; if(!b.fin) b.fin=today(); }
+  const isR=()=>b.status!=='reading';
+  const sb=sheet(finishing?'Buch fertig – wie fandest du es?':o?'Buch bearbeiten':'Neues Buch',`<div class="field"><span>Titel</span><input class="inp" id="bT" value="${esc(b.title)}" placeholder="z. B. Die Tribute von Panem 2"></div>
+   <div class="field"><span>Autor (optional)</span><input class="inp" id="bA" value="${esc(b.author||'')}"></div>
+   <div class="field"><span>Status</span><div class="seg" id="bS"><button data-s="read" class="${isR()?'on':''}">Gelesen</button><button data-s="reading" class="${isR()?'':'on'}">Lese gerade</button></div></div>
+   <div id="bRead" style="${isR()?'':'display:none'}">
+     <div class="field"><span>Bewertung</span><div class="starpick">${[1,2,3,4,5].map(i=>`<button data-r="${i}" class="${i<=(b.r||0)?'on':''}">★</button>`).join('')}<span class="muted" id="bRl" style="margin-left:8px;font-size:13px"></span></div></div>
+     <div class="field"><span>Warum? (was hat dir gefallen oder nicht)</span><textarea class="inp" id="bW" placeholder="z. B. Extrem spannend, konnte nicht aufhören – Ende etwas schwach">${esc(b.why||'')}</textarea></div>
+     <div class="field"><span>Fertig gelesen am (oder nur das Jahr)</span><input class="inp" id="bF" value="${esc(b.fin||'')}" placeholder="2026 oder 2026-11-20"></div></div>
+   <div id="bErr" style="color:var(--warn);font-size:13px;margin:-4px 0 8px"></div>
+   <div class="row">${o?`<button class="btn danger" id="bX">${I('trash')}Löschen</button>`:''}<div class="grow"></div><button class="btn pri" id="bOk">Speichern</button></div>`);
+  const RL=['','Gar nicht meins','Naja','Ganz okay','Gut','Großartig'];
+  const sr=()=>{ $$('[data-r]',sb).forEach(x=>x.classList.toggle('on',+x.dataset.r<=b.r)); $('#bRl',sb).textContent=RL[b.r||0]; }; sr();
+  $$('[data-r]',sb).forEach(x=>x.onclick=()=>{ b.r=+x.dataset.r; sr(); $('#bErr',sb).textContent=''; });
+  $$('[data-s]',sb).forEach(x=>x.onclick=()=>{ b.status=x.dataset.s; $$('[data-s]',sb).forEach(y=>y.classList.toggle('on',y===x)); $('#bRead',sb).style.display=isR()?'':'none'; });
+  $('#bOk',sb).onclick=()=>{ b.title=$('#bT',sb).value.trim(); if(!b.title){ $('#bErr',sb).textContent='Titel fehlt'; return; }
+    if(isR()&&!b.r){ $('#bErr',sb).textContent='Bitte 1–5 Sterne vergeben'; return; }
+    b.author=$('#bA',sb).value.trim(); b.why=$('#bW',sb).value.trim(); b.fin=isR()?$('#bF',sb).value.trim():''; touch(b);
+    if(o) Object.assign(o,b); else D.books.push(b); save(); closeSheet(); render(); toast(finishing?'Glückwunsch zum ausgelesenen Buch!':'Gespeichert'); };
+  if(o) $('#bX',sb).onclick=()=>{ D.books=D.books.filter(x=>x.id!==o.id); save(); closeSheet(); render(); };
+}
+function booksText(){
+  const read=D.books.filter(b=>b.status!=='reading').sort((a,b)=>(b.r||0)-(a.r||0)), reading=D.books.filter(b=>b.status==='reading');
+  return `Hier ist meine Leseliste mit Bewertung (1–5 Sterne) und Begründung. Bitte schau dir an, was mir gefällt und was nicht, und empfiehl mir 3–5 Bücher, die ich als Nächstes lesen sollte – jeweils mit kurzer Begründung, warum es zu mir passt. Bücher, die ich schon gelesen habe, bitte nicht empfehlen.\n\nGELESEN (${read.length}):\n`+
+   read.map(b=>`- ${b.title}${b.author?` (${b.author})`:''} – ${b.r||'?'}/5${b.why?`: ${b.why}`:''}`).join('\n')+
+   (reading.length?`\n\nLESE GERADE:\n`+reading.map(b=>`- ${b.title}${b.author?` (${b.author})`:''}`).join('\n'):'');
+}
+async function exportBooks(){ const txt=booksText();
+  const sb=sheet('Leseliste für die KI',`<p class="muted" style="margin:0 0 10px;font-size:13.5px">Fertiger Text mit Bitte um Empfehlungen – einfach an Claude schicken.</p><textarea class="inp" id="bTx" style="min-height:260px;font-size:13px">${esc(txt)}</textarea>
+   <div class="row" style="margin-top:12px"><div class="grow"></div>${navigator.share?`<button class="btn" id="bSh">${I('out')}Teilen</button>`:''}<button class="btn pri" id="bCp">Kopieren</button></div>`);
+  $('#bCp',sb).onclick=async()=>{ try{ await navigator.clipboard.writeText(txt); toast('Kopiert – jetzt im Chat einfügen'); }catch(e){ $('#bTx',sb).select(); toast('Markiert – mit Strg+C kopieren'); } };
+  $('#bSh',sb)?.addEventListener('click',async()=>{ try{ await navigator.share({title:'Meine Leseliste',text:txt}); }catch(e){} });
+}
+
+/* ================= SCHLAF ================= */
+const tmin=s=>{ const [h,m]=String(s||'').split(':').map(Number); return isFinite(h)?h*60+(m||0):null; };
+const fmtMin=m=>`${pad(Math.floor(((m%1440)+1440)%1440/60))}:${pad(Math.round(((m%60)+60)%60))}`;
+function sleepDur(e){ const b=tmin(e.bed), w=tmin(e.wake); if(b==null||w==null) return null; let d=w-b; if(d<=0) d+=1440; return d/60; }
+const fmtH=h=>h==null?'–':`${Math.floor(h)}:${pad(Math.round((h%1)*60))} h`;
+function trainedOn(d){ const F=fk(); return F?(F.workouts||[]).filter(w=>w.date===d):[]; }
+function sleepGoal(){ return D.settings.sleepGoal||8; }
+function sleepStats(days=7){ const t=today(); const es=[]; for(let i=0;i<days;i++){ const d=addDays(t,-i); const e=D.sleep.find(x=>x.id===d); if(e&&sleepDur(e)!=null) es.push(e); }
+  const durs=es.map(sleepDur); const a=avg(durs); const debt=es.reduce((s,e)=>s+(sleepGoal()-sleepDur(e)),0);
+  const tr=[],rest=[]; for(let i=0;i<30;i++){ const d=addDays(t,-i), e=D.sleep.find(x=>x.id===d); if(!e||sleepDur(e)==null) continue; (trainedOn(addDays(d,-1)).length?tr:rest).push(e); }
+  return {n:es.length,avg:a,debt,qAvg:avg(es.filter(e=>e.q).map(e=>e.q)),trAvg:avg(tr.map(sleepDur)),restAvg:avg(rest.map(sleepDur)),trQ:avg(tr.filter(e=>e.q).map(e=>e.q)),restQ:avg(rest.filter(e=>e.q).map(e=>e.q)),trN:tr.length,restN:rest.length}; }
+function sleepTonight(){ // Empfehlung für heute Nacht
+  const t=today(), wakes=[]; for(let i=0;i<14;i++){ const e=D.sleep.find(x=>x.id===addDays(t,-i)); if(e&&tmin(e.wake)!=null) wakes.push(tmin(e.wake)); }
+  const wake=wakes.length?Math.round(avg(wakes)/5)*5:6*60+30; const trained=trainedOn(t).length>0||fkPlansOn(t).length>0, tomorrow=fkPlansOn(addDays(t,1));
+  const hard=trained; const goal=sleepGoal()+(hard?0.5:0); const bed=Math.floor((wake-goal*60)/5)*5;
+  return {wake,goal,bed,trained,tomorrow,why:hard?`Heute ${trainedOn(t).length?'trainiert':'Training geplant'} → +30 min für die Regeneration`:'Ruhetag → normales Schlafziel'}; }
+function sleepChart(days=14){ const t=today(), g=sleepGoal(), max=Math.max(10,g+1); let bars='', lab='';
+  for(let i=days-1;i>=0;i--){ const d=addDays(t,-i), e=D.sleep.find(x=>x.id===d), h=e?sleepDur(e):null, tr=trainedOn(addDays(d,-1)).length>0;
+    bars+=`<div class="c" data-sl="${d}" title="${fmtShort(d)}: ${h!=null?fmtH(h):'kein Eintrag'}${tr?' · Training am Vortag':''}"><i style="height:${h!=null?Math.max(3,h/max*100):2}%;background:${h==null?'#e8eeec':h>=g?'var(--acc)':h>=g-1?'#b7791f':'#dc2626'}"></i></div>`;
+    lab+=`<span>${tr?'🏋️<br>':''}${WDS[dow(d)]}</span>`; }
+  return `<div class="sbarea">${bars}<em style="bottom:${g/max*100}%"></em></div><div class="slab">${lab}</div>`; }
+function viewSchlaf(v){
+  const st=sleepStats(7), tn=sleepTonight(), t=today(), last=D.sleep.find(x=>x.id===t)||D.sleep.find(x=>x.id===addDays(t,-1));
+  const list=D.sleep.slice().sort((a,b)=>b.id.localeCompare(a.id)).slice(0,21);
+  v.innerHTML=topbar('Schlaf','Schlaf im Zusammenhang mit deinem Training aus Formkurve',`<button class="btn pri" id="slNew">${I('plus')}Nacht eintragen</button>`)+
+  `<div class="sleepTop">
+    <div class="card"><div class="lbl">Letzte Nacht</div>${last?`<div class="big" style="margin-top:6px;color:${sleepDur(last)>=sleepGoal()?'var(--acc)':'#b7791f'}">${fmtH(sleepDur(last))}</div><div class="muted" style="font-size:13px">${esc(last.bed)} – ${esc(last.wake)}${last.q?` · Qualität ${last.q}/5`:''}</div>`:`<div class="empty" style="margin-top:8px">Noch nicht eingetragen.</div><button class="btn sm pri" id="slNew2" style="margin-top:6px">Jetzt eintragen</button>`}</div>
+    <div class="card"><div class="lbl">Ø letzte 7 Nächte</div><div class="big" style="margin-top:6px">${fmtH(st.avg)}</div><div class="muted" style="font-size:13px">${st.n} von 7 eingetragen${st.n?` · ${st.debt>0?`${fmtH(st.debt)} Schlafschuld`:'kein Defizit 👍'}`:''}</div></div>
+    <div class="card tonight"><div class="lbl" style="color:#9fe1cb">🌙 Heute Nacht</div><div class="big" style="margin-top:6px;color:#fff">bis ${fmtMin(tn.bed)}</div><div style="font-size:13px;color:#e1f5ee">ins Bett für ${fmtH(tn.goal)} bis ${fmtMin(tn.wake)} Uhr<br>${esc(tn.why)}${tn.tomorrow.length?`<br>Morgen: ${esc(tn.tomorrow.map(p=>p.name).join(', '))}`:''}</div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="row" style="margin-bottom:6px"><div class="lbl" style="flex:1">Letzte 14 Nächte</div><span class="muted" style="font-size:12px">Linie = Ziel ${fmtH(sleepGoal())} · 🏋️ = Training am Vortag</span></div>${sleepChart(14)}</div>
+  <div class="sleepTop" style="margin-top:16px">
+    <div class="card" style="grid-column:span 2"><div class="lbl" style="margin-bottom:10px">Sport & Schlaf (letzte 30 Tage)</div>${fk()?`
+      <div class="cmp"><div><span class="muted">Nach Trainingstagen</span><b>${fmtH(st.trAvg)}</b><span class="muted">${st.trQ?`Qualität ${st.trQ.toFixed(1).replace('.',',')}/5 · `:''}${st.trN} Nächte</span></div>
+      <div><span class="muted">Nach Ruhetagen</span><b>${fmtH(st.restAvg)}</b><span class="muted">${st.restQ?`Qualität ${st.restQ.toFixed(1).replace('.',',')}/5 · `:''}${st.restN} Nächte</span></div></div>
+      <p class="muted" style="font-size:13px;margin:12px 0 0">${st.trN>=3&&st.restN>=3?(st.trAvg<st.restAvg?`Nach dem Training schläfst du im Schnitt ${Math.round((st.restAvg-st.trAvg)*60)} min <b>kürzer</b> – genau dann bräuchtest du mehr für die Regeneration.`:`Nach dem Training schläfst du ${Math.round((st.trAvg-st.restAvg)*60)} min länger – gut für die Regeneration.`):'Sobald ein paar Nächte eingetragen sind, siehst du hier den Vergleich.'}</p>`:fkMissing()}</div>
+    <div class="card"><div class="lbl" style="margin-bottom:8px">Schlafziel</div><div class="row"><button class="btn sm" id="gM">−</button><b style="flex:1;text-align:center;font-size:20px">${fmtH(sleepGoal())}</b><button class="btn sm" id="gP">+</button></div><p class="muted" style="font-size:12.5px;margin:10px 0 0">An Trainingstagen empfiehlt Kompass 30 min mehr.</p></div>
+  </div>
+  <div class="weekhead">Einträge</div><div class="card">${list.map(e=>`<button class="txrow" data-sl="${e.id}"><span class="ic" style="background:#e6f1fb">🌙</span><div style="flex:1;text-align:left"><b>${WD[dow(e.id)]}, ${fmtShort(e.id)}</b><div class="muted" style="font-size:12.5px">${esc(e.bed)} – ${esc(e.wake)}${e.note?' · '+esc(e.note):''}${trainedOn(addDays(e.id,-1)).length?' · 🏋️ Vortag':''}</div></div><div style="text-align:right"><b>${fmtH(sleepDur(e))}</b>${e.q?`<div>${stars(e.q)}</div>`:''}</div></button>`).join('')||'<div class="empty">Noch keine Nächte eingetragen.</div>'}</div>`;
+  $('#slNew').onclick=()=>editSleep(); $('#slNew2')?.addEventListener('click',()=>editSleep());
+  $$('[data-sl]',v).forEach(b=>b.onclick=()=>editSleep(b.dataset.sl));
+  $('#gM').onclick=()=>{ D.settings.sleepGoal=Math.max(5,sleepGoal()-.25); touch(D.settings); save(); render(); };
+  $('#gP').onclick=()=>{ D.settings.sleepGoal=Math.min(11,sleepGoal()+.25); touch(D.settings); save(); render(); };
+}
+function editSleep(date){
+  date=date||today(); const o=D.sleep.find(x=>x.id===date); const prev=D.sleep.slice().sort((a,b)=>b.id.localeCompare(a.id))[0];
+  const e=o?{...o}:{id:date,bed:prev?prev.bed:'23:00',wake:prev?prev.wake:'06:30',q:0,note:''};
+  const sb=sheet(o?'Nacht bearbeiten':'Nacht eintragen',`<div class="field"><span>Aufgewacht am</span><input class="inp" type="date" id="sD" value="${e.id}" ${o?'disabled':''}></div>
+    <div class="row" style="gap:10px"><div class="field" style="flex:1"><span>Ins Bett</span><input class="inp" type="time" id="sB" value="${esc(e.bed)}"></div><div class="field" style="flex:1"><span>Aufgestanden</span><input class="inp" type="time" id="sW" value="${esc(e.wake)}"></div></div>
+    <div class="muted" id="sDur" style="margin:-4px 0 10px;font-size:13.5px"></div>
+    <div class="field"><span>Wie erholt fühlst du dich?</span><div class="starpick">${[1,2,3,4,5].map(i=>`<button data-q="${i}">★</button>`).join('')}</div></div>
+    <div class="field"><span>Notiz (optional)</span><input class="inp" id="sN" value="${esc(e.note||'')}" placeholder="z. B. spät gegessen, Koffein, viel Stress"></div>
+    <div id="sErr" style="color:var(--warn);font-size:13px;margin:-4px 0 8px"></div>
+    <div class="row">${o?`<button class="btn danger" id="sX">${I('trash')}Löschen</button>`:''}<div class="grow"></div><button class="btn pri" id="sOk">Speichern</button></div>`);
+  const dur=()=>{ $('#sDur',sb).textContent='= '+fmtH(sleepDur({bed:$('#sB',sb).value,wake:$('#sW',sb).value}))+' Schlaf'; }; dur();
+  $('#sB',sb).oninput=dur; $('#sW',sb).oninput=dur;
+  const sq=()=>$$('[data-q]',sb).forEach(x=>x.classList.toggle('on',+x.dataset.q<=e.q)); sq();
+  $$('[data-q]',sb).forEach(x=>x.onclick=()=>{ e.q=+x.dataset.q; sq(); });
+  $('#sOk',sb).onclick=()=>{ const d=$('#sD',sb).value; if(!d){ $('#sErr',sb).textContent='Datum fehlt'; return; } if(!o&&D.sleep.some(x=>x.id===d)){ $('#sErr',sb).textContent='Für diesen Tag gibt es schon einen Eintrag – tippe ihn in der Liste an.'; return; }
+    e.id=d; e.bed=$('#sB',sb).value; e.wake=$('#sW',sb).value; e.note=$('#sN',sb).value.trim(); if(!e.bed||!e.wake){ $('#sErr',sb).textContent='Bitte beide Uhrzeiten eintragen'; return; }
+    touch(e); if(o) Object.assign(o,e); else D.sleep.push(e); save(); closeSheet(); render(); toast(`${fmtH(sleepDur(e))} gespeichert`); };
+  if(o) $('#sX',sb).onclick=()=>{ D.sleep=D.sleep.filter(x=>x.id!==o.id); save(); closeSheet(); render(); };
+}
+
+/* ================= REISEATLAS ================= */
+ui.rTab='karte';
+let atlasP=null;
+function loadAtlas(){ if(window.ATLAS) return Promise.resolve(window.ATLAS); if(atlasP) return atlasP;
+  atlasP=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='atlas.js'; s.onload=()=>res(window.ATLAS); s.onerror=()=>{ atlasP=null; rej(new Error('Karte konnte nicht geladen werden')); }; document.head.appendChild(s); }); return atlasP; }
+const landOf=id=>D.lands.find(x=>x.id===id);
+const visited=()=>D.lands.filter(x=>x.st==='visited'||x.st==='home');
+const CONT_DE={Europe:'Europa',Asia:'Asien',Africa:'Afrika',Oceania:'Ozeanien',Antarctic:'Antarktis'};
+function contOf(M,id){ const m=M[id]; if(!m) return ''; if(m[1]==='Americas') return m[2]==='South America'?'Südamerika':'Nordamerika'; return CONT_DE[m[1]]||m[1]; }
+let atlasPaths=null;
+function buildPaths(A){ if(atlasPaths) return atlasPaths;
+  const W=A.W, [sx,sy]=W.transform.scale, [tx,ty]=W.transform.translate;
+  const arcs=W.arcs.map(a=>{ let x=0,y=0; return a.map(([dx,dy])=>{ x+=dx; y+=dy; return [x*sx+tx,y*sy+ty]; }); });
+  const proj=(lon,lat)=>{ const l=lon*Math.PI/180, p=lat*Math.PI/180, p2=p*p, p4=p2*p2;
+    const x=l*(0.8707-0.131979*p2+p4*(-0.013791+p4*(0.003971*p2-0.001529*p4))); const y=p*(1.007226+p2*(0.015085+p4*(-0.044475+0.028874*p2-0.005916*p4)));
+    return [(x+2.7)*180, (1.45-y)*180]; };
+  const ring=r=>{ let pts=[]; r.forEach((ai,k)=>{ const a=ai<0?arcs[~ai].slice().reverse():arcs[ai]; pts=pts.concat(k?a.slice(1):a); });
+    let d='', prev=null; for(const [lon,lat] of pts){ const [x,y]=proj(lon,lat); d+=(prev==null||Math.abs(lon-prev)>180?'M':'L')+x.toFixed(1)+' '+y.toFixed(1); prev=lon; } return d+'Z'; };
+  atlasPaths=W.objects.countries.geometries.map(g=>{ const polys=g.type==='Polygon'?[g.arcs]:g.type==='MultiPolygon'?g.arcs:[]; return {id:g.properties.a,d:polys.map(p=>p.map(ring).join('')).join('')}; });
+  return atlasPaths; }
+function viewReise(v){
+  const tabs=[['karte','Weltkarte'],['bucket',`Bucketlist (${D.bucket.filter(b=>b.done).length}/${D.bucket.length})`]];
+  v.innerHTML=topbar('Reiseatlas','Wo du warst – und wo du noch hinwillst',ui.rTab==='bucket'?`<button class="btn pri" id="bkNew">${I('plus')}Ziel</button>`:`<label class="btn">${I('arrowd')}Aus altem Reiseatlas übernehmen<input type="file" id="raImp" accept=".json,.html,.htm" hidden></label>`)+
+   `<div class="seg" style="margin-bottom:16px">${tabs.map(t=>`<button data-rt="${t[0]}" class="${ui.rTab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div id="rBody"><div class="card empty">Karte wird geladen …</div></div>`;
+  $$('[data-rt]',v).forEach(b=>b.onclick=()=>{ ui.rTab=b.dataset.rt; render(); });
+  if(ui.rTab==='bucket') return viewBucket($('#rBody',v));
+  $('#raImp',v).onchange=e=>importReiseatlas(e.target.files[0]);
+  loadAtlas().then(A=>{ if(ui.view!=='reise'||ui.rTab!=='karte') return; drawAtlas($('#rBody'),A); }).catch(e=>{ $('#rBody').innerHTML=`<div class="card empty">${esc(e.message)} – bist du online?</div>`; });
+}
+function drawAtlas(el,A){
+  const M=A.M, paths=buildPaths(A), vis=visited(), wish=D.lands.filter(x=>x.st==='wish');
+  const sov=Object.keys(M).filter(k=>M[k][4]).length, visSov=vis.filter(x=>M[x.id]&&M[x.id][4]).length;
+  const byC={}; vis.forEach(x=>{ const c=contOf(M,x.id); byC[c]=(byC[c]||0)+1; });
+  const col=id=>{ const l=landOf(id); return !l?'#dfe7e4':l.st==='home'?'#085041':l.st==='visited'?'#1d9e75':l.st==='wish'?'#f0b35a':'#dfe7e4'; };
+  el.innerHTML=`<div class="atlasTop"><div class="card"><div class="lbl">Länder bereist</div><div class="big" style="margin-top:6px;color:var(--acc)">${visSov}</div><div class="muted" style="font-size:13px">von ${sov} Staaten · ${Math.round(visSov/sov*100)} % der Welt</div><div class="prog" style="margin-top:8px"><i style="width:${Math.max(1,visSov/sov*100)}%"></i></div></div>
+     <div class="card"><div class="lbl">Wunschländer</div><div class="big" style="margin-top:6px;color:#b7791f">${wish.length}</div><div class="muted" style="font-size:13px">${wish.slice(0,4).map(x=>esc((M[x.id]||[x.id])[0])).join(', ')||'Tippe ein Land auf der Karte an'}</div></div>
+     <div class="card"><div class="lbl">Kontinente</div><div style="margin-top:6px;font-size:13.5px">${Object.entries(byC).map(([c,n])=>`<div class="row"><span style="flex:1">${c}</span><b>${n}</b></div>`).join('')||'<span class="muted">noch keine</span>'}</div></div></div>
+   <div class="card mapcard"><div class="mapwrap"><svg viewBox="0 0 980 560" class="worldmap" id="wmap" role="img" aria-label="Weltkarte">${paths.map(p=>`<path d="${p.d}" data-land="${p.id}" fill="${col(p.id)}"><title>${esc((M[p.id]||[p.id])[0])}</title></path>`).join('')}</svg>
+     <div class="mapbtns"><button class="ibtn" id="zIn" aria-label="Hineinzoomen">${I('plus')}</button><button class="ibtn" id="zOut" aria-label="Herauszoomen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><button class="ibtn" id="zEu" aria-label="Europa" style="font-size:11px;font-weight:700;width:auto;padding:0 8px">EU</button><button class="ibtn" id="zRe" aria-label="Ganze Welt" style="font-size:11px;font-weight:700;width:auto;padding:0 8px">Welt</button></div></div>
+     <div class="row wrap" style="gap:14px;font-size:12.5px;margin-top:8px"><span><i class="dot" style="display:inline-block;background:#085041"></i> Zuhause</span><span><i class="dot" style="display:inline-block;background:#1d9e75"></i> Besucht</span><span><i class="dot" style="display:inline-block;background:#f0b35a"></i> Will ich hin</span><span class="muted" style="margin-left:auto">Ziehen zum Verschieben · Mausrad / zwei Finger zum Zoomen · Land antippen zum Eintragen</span></div></div>
+   <div class="row wrap" style="margin:18px 0 10px;gap:10px"><div class="weekhead" style="margin:0;flex:1">Besuchte Länder</div><input class="inp" id="lq" placeholder="Land suchen und eintragen …" style="max-width:280px" list="landlist"><datalist id="landlist">${Object.entries(M).sort((a,b)=>a[1][0].localeCompare(b[1][0],'de')).map(([k,m])=>`<option value="${esc(m[0])}">`).join('')}</datalist></div>
+   <div class="landgrid">${vis.sort((a,b)=>(M[a.id]||[a.id])[0].localeCompare((M[b.id]||[b.id])[0],'de')).map(l=>`<button class="card land" data-land="${l.id}"><span style="font-size:24px">${(M[l.id]||[])[3]||'🏳️'}</span><div style="flex:1;min-width:0;text-align:left"><b>${esc((M[l.id]||[l.id])[0])}</b><div class="muted" style="font-size:12px">${l.st==='home'?'Zuhause':(l.years||[]).filter(y=>y!=='?').join(', ')||'Jahr unbekannt'}</div></div>${l.r?stars(l.r):''}</button>`).join('')||'<div class="empty">Noch keine Länder eingetragen.</div>'}</div>`;
+  const svg=$('#wmap',el); const moved=mapZoom(svg);
+  $$('[data-land]',el).forEach(p=>p.onclick=()=>{ if(moved()) return; editLand(p.dataset.land,M); });
+  const lq=$('#lq',el); lq.onchange=()=>{ const k=Object.keys(M).find(k=>M[k][0].toLowerCase()===lq.value.trim().toLowerCase()); if(k) editLand(k,M); else toast('Land nicht gefunden'); };
+}
+ui.mapVB=ui.mapVB||[0,0,980,560];
+function mapZoom(svg){
+  const W=980,H=560; let vb=ui.mapVB.slice(); const set=()=>{ vb[2]=Math.min(W,Math.max(40,vb[2])); vb[3]=vb[2]*H/W; vb[0]=Math.min(W-vb[2],Math.max(0,vb[0])); vb[1]=Math.min(H-vb[3],Math.max(0,vb[1])); svg.setAttribute('viewBox',vb.map(x=>x.toFixed(1)).join(' ')); ui.mapVB=vb.slice(); svg.style.setProperty('--z',W/vb[2]); };
+  const pt=(cx,cy)=>{ const r=svg.getBoundingClientRect(); return [vb[0]+(cx-r.left)/r.width*vb[2], vb[1]+(cy-r.top)/r.height*vb[3]]; };
+  const zoom=(f,cx,cy)=>{ const r=svg.getBoundingClientRect(); if(cx==null){ cx=r.left+r.width/2; cy=r.top+r.height/2; } const [x,y]=pt(cx,cy); const nw=Math.min(W,Math.max(40,vb[2]/f)); const k=nw/vb[2]; vb[0]=x-(x-vb[0])*k; vb[1]=y-(y-vb[1])*k; vb[2]=nw; set(); };
+  set();
+  svg.addEventListener('wheel',e=>{ e.preventDefault(); zoom(e.deltaY<0?1.25:0.8,e.clientX,e.clientY); },{passive:false});
+  const ptrs=new Map(); let start=null, dist0=0, mv=false;
+  svg.addEventListener('pointerdown',e=>{ ptrs.set(e.pointerId,[e.clientX,e.clientY]); mv=false; if(ptrs.size===1) start={x:e.clientX,y:e.clientY,vb:vb.slice()}; if(ptrs.size===2){ const [a,b]=[...ptrs.values()]; dist0=Math.hypot(a[0]-b[0],a[1]-b[1]); } });
+  svg.addEventListener('pointermove',e=>{ if(!ptrs.has(e.pointerId)) return; const prev=ptrs.get(e.pointerId); ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+    if(ptrs.size===2){ const [a,b]=[...ptrs.values()], d=Math.hypot(a[0]-b[0],a[1]-b[1]); if(dist0){ zoom(d/dist0,(a[0]+b[0])/2,(a[1]+b[1])/2); mv=true; } dist0=d; return; }
+    if(start){ const dx=e.clientX-start.x, dy=e.clientY-start.y; if(Math.abs(dx)+Math.abs(dy)>6){ mv=true; svg.setPointerCapture?.(e.pointerId); }
+      if(mv){ const r=svg.getBoundingClientRect(); vb[0]=start.vb[0]-dx/r.width*vb[2]; vb[1]=start.vb[1]-dy/r.height*vb[3]; set(); } } });
+  const end=e=>{ ptrs.delete(e.pointerId); if(ptrs.size<2) dist0=0; if(!ptrs.size){ start=null; setTimeout(()=>mv=false,50); } else { const [p]=[...ptrs.values()]; start={x:p[0],y:p[1],vb:vb.slice()}; } };
+  svg.addEventListener('pointerup',end); svg.addEventListener('pointercancel',end); svg.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') end(e); });
+  svg.addEventListener('dblclick',e=>{ e.preventDefault(); zoom(2,e.clientX,e.clientY); });
+  $('#zIn').onclick=()=>zoom(1.5); $('#zOut').onclick=()=>zoom(1/1.5);
+  $('#zRe').onclick=()=>{ vb=[0,0,W,H]; set(); };
+  $('#zEu').onclick=()=>{ vb=[428,50,185,106]; set(); };
+  return ()=>mv;
+}
+function editLand(id,M){
+  const o=landOf(id), l=o?{...o,years:[...(o.years||[])]}:{id,st:'',years:[],r:0,note:''}; const m=M[id]||[id,'','','🏳️'];
+  const sb=sheet(`${m[3]||''} ${esc(m[0])}`,`<div class="field"><span>Status</span><div class="seg" id="lS">${[['visited','Besucht'],['wish','Will ich hin'],['home','Zuhause'],['','Nichts']].map(([k,n])=>`<button data-st="${k}" class="${l.st===k?'on':''}">${n}</button>`).join('')}</div></div>
+    <div id="lV"><div class="field"><span>Wann warst du dort? (Jahre, mit Komma)</span><input class="inp" id="lY" value="${esc((l.years||[]).filter(y=>y!=='?'&&y!=='H').join(', '))}" placeholder="z. B. 2019, 2024" inputmode="numeric"></div>
+    <div class="field"><span>Wie war's?</span><div class="starpick">${[1,2,3,4,5].map(i=>`<button data-r="${i}">★</button>`).join('')}</div></div></div>
+    <div class="field"><span>Notiz (optional)</span><textarea class="inp" id="lN" placeholder="Orte, Erinnerungen, Tipps …" style="min-height:70px">${esc(l.note||'')}</textarea></div>
+    <div class="row"><div class="grow"></div><button class="btn pri" id="lOk">Speichern</button></div>`);
+  const sv=()=>{ $('#lV',sb).style.display=(l.st==='visited'||l.st==='home')?'':'none'; }; sv();
+  $$('[data-st]',sb).forEach(b=>b.onclick=()=>{ l.st=b.dataset.st; $$('[data-st]',sb).forEach(x=>x.classList.toggle('on',x===b)); sv(); });
+  const sr=()=>$$('[data-r]',sb).forEach(x=>x.classList.toggle('on',+x.dataset.r<=(l.r||0))); sr(); $$('[data-r]',sb).forEach(x=>x.onclick=()=>{ l.r=+x.dataset.r; sr(); });
+  $('#lOk',sb).onclick=()=>{ l.years=$('#lY',sb).value.split(/[,;\s]+/).map(x=>x.trim()).filter(x=>/^\d{4}$/.test(x)).sort(); l.note=$('#lN',sb).value.trim();
+    if(l.st==='home') D.lands.filter(x=>x.st==='home'&&x.id!==id).forEach(x=>{ x.st='visited'; touch(x); });
+    touch(l); if(o) Object.assign(o,l); else D.lands.push(l); save(); closeSheet(); render(); };
+}
+function importReiseatlas(f){ if(!f) return; f.text().then(t=>{ let st=null;
+  try{ const j=JSON.parse(t); st=j.state||j; }catch(e){ const m=t.match(/<script id="atlas-data" type="application\\?\/json">([\s\S]*?)<\/script>/); if(m) try{ st=JSON.parse(m[1]); }catch(e2){} }
+  if(!st||!st.visited){ toast('Keine Reiseatlas-Daten in der Datei gefunden'); return; }
+  let n=0; const u=Date.now();
+  for(const [k,arr] of Object.entries(st.visited||{})){ let l=landOf(k); if(!l){ l={id:k}; D.lands.push(l); } const yrs=(Array.isArray(arr)?arr:[arr]).map(String);
+    l.st=yrs.includes('H')||st.home===k?'home':'visited'; l.years=[...new Set([...(l.years||[]),...yrs.filter(y=>/^\d{4}$/.test(y))])].sort();
+    const dets=Object.entries(st.det||{}).filter(([dk])=>dk.split('|')[0]===k).map(e=>e[1]); const r=dets.map(d=>d.r).filter(Boolean); if(r.length) l.r=Math.round(avg(r));
+    const notes=dets.map(d=>[d.w,d.c,d.n].filter(Boolean).join(' – ')).filter(Boolean); if(notes.length&&!l.note) l.note=notes.join('\n'); l.u=u; n++; }
+  for(const k of Object.keys(st.wish||{})){ if(landOf(k)) continue; D.lands.push({id:k,st:'wish',years:[],u}); n++; }
+  save(); render(); toast(`${n} Länder übernommen`); }); }
+function viewBucket(el){
+  const all=D.bucket.slice().sort((a,b)=>(a.done-b.done)||((a.ord??0)-(b.ord??0))||(a.u-b.u)), done=all.filter(b=>b.done).length, p=all.length?done/all.length*100:0;
+  const open=all.filter(b=>!b.done), fin=all.filter(b=>b.done);
+  el.innerHTML=`<div class="card bucketHero"><div class="row wrap" style="gap:20px;align-items:center"><div class="ring" style="--p:${p}"><b>${Math.round(p)}%</b></div>
+     <div style="flex:1;min-width:200px"><div class="lbl" style="color:#9fe1cb">Bucketlist</div><div style="font-size:26px;font-weight:700;color:#fff;margin-top:4px">${done} von ${all.length} erlebt</div>
+     <div style="color:#e1f5ee;font-size:14px;margin-top:4px">${!all.length?'Schreib auf, was du in deinem Leben noch sehen und erleben willst.':open.length?`Noch ${open.length} Abenteuer offen – als Nächstes vielleicht: <b>${esc(open[0].text)}</b>`:'Alles erlebt – Zeit für neue Ziele!'}</div></div></div></div>
+   <div class="card" style="margin-top:16px"><div class="add" style="margin:0 0 6px;padding:0"><input id="bkAdd" placeholder="+ Neues Ziel, z. B. Polarlichter in Norwegen sehen (Enter)"></div>
+     ${open.map(bucketRow).join('')||'<div class="empty">Keine offenen Ziele.</div>'}</div>
+   ${fin.length?`<div class="weekhead">Erlebt 🎉</div><div class="card">${fin.map(bucketRow).join('')}</div>`:''}`;
+  $('#bkNew')?.addEventListener('click',()=>editBucket());
+  const a=$('#bkAdd',el); a.onkeydown=e=>{ if(e.key==='Enter'&&a.value.trim()){ D.bucket.push({id:uid(),text:a.value.trim(),done:false,ord:D.bucket.length,u:Date.now()}); save(); render(); $('#bkAdd')?.focus(); } };
+  bindBucket(el);
+}
+function bucketRow(b){ return `<div class="task ${b.done?'done':''}" data-bk="${b.id}"><button class="tick" data-bkk="toggle" aria-label="Erlebt">${I('check')}</button>
+   <div class="tt">${esc(b.text)}${b.done&&b.when?`<div class="muted" style="font-size:12px">erlebt ${b.when.length===4?b.when:fmtShort(b.when)}</div>`:b.note?`<div class="muted" style="font-size:12px">${esc(b.note)}</div>`:''}</div>
+   <div class="tact"><button class="ibtn" data-bkk="edit">${I('edit')}</button></div></div>`; }
+function bindBucket(el){ $$('[data-bkk]',el).forEach(x=>x.onclick=()=>{ const b=D.bucket.find(y=>y.id===x.closest('[data-bk]').dataset.bk); if(!b) return;
+  if(x.dataset.bkk==='edit') return editBucket(b); b.done=!b.done; b.when=b.done?today():''; touch(b); save(); render(); if(b.done) toast('🎉 Abgehakt – was für ein Erlebnis!'); }); }
+function editBucket(b){ const o=b; b=b?{...b}:{id:uid(),text:'',note:'',done:false,ord:D.bucket.length};
+  const sb=sheet(o?'Ziel bearbeiten':'Neues Ziel',`<div class="field"><span>Was willst du erleben?</span><input class="inp" id="kT" value="${esc(b.text)}" placeholder="z. B. Mit dem Glacier Express fahren"></div>
+   <div class="field"><span>Notiz (optional)</span><input class="inp" id="kN" value="${esc(b.note||'')}" placeholder="z. B. beste Zeit: Winter"></div>
+   ${b.done?`<div class="field"><span>Erlebt am / im Jahr</span><input class="inp" id="kW" value="${esc(b.when||'')}"></div>`:''}
+   <div class="row">${o?`<button class="btn danger" id="kX">${I('trash')}Löschen</button>`:''}<div class="grow"></div><button class="btn pri" id="kOk">Speichern</button></div>`);
+  $('#kOk',sb).onclick=()=>{ b.text=$('#kT',sb).value.trim(); if(!b.text){ toast('Text fehlt'); return; } b.note=$('#kN',sb).value.trim(); if($('#kW',sb)) b.when=$('#kW',sb).value.trim(); touch(b); if(o) Object.assign(o,b); else D.bucket.push(b); save(); closeSheet(); render(); };
+  if(o) $('#kX',sb).onclick=()=>{ D.bucket=D.bucket.filter(x=>x.id!==o.id); save(); closeSheet(); render(); };
+}
+
+/* ================= BEWERBUNGEN ================= */
+const JRAT=[['erstes','Erstes','#0f6e56'],['zweites','Zweites','#4d7c0f'],['spaeter','Eher später','#b7791f'],['notfall','Notfall','#c2410c'],['nein','Nein','#94a3b8'],['keine','Ohne Bewertung','#cbd5e1']];
+const JRMAP=Object.fromEntries(JRAT.map((r,i)=>[r[0],{k:r[0],label:r[1],color:r[2],i}]));
+const JSTAT=[['interesse','Interesse','#64748b'],['geschrieben','Geschrieben','#185fa5'],['beworben','Beworben','#0f6e56'],['abgeschlossen','Abgeschlossen','#7c3aed']];
+const JERG={'':'offen',gespraech:'Gespräch',zusage:'Zusage',absage:'Absage',keine:'Keine Antwort'};
+const JPHASE={unterlagen:'Nach den Unterlagen',telefon:'Nach Telefoninterview',gespraech:'Nach Vorstellungsgespräch',test:'Nach Test / Probearbeit',sonstige:'Sonstige'};
+const JGRUND={standard:'Standardabsage / kein Grund',besetzt:'Stelle anderweitig besetzt',quali:'Qualifikation / Erfahrung',gehalt:'Gehaltsvorstellung',abschluss:'Abschluss noch nicht vorhanden',bedarf:'Kein Bedarf (Initiativ)',sonstige:'Sonstiges'};
+const JQUELLEN=['Gemini','StepStone','LinkedIn','Indeed','Arbeitsagentur','Firmenseite','Empfehlung','Messe','Sonstige'];
+const NOANSWER=42;
+ui.jHide=new Set(); ui.jQ=''; ui.jQuelle=''; ui.jCol='beworben';
+const jApps=j=>Array.isArray(j.apps)?j.apps:[];
+const jOverdue=a=>!a.ergebnis&&a.datum&&diffDays(a.datum,today())>=NOANSWER;
+function jStats(){ const all=D.jobs.flatMap(j=>jApps(j).map(a=>({...a,firm:j}))); const sent=all.filter(a=>a.datum);
+  return {firms:D.jobs.length,sent:sent.length,open:sent.filter(a=>!a.ergebnis||a.ergebnis==='gespraech').length,talks:all.filter(a=>a.ergebnis==='gespraech'||(a.ergebnis==='absage'&&a.absage&&['gespraech','test'].includes(a.absage.phase))).length,
+    yes:all.filter(a=>a.ergebnis==='zusage').length,no:all.filter(a=>a.ergebnis==='absage').length,overdue:all.filter(jOverdue),
+    wv:D.jobs.flatMap(j=>jApps(j).filter(a=>a.absage&&a.absage.wv&&!a.absage.wvDone&&a.absage.nochmal!=='nein').map(a=>({...a,firm:j}))).sort((x,y)=>x.absage.wv.localeCompare(y.absage.wv))}; }
+function jobCard(j){ const r=JRMAP[j.bewertung]||JRMAP.keine, apps=jApps(j).slice().sort((a,b)=>(b.datum||'').localeCompare(a.datum||''));
+  const nAbs=apps.filter(a=>a.ergebnis==='absage').length, od=apps.filter(jOverdue), la=apps.find(a=>a.ergebnis==='absage'&&a.absage)?.absage, tags=[];
+  if(apps.some(a=>a.ergebnis==='zusage')) tags.push('<span class="jtag" style="color:#0f6e56;border-color:#0f6e56">Zusage 🎉</span>');
+  if(apps.some(a=>a.ergebnis==='gespraech')) tags.push('<span class="jtag" style="color:#7c3aed;border-color:#7c3aed">Gespräch</span>');
+  if(nAbs) tags.push(`<span class="jtag" style="color:#c0392b;border-color:#c0392b">${nAbs}× abgelehnt</span>`);
+  if(od.length) tags.push(`<span class="jtag" style="color:#d97706;border-color:#d97706">${Math.floor(diffDays(od[0].datum,today())/7)} Wo. ohne Antwort</span>`);
+  if(la&&la.nochmal==='nein') tags.push('<span class="jtag">Nicht nochmal</span>'); else if(la&&la.wv&&!la.wvDone) tags.push(`<span class="jtag" style="color:var(--acc);border-color:var(--acc)">Wiedervorlage ${fmtShort(la.wv)}</span>`);
+  if(j.umzug) tags.push('<span class="jtag">Umzug nötig</span>');
+  return `<button class="jcard" data-job="${j.id}" style="border-left-color:${r.color}"><div class="row" style="gap:6px"><b style="flex:1;min-width:0">${esc(j.name)}</b><span class="jr" style="background:${r.color}1f;color:${r.color}">${esc(r.label)}</span></div>
+   <div class="muted" style="font-size:12.5px">${[esc(j.ort||''),esc(j.quelle||'')].filter(Boolean).join(' · ')}</div>${j.infos?`<div style="font-size:13px;margin-top:3px">${esc(j.infos)}</div>`:''}
+   ${apps.length?`<div class="japps">${apps.slice(0,3).map(a=>`<div><span class="muted">${a.datum?fmtShort(a.datum):'–'}</span> ${esc(a.stelle||a.art||'Bewerbung')}${a.ergebnis?` <span class="jres ${a.ergebnis}">${JERG[a.ergebnis]}${a.ergebnis==='absage'&&a.absage&&a.absage.phase?' · '+({unterlagen:'Unterlagen',telefon:'Telefon',gespraech:'Gespräch',test:'Test'}[a.absage.phase]||''):''}</span>`:''}</div>`).join('')}</div>`:''}
+   ${tags.length?`<div class="row wrap" style="gap:4px;margin-top:6px">${tags.join('')}</div>`:''}</button>`; }
+function viewBewerbungen(v){
+  const st=jStats(), q=ui.jQ.toLowerCase();
+  const vis=D.jobs.filter(j=>!ui.jHide.has(j.bewertung||'keine')&&(!ui.jQuelle||j.quelle===ui.jQuelle)&&(!q||(j.name+' '+(j.ort||'')+' '+(j.infos||'')).toLowerCase().includes(q)))
+    .sort((a,b)=>((JRMAP[a.bewertung]||JRMAP.keine).i-(JRMAP[b.bewertung]||JRMAP.keine).i)||a.name.localeCompare(b.name,'de'));
+  const quellen=[...new Set(D.jobs.map(j=>j.quelle).filter(Boolean))].sort();
+  let h=topbar('Bewerbungen','Firmen, Bewerbungen und Antworten im Blick',`<label class="btn">${I('arrowd')}Übernehmen<input type="file" id="jImp" accept=".json,.html,.htm" hidden></label><button class="btn" id="jStat">📊 Auswertung</button><button class="btn pri" id="jNew">${I('plus')}Firma</button>`);
+  h+=`<div class="jstats">${[['Firmen',st.firms,''],['Bewerbungen',st.sent,''],['Offen',st.open,'#185fa5'],['Gespräche',st.talks,'#7c3aed'],['Zusagen',st.yes,'#0f6e56'],['Absagen',st.no,'#c0392b']].map(([l,n,c])=>`<div class="card"><div class="lbl">${l}</div><div style="font-size:28px;font-weight:700;${c?`color:${c}`:''}">${n}</div></div>`).join('')}</div>`;
+  if(st.overdue.length||st.wv.some(a=>a.absage.wv<=addDays(today(),14))) h+=`<div class="card" style="margin:14px 0;background:var(--amberSoft)"><b style="color:var(--amber)">Zu erledigen</b>
+    ${st.overdue.map(a=>`<div class="row" style="padding:5px 0;font-size:14px"><span style="flex:1">📞 Bei <b>${esc(a.firm.name)}</b> nachfassen – seit ${Math.floor(diffDays(a.datum,today())/7)} Wochen keine Antwort</span><button class="btn sm" data-job="${a.firm.id}">Öffnen</button></div>`).join('')}
+    ${st.wv.filter(a=>a.absage.wv<=addDays(today(),14)).map(a=>`<div class="row" style="padding:5px 0;font-size:14px"><span style="flex:1">🔁 Wiedervorlage <b>${esc(a.firm.name)}</b> ${a.absage.wv<=today()?'– jetzt fällig':'am '+fmtShort(a.absage.wv)}</span><button class="btn sm" data-job="${a.firm.id}">Öffnen</button></div>`).join('')}</div>`;
+  h+=`<div class="row wrap" style="gap:8px;margin:14px 0 12px">${JRAT.map(([k,l,c])=>`<button class="jchip ${ui.jHide.has(k)?'off':''}" data-jr="${k}"><i class="dot" style="background:${c}"></i>${l}</button>`).join('')}
+    <select class="inp" id="jQu" style="width:auto;padding:6px 10px"><option value="">Alle Quellen</option>${quellen.map(x=>`<option ${x===ui.jQuelle?'selected':''}>${esc(x)}</option>`).join('')}</select>
+    <input class="inp" id="jQ" value="${esc(ui.jQ)}" placeholder="Firma suchen …" style="width:200px;padding:6px 10px"></div>
+    <div class="seg jcolsel">${JSTAT.map(([k,l])=>`<button data-jc="${k}" class="${ui.jCol===k?'on':''}">${l} (${vis.filter(j=>j.status===k).length})</button>`).join('')}</div>
+    <div class="jboard">${JSTAT.map(([k,l,c])=>{ const js=vis.filter(j=>(j.status||'interesse')===k); return `<div class="jcol ${ui.jCol===k?'cur':''}"><div class="jhead"><i style="background:${c}"></i><b>${l}</b><span class="muted">${js.length}</span></div>${js.map(jobCard).join('')||'<div class="empty" style="padding:8px">leer</div>'}</div>`; }).join('')}</div>`;
+  v.innerHTML=h;
+  $('#jNew').onclick=()=>editJob(); $('#jStat').onclick=jobStats;
+  $('#jImp').onchange=e=>importJobs(e.target.files[0]);
+  $$('[data-job]',v).forEach(b=>b.onclick=()=>editJob(D.jobs.find(j=>j.id===b.dataset.job)));
+  $$('[data-jr]',v).forEach(b=>b.onclick=()=>{ const k=b.dataset.jr; ui.jHide.has(k)?ui.jHide.delete(k):ui.jHide.add(k); render(); });
+  $$('[data-jc]',v).forEach(b=>b.onclick=()=>{ ui.jCol=b.dataset.jc; render(); });
+  $('#jQu').onchange=e=>{ ui.jQuelle=e.target.value; render(); };
+  const jq=$('#jQ'); jq.oninput=()=>{ ui.jQ=jq.value; const p=jq.selectionStart; render(); const n=$('#jQ'); n.focus(); n.setSelectionRange(p,p); };
+}
+function editJob(j){
+  const o=j; j=j?JSON.parse(JSON.stringify(j)):{id:uid(),name:'',ort:'',infos:'',bewertung:'keine',quelle:'',notiz:'',umzug:false,status:'interesse',apps:[]};
+  j.apps=jApps(j);
+  const sb=sheet(o?esc(o.name):'Firma hinzufügen','<div id="jf"></div>');
+  const draw=()=>{ $('#jf',sb).innerHTML=`<div class="field"><span>Name</span><input class="inp" id="jN" value="${esc(j.name)}"></div>
+    <div class="row" style="gap:10px"><div class="field" style="flex:1"><span>Standort</span><input class="inp" id="jO" value="${esc(j.ort||'')}" placeholder="z. B. Bamberg"></div>
+    <div class="field" style="flex:1"><span>Wo gefunden</span><input class="inp" id="jS" value="${esc(j.quelle||'')}" list="jql"><datalist id="jql">${JQUELLEN.map(x=>`<option value="${x}">`).join('')}</datalist></div></div>
+    <div class="field"><span>Bewertung der Firma</span><div class="row wrap" style="gap:6px">${JRAT.map(([k,l,c])=>`<button class="jchip ${j.bewertung===k?'sel':''}" data-jb="${k}" style="--c:${c}"><i class="dot" style="background:${c}"></i>${l}</button>`).join('')}</div></div>
+    <div class="field"><span>Status</span><div class="seg">${JSTAT.map(([k,l])=>`<button data-js="${k}" class="${j.status===k?'on':''}">${l}</button>`).join('')}</div></div>
+    <div class="field"><span>Infos (Stelle, Bereich …)</span><input class="inp" id="jI" value="${esc(j.infos||'')}"></div>
+    <div class="field"><span>Bewerbungen</span><div class="jappl">${j.apps.map((a,i)=>`<div class="jappr"><input class="inp" type="date" data-ai="${i}" data-k="datum" value="${esc(a.datum||'')}"><input class="inp" data-ai="${i}" data-k="stelle" value="${esc(a.stelle||'')}" placeholder="beworben als …">
+      <select class="inp" data-ai="${i}" data-k="art"><option value="">Art …</option>${['Stelle','Initiativ'].map(x=>`<option ${a.art===x?'selected':''}>${x}</option>`).join('')}</select>
+      <select class="inp" data-ai="${i}" data-k="ergebnis">${Object.entries(JERG).map(([k,l])=>`<option value="${k}" ${(a.ergebnis||'')===k?'selected':''}>${l}</option>`).join('')}</select>
+      <div class="row" style="gap:4px">${a.ergebnis==='absage'?`<button class="btn sm" data-abs="${i}">${a.absage?'Absage-Details':'Absage erfassen'}</button>`:''}<button class="ibtn" data-arm="${i}" title="Entfernen">${I('x')}</button></div></div>`).join('')||'<div class="muted" style="font-size:13px">Noch keine Bewerbung.</div>'}</div>
+      <button class="btn sm" id="jAdd" style="margin-top:6px">${I('plus')}Bewerbung</button></div>
+    <div class="field"><span>Notiz</span><textarea class="inp" id="jNo" style="min-height:60px">${esc(j.notiz||'')}</textarea></div>
+    <label class="row" style="margin-bottom:14px;font-size:14px"><input type="checkbox" id="jU" ${j.umzug?'checked':''} style="width:18px;height:18px">Umzug nötig</label>
+    <div id="jErr" style="color:var(--warn);font-size:13px;margin:-6px 0 8px"></div>
+    <div class="row">${o?`<button class="btn danger" id="jX">${I('trash')}Löschen</button>`:''}<div class="grow"></div><button class="btn pri" id="jOk">Speichern</button></div>`;
+    const keep=()=>{ j.name=$('#jN',sb).value; j.ort=$('#jO',sb).value; j.quelle=$('#jS',sb).value; j.infos=$('#jI',sb).value; j.notiz=$('#jNo',sb).value; j.umzug=$('#jU',sb).checked;
+      $$('[data-ai]',sb).forEach(x=>{ j.apps[+x.dataset.ai][x.dataset.k]=x.value; }); };
+    $$('[data-jb]',sb).forEach(b=>b.onclick=()=>{ keep(); j.bewertung=b.dataset.jb; draw(); });
+    $$('[data-js]',sb).forEach(b=>b.onclick=()=>{ keep(); j.status=b.dataset.js; if(j.status==='beworben'&&!j.apps.length) j.apps.push({id:uid(),datum:today(),stelle:'',art:'',ergebnis:''}); draw(); });
+    $$('select[data-k="ergebnis"]',sb).forEach(s2=>s2.onchange=()=>{ keep(); const a=j.apps[+s2.dataset.ai]; if(a.ergebnis==='absage'&&!a.absage){ draw(); absageSheet(a,()=>{ draw(); }); } else draw(); });
+    $('#jAdd',sb).onclick=()=>{ keep(); j.apps.push({id:uid(),datum:today(),stelle:'',art:'',ergebnis:''}); if(j.status==='interesse') j.status='beworben'; draw(); };
+    $$('[data-arm]',sb).forEach(b=>b.onclick=()=>{ keep(); j.apps.splice(+b.dataset.arm,1); draw(); });
+    $$('[data-abs]',sb).forEach(b=>b.onclick=()=>{ keep(); absageSheet(j.apps[+b.dataset.abs],()=>draw()); });
+    $('#jOk',sb).onclick=()=>{ keep(); j.name=j.name.trim(); if(!j.name){ $('#jErr',sb).textContent='Name fehlt'; return; }
+      j.apps=j.apps.filter(a=>a.datum||a.stelle||a.art); touch(j); if(o) Object.assign(o,j); else D.jobs.push(j); save(); closeSheet(); render(); toast('Gespeichert'); };
+    if(o) $('#jX',sb).onclick=()=>{ const b=$('#jX',sb); if(!b.dataset.sure){ b.dataset.sure=1; b.innerHTML=I('trash')+'Wirklich löschen?'; return; } D.jobs=D.jobs.filter(x=>x.id!==o.id); save(); closeSheet(); render(); toast('Firma gelöscht'); };
+  };
+  draw();
+  // Absage-Unterformular als eigene Ebene über dem Firmen-Formular
+  function absageSheet(a,done){ const ab=a.absage?{...a.absage}:{datum:today(),phase:'unterlagen',grund:'standard',feedback:'',lehre:'',nochmal:'spaeter',wv:addDays(today(),180),ablage:''};
+    const ov=document.createElement('div'); ov.className='ov'; ov.style.zIndex=55; ov.innerHTML=`<div class="sheet"><div class="row" style="margin-bottom:12px"><h2 style="margin:0;flex:1">Absage erfassen</h2><button class="ibtn" id="aC">${I('x')}</button></div>
+      <div class="row" style="gap:10px"><div class="field" style="flex:1"><span>Datum der Absage</span><input class="inp" type="date" id="aD" value="${ab.datum||''}"></div>
+      <div class="field" style="flex:1"><span>In welcher Phase?</span><select class="inp" id="aP">${Object.entries(JPHASE).map(([k,l])=>`<option value="${k}" ${ab.phase===k?'selected':''}>${l}</option>`).join('')}</select></div></div>
+      <div class="field"><span>Grund (falls genannt)</span><select class="inp" id="aG">${Object.entries(JGRUND).map(([k,l])=>`<option value="${k}" ${ab.grund===k?'selected':''}>${l}</option>`).join('')}</select></div>
+      <div class="field"><span>Feedback der Firma</span><textarea class="inp" id="aF" style="min-height:56px">${esc(ab.feedback||'')}</textarea></div>
+      <div class="field"><span>Was nehme ich mit?</span><textarea class="inp" id="aL" style="min-height:56px" placeholder="z. B. TwinCAT-Projekte im Gespräch konkreter zeigen">${esc(ab.lehre||'')}</textarea></div>
+      <div class="row wrap" style="gap:10px"><div class="field"><span>Nochmal bewerben?</span><div class="seg">${[['ja','Ja'],['spaeter','Später'],['nein','Nein']].map(([k,l])=>`<button data-n="${k}" class="${ab.nochmal===k?'on':''}">${l}</button>`).join('')}</div></div>
+      <div class="field" style="flex:1" id="aWw"><span>Wiedervorlage am</span><input class="inp" type="date" id="aW" value="${ab.wv||''}"></div></div>
+      <div class="field"><span>Ablage (Dateiname / Ordner)</span><input class="inp" id="aA" value="${esc(ab.ablage||'')}" placeholder="z. B. Bewerben\\Firmen\\Absage_Firma.pdf"></div>
+      <div class="row"><div class="grow"></div><button class="btn pri" id="aOk">Übernehmen</button></div></div>`;
+    document.body.appendChild(ov);
+    const wv=()=>{ $('#aWw',ov).style.visibility=ab.nochmal==='nein'?'hidden':'visible'; }; wv();
+    $$('[data-n]',ov).forEach(b=>b.onclick=()=>{ ab.nochmal=b.dataset.n; $$('[data-n]',ov).forEach(x=>x.classList.toggle('on',x===b)); wv(); });
+    $('#aC',ov).onclick=()=>{ ov.remove(); done(); };
+    $('#aOk',ov).onclick=()=>{ Object.assign(ab,{datum:$('#aD',ov).value,phase:$('#aP',ov).value,grund:$('#aG',ov).value,feedback:$('#aF',ov).value.trim(),lehre:$('#aL',ov).value.trim(),wv:ab.nochmal==='nein'?'':$('#aW',ov).value,ablage:$('#aA',ov).value.trim()}); a.absage=ab; ov.remove(); done(); toast('Absage übernommen – unten speichern nicht vergessen'); };
+  }
+}
+function jobStats(){ const all=D.jobs.flatMap(j=>jApps(j)), abs=all.filter(a=>a.ergebnis==='absage'), sent=all.filter(a=>a.datum);
+  const cnt=(arr,f,map)=>{ const c={}; arr.forEach(x=>{ const k=f(x); if(k) c[k]=(c[k]||0)+1; }); return Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div class="row" style="padding:3px 0;font-size:13.5px"><span style="flex:1">${esc(map?map[k]||k:k)}</span><b>${n}</b></div>`).join('')||'<div class="muted" style="font-size:13px">–</div>'; };
+  const lehren=abs.filter(a=>a.absage&&a.absage.lehre);
+  sheet('Auswertung',`<div class="jstats" style="grid-template-columns:repeat(3,1fr);margin-bottom:14px">${[['Bewerbungen',sent.length],['Antwortquote',sent.length?Math.round(sent.filter(a=>a.ergebnis&&a.ergebnis!=='keine').length/sent.length*100)+' %':'–'],['Zusagen',all.filter(a=>a.ergebnis==='zusage').length]].map(([l,n])=>`<div class="card" style="box-shadow:none;background:#f6f9f8"><div class="lbl">${l}</div><div style="font-size:24px;font-weight:700">${n}</div></div>`).join('')}</div>
+    <b>Absagen nach Phase</b>${cnt(abs,a=>a.absage&&a.absage.phase,JPHASE)}<b style="display:block;margin-top:12px">Gründe</b>${cnt(abs,a=>a.absage&&a.absage.grund,JGRUND)}
+    <b style="display:block;margin-top:12px">Bewerbungsart</b>${cnt(sent,a=>a.art||'ohne Angabe')}
+    <b style="display:block;margin-top:12px">Was ich mitnehme</b>${lehren.map(a=>`<div style="font-size:13.5px;padding:4px 0;border-bottom:1px solid #eef2f1">„${esc(a.absage.lehre)}“</div>`).join('')||'<div class="muted" style="font-size:13px">Noch nichts notiert.</div>'}`);
+}
+function importJobs(f){ if(!f) return; f.text().then(t=>{ let arr=null;
+  try{ arr=JSON.parse(t); }catch(e){ const i=t.indexOf('const SEED = '); if(i>=0){ const j=t.indexOf(';\n',i); try{ arr=JSON.parse(t.slice(i+13,j)); }catch(e2){} } }
+  if(!Array.isArray(arr)){ toast('Keine Bewerbungsdaten in der Datei gefunden'); return; }
+  let n=0; const u=Date.now();
+  for(const x of arr){ if(!x||!x.name) continue; let apps=Array.isArray(x.bewerbungen)?x.bewerbungen:(x.datum||(x.status==='beworben'&&x.art))?[{datum:x.datum||'',stelle:'',art:x.art||''}]:[];
+    apps=apps.map(a=>({...a,id:a.id||uid(),ergebnis:a.ergebnis||''}));
+    const j={id:'j_'+(x.id||uid()),name:x.name,ort:x.ort||'',infos:x.infos||'',bewertung:JRMAP[x.bewertung]?x.bewertung:'keine',quelle:x.quelle||'',notiz:x.notiz||'',umzug:!!x.umzug,status:JSTAT.some(s=>s[0]===x.status)?x.status:'interesse',apps,u};
+    const o=D.jobs.find(y=>y.id===j.id); if(o) Object.assign(o,j); else D.jobs.push(j); n++; }
+  save(); render(); toast(`${n} Firmen übernommen`); }); }
+
+/* ================= JAHRESZIELE ================= */
+const GCATS=[['sport','Sport & Gesundheit','#0f6e56','🏃'],['beruf','Schule & Beruf','#185fa5','🎓'],['geld','Finanzen','#b7791f','💶'],['reise','Reisen & Erleben','#be185d','🌍'],['ich','Persönlich','#7c3aed','🌱']];
+const GCM=Object.fromEntries(GCATS.map(c=>[c[0],{k:c[0],name:c[1],color:c[2],icon:c[3]}]));
+const GAUTO={'':'Von Hand zählen',books:'Bücher gelesen (Bücher)',trainings:'Trainings (Formkurve)',km:'km gelaufen (Formkurve)',lands:'Neue Länder (Reiseatlas)',bucket:'Bucketlist erlebt',sleep:'Nächte mit Schlafziel (Schlaf)'};
+ui.gYear=(new Date().getMonth()===11?new Date().getFullYear()+1:new Date().getFullYear());
+function gAutoVal(g){ const y=String(g.year), F=fk();
+  switch(g.auto){
+    case 'books': return D.books.filter(b=>b.status!=='reading'&&String(b.fin||'').startsWith(y)).length;
+    case 'trainings': return F?(F.workouts||[]).filter(w=>String(w.date).startsWith(y)).length:0;
+    case 'km': return F?Math.round((F.workouts||[]).filter(w=>String(w.date).startsWith(y)).reduce((s,w)=>s+runKm(w),0)):0;
+    case 'lands': return D.lands.filter(l=>(l.st==='visited')&&(l.years||[]).includes(y)&&!(l.years||[]).some(x=>x<y)).length;
+    case 'bucket': return D.bucket.filter(b=>b.done&&String(b.when||'').startsWith(y)).length;
+    case 'sleep': return D.sleep.filter(e=>e.id.startsWith(y)&&sleepDur(e)>=sleepGoal()).length;
+  } return 0; }
+function gCur(g){ return g.type==='num'?(g.auto?gAutoVal(g):(g.cur||0)):g.type==='steps'?(g.steps||[]).filter(s=>s.done).length:(g.done?1:0); }
+function gMax(g){ return g.type==='num'?(g.target||1):g.type==='steps'?Math.max(1,(g.steps||[]).length):1; }
+const gPct=g=>Math.min(100,Math.round(gCur(g)/gMax(g)*100));
+const goalsOf=y=>D.goals.filter(g=>g.year==y);
+function viewZiele(v){
+  const y=ui.gYear, gs=goalsOf(y), tot=gs.length?Math.round(avg(gs.map(gPct))):0, done=gs.filter(g=>gPct(g)>=100).length;
+  const yearPct=Math.max(0,Math.min(100,Math.round(diffDays(`${y}-01-01`,today())/(diffDays(`${y}-01-01`,`${y+1}-01-01`))*100)));
+  let h=topbar(`Ziele ${y}`,'Was du dir für das Jahr vorgenommen hast',`<div class="row" style="background:#fff;border-radius:12px;padding:3px;box-shadow:var(--sh)"><button class="ibtn" id="gyP">${I('left')}</button><b style="min-width:52px;text-align:center">${y}</b><button class="ibtn" id="gyN">${I('right')}</button></div><button class="btn pri" id="gNew">${I('plus')}Ziel</button>`);
+  h+=`<div class="card goalHero"><div class="row wrap" style="gap:22px;align-items:center"><div class="ring" style="--p:${tot}"><b>${tot}%</b></div>
+    <div style="flex:1;min-width:220px"><div class="lbl" style="color:#9fe1cb">Jahresziele ${y}</div><div style="font-size:24px;font-weight:700;color:#fff;margin-top:4px">${done} von ${gs.length} erreicht</div>
+    <div style="color:#e1f5ee;font-size:13.5px;margin-top:6px">${yearPct>0?`${yearPct} % des Jahres sind vorbei${gs.length?` – du stehst bei ${tot} %${tot>=yearPct?' 💪 voll im Plan':''}.`:'.'}`:`Das Jahr beginnt in ${diffDays(today(),`${y}-01-01`)} Tagen – leg jetzt fest, was du erreichen willst.`}</div>
+    <div class="prog" style="margin-top:10px;background:rgba(255,255,255,.2)"><i style="width:${yearPct}%;background:#9fe1cb"></i></div></div>
+    <div class="gcats">${GCATS.map(([k,n,c,ic])=>{ const cg=gs.filter(g=>g.cat===k); if(!cg.length) return ''; const p=Math.round(avg(cg.map(gPct))); return `<div><div class="row" style="font-size:13px;color:#fff"><span style="flex:1">${ic} ${n}</span><b>${p}%</b></div><div class="prog" style="background:rgba(255,255,255,.2);height:6px"><i style="width:${p}%;background:#fff"></i></div></div>`; }).join('')}</div></div></div>`;
+  if(!gs.length) h+=`<div class="card" style="margin-top:16px"><b>Noch keine Ziele für ${y}.</b><p class="muted" style="margin:6px 0 12px;font-size:13.5px">Ein paar Ideen zum Start – antippen übernimmt sie, danach kannst du alles anpassen:</p><div class="row wrap" style="gap:8px">${GIDEAS.map((x,i)=>`<button class="jchip" data-gi="${i}">${GCM[x.cat].icon} ${esc(x.title)}</button>`).join('')}</div></div>`;
+  for(const [k,n,c,ic] of GCATS){ const cg=gs.filter(g=>g.cat===k); if(!cg.length) continue;
+    h+=`<div class="weekhead" style="color:${c}">${ic} ${n}</div><div class="goalgrid">${cg.map(goalCard).join('')}</div>`; }
+  v.innerHTML=h;
+  $('#gNew').onclick=()=>editGoal(); $('#gyP').onclick=()=>{ ui.gYear--; render(); }; $('#gyN').onclick=()=>{ ui.gYear++; render(); };
+  $$('[data-gi]',v).forEach(b=>b.onclick=()=>{ const x=GIDEAS[+b.dataset.gi]; D.goals.push({...JSON.parse(JSON.stringify(x)),id:uid(),year:y,u:Date.now()}); save(); render(); toast('Ziel übernommen – antippen zum Anpassen'); });
+  bindGoals(v);
+}
+const GIDEAS=[{title:'Techniker-Abschluss bestehen',cat:'beruf',type:'check'},{title:'Neuen Job als Techniker finden',cat:'beruf',type:'check'},{title:'Hyrox finishen',cat:'sport',type:'check'},
+ {title:'Halbmarathon laufen',cat:'sport',type:'check'},{title:'200 Trainings',cat:'sport',type:'num',target:200,unit:'Trainings',auto:'trainings'},{title:'1000 km laufen',cat:'sport',type:'num',target:1000,unit:'km',auto:'km'},
+ {title:'12 Bücher lesen',cat:'ich',type:'num',target:12,unit:'Bücher',auto:'books'},{title:'3 neue Länder bereisen',cat:'reise',type:'num',target:3,unit:'Länder',auto:'lands'},{title:'Notgroschen ansparen',cat:'geld',type:'num',target:3000,unit:'€'}];
+function goalCard(g){ const c=GCM[g.cat]||GCM.ich, p=gPct(g), cur=gCur(g), d=g.due?diffDays(today(),g.due):null;
+  return `<div class="card goal ${p>=100?'won':''}" data-goal="${g.id}"><div class="row" style="align-items:flex-start;gap:8px"><b style="flex:1;font-size:15.5px">${p>=100?'🏆 ':''}${esc(g.title)}</b><button class="ibtn" data-gk="edit">${I('edit')}</button></div>
+   ${g.type==='num'?`<div class="row" style="align-items:baseline;gap:6px;margin:4px 0"><span style="font-size:26px;font-weight:700;color:${c.color}">${fmtQ(cur)}</span><span class="muted">/ ${fmtQ(g.target)} ${esc(g.unit||'')}</span>${g.auto?`<span class="fkchip" style="margin-left:auto" title="Zählt automatisch">automatisch</span>`:`<span style="margin-left:auto" class="row"><button class="btn sm" data-gk="minus">−</button><button class="btn sm" data-gk="plus">+</button></span>`}</div>`:''}
+   ${g.type==='steps'?`<div style="margin:4px 0">${(g.steps||[]).map((s,i)=>`<label class="row gstep"><input type="checkbox" data-gs="${i}" ${s.done?'checked':''}><span style="${s.done?'text-decoration:line-through;color:var(--ink3)':''}">${esc(s.t)}</span></label>`).join('')}</div>`:''}
+   ${g.type==='check'?`<button class="btn sm ${g.done?'pri':''}" data-gk="toggle" style="margin:6px 0">${g.done?I('check')+'Erreicht':'Als erreicht markieren'}</button>`:''}
+   <div class="prog" style="margin-top:6px"><i style="width:${p}%;background:${c.color}"></i></div>
+   <div class="row muted" style="font-size:12px;margin-top:4px"><span style="flex:1">${p} %</span>${d!=null?`<span>${d<0?'Termin vorbei':d===0?'heute fällig':`noch ${d} Tage`} · ${fmtShort(g.due)}</span>`:''}</div></div>`; }
+function bindGoals(v){
+  $$('[data-gk]',v).forEach(b=>b.onclick=()=>{ const g=D.goals.find(x=>x.id===b.closest('[data-goal]').dataset.goal); const a=b.dataset.gk;
+    if(a==='edit') return editGoal(g);
+    if(a==='plus') g.cur=(g.cur||0)+(g.step||1); if(a==='minus') g.cur=Math.max(0,(g.cur||0)-(g.step||1)); if(a==='toggle') g.done=!g.done;
+    const was=gPct(g); touch(g); save(); render(); if((a==='toggle'&&g.done)||(a==='plus'&&gPct(g)>=100&&was>=100&&(g.cur-(g.step||1))<g.target)) toast('🏆 Ziel erreicht – stark!'); });
+  $$('[data-gs]',v).forEach(c=>c.onchange=()=>{ const g=D.goals.find(x=>x.id===c.closest('[data-goal]').dataset.goal); g.steps[+c.dataset.gs].done=c.checked; touch(g); save(); render(); if(gPct(g)>=100) toast('🏆 Ziel erreicht – stark!'); });
+}
+function editGoal(g){
+  const o=g; g=g?JSON.parse(JSON.stringify(g)):{id:uid(),year:ui.gYear,title:'',cat:'sport',type:'check',target:10,unit:'',cur:0,step:1,auto:'',steps:[],due:''};
+  const sb=sheet(o?'Ziel bearbeiten':`Neues Ziel für ${g.year}`,'<div id="gf"></div>');
+  const draw=()=>{ $('#gf',sb).innerHTML=`<div class="field"><span>Ziel</span><input class="inp" id="gT" value="${esc(g.title)}" placeholder="z. B. Hyrox unter 1:30 h finishen"></div>
+    <div class="field"><span>Bereich</span><div class="row wrap" style="gap:6px">${GCATS.map(([k,n,c,ic])=>`<button class="jchip ${g.cat===k?'sel':''}" data-gc="${k}" style="--c:${c}">${ic} ${n}</button>`).join('')}</div></div>
+    <div class="field"><span>Wie misst du es?</span><div class="seg">${[['check','Erreicht ja/nein'],['num','Zahl'],['steps','Teilschritte']].map(([k,l])=>`<button data-gt="${k}" class="${g.type===k?'on':''}">${l}</button>`).join('')}</div></div>
+    ${g.type==='num'?`<div class="row" style="gap:10px"><div class="field" style="flex:1"><span>Zielwert</span><input class="inp" id="gV" inputmode="decimal" value="${fmtQ(g.target)}"></div><div class="field" style="flex:1"><span>Einheit</span><input class="inp" id="gU" value="${esc(g.unit||'')}" placeholder="z. B. km, Bücher, €"></div></div>
+      <div class="field"><span>Fortschritt</span><select class="inp" id="gA">${Object.entries(GAUTO).map(([k,l])=>`<option value="${k}" ${g.auto===k?'selected':''}>${l}</option>`).join('')}</select></div>
+      ${g.auto?`<p class="muted" style="font-size:12.5px;margin:-4px 0 12px">Zählt automatisch alles aus ${g.year} – aktuell ${fmtQ(gAutoVal(g))}.</p>`:`<div class="row" style="gap:10px"><div class="field" style="flex:1"><span>Aktueller Stand</span><input class="inp" id="gC" inputmode="decimal" value="${fmtQ(g.cur||0)}"></div><div class="field" style="flex:1"><span>Schrittweite für + / −</span><input class="inp" id="gSt" inputmode="decimal" value="${fmtQ(g.step||1)}"></div></div>`}`:''}
+    ${g.type==='steps'?`<div class="field"><span>Teilschritte – einer pro Zeile</span><textarea class="inp" id="gSs" placeholder="Anmelden&#10;Trainingsplan starten&#10;Wettkampf laufen">${esc((g.steps||[]).map(s=>s.t).join('\n'))}</textarea></div>`:''}
+    <div class="field"><span>Bis wann? (optional)</span><input class="inp" type="date" id="gD" value="${g.due||''}"></div>
+    <label class="row" style="margin-bottom:14px;font-size:14px"><input type="checkbox" id="gCd" style="width:18px;height:18px" ${o&&D.countdowns.some(c=>c.goal===g.id)?'checked disabled':''}>Countdown dafür anlegen</label>
+    <div id="gErr" style="color:var(--warn);font-size:13px;margin:-6px 0 8px"></div>
+    <div class="row">${o?`<button class="btn danger" id="gX">${I('trash')}Löschen</button>`:''}<div class="grow"></div><button class="btn pri" id="gOk">Speichern</button></div>`;
+    const keep=()=>{ g.title=$('#gT',sb).value; g.due=$('#gD',sb).value; if($('#gV',sb)){ g.target=parseEur($('#gV',sb).value)||g.target; g.unit=$('#gU',sb).value; g.auto=$('#gA',sb).value; }
+      if($('#gC',sb)){ g.cur=parseEur($('#gC',sb).value)||0; g.step=parseEur($('#gSt',sb).value)||1; }
+      if($('#gSs',sb)){ const old=g.steps||[]; g.steps=$('#gSs',sb).value.split('\n').map(t=>t.trim()).filter(Boolean).map(t=>({t,done:!!(old.find(s=>s.t===t)||{}).done})); } };
+    $$('[data-gc]',sb).forEach(b=>b.onclick=()=>{ keep(); g.cat=b.dataset.gc; draw(); });
+    $$('[data-gt]',sb).forEach(b=>b.onclick=()=>{ keep(); g.type=b.dataset.gt; draw(); });
+    $('#gA',sb)?.addEventListener('change',()=>{ keep(); draw(); });
+    $('#gOk',sb).onclick=()=>{ keep(); g.title=g.title.trim(); if(!g.title){ $('#gErr',sb).textContent='Bitte das Ziel benennen'; return; }
+      if(g.type==='steps'&&!(g.steps||[]).length){ $('#gErr',sb).textContent='Mindestens einen Teilschritt eintragen'; return; }
+      const mkCd=$('#gCd',sb).checked&&!$('#gCd',sb).disabled; if(mkCd&&!g.due){ $('#gErr',sb).textContent='Für den Countdown bitte ein Datum angeben'; return; }
+      touch(g); if(o) Object.assign(o,g); else D.goals.push(g);
+      if(mkCd) D.countdowns.push({id:uid(),goal:g.id,name:g.title,date:g.due,emoji:GCM[g.cat].icon,color:GCM[g.cat].color,u:Date.now()});
+      save(); closeSheet(); render(); toast('Ziel gespeichert'); };
+    if(o) $('#gX',sb).onclick=()=>{ D.goals=D.goals.filter(x=>x.id!==o.id); save(); closeSheet(); render(); };
+  };
+  draw();
+}
+
 /* ================= BALD-SEITEN ================= */
 const SOON={
  schule:['Schule','school',['Noten pro Fach mit Gewichtung und Durchschnitt','Lern-Notizen ohne Datum („was ich bald lernen muss“)','Kachel fürs Dashboard: Schnitt + offene Lern-Notizen']],
@@ -1059,7 +1586,7 @@ function viewSoon(v){
 function viewMehr(v){
   const sub={countdowns:()=>{const c=upcomingCountdowns()[0];return c?`${diffDays(today(),c.date)} Tage · ${esc(c.name)}`:'Keine Countdowns';},apps:()=>`${D.apps.length} Apps`,
     schule:()=>`Schnitt ${fmtG(totalAvg())} · ${openLearn().length} zu lernen`,finanzen:()=>`${eur0(monthStats(ym(today())).left)} übrig`,
-    planer:()=>`${tasksOn(today()).filter(t=>!t.done).length} offen heute`,kueche:()=>`${shopList(7).filter(x=>!x.state).length} auf der Einkaufsliste`,einstellungen:()=>'Sicherung, Name, Backup'};
+    planer:()=>`${tasksOn(today()).filter(t=>!t.done).length} offen heute`,ziele:()=>{ const gs=goalsOf(ui.gYear); return gs.length?`${gs.filter(g=>gPct(g)>=100).length}/${gs.length} erreicht · ${Math.round(avg(gs.map(gPct)))} %`:'Noch keine Ziele'; },kueche:()=>`${shopList(7).filter(x=>!x.state).length} auf der Einkaufsliste`,schlaf:()=>`Ø ${fmtH(sleepStats(7).avg)} · 7 Tage`,buecher:()=>`${D.books.filter(b=>b.status!=='reading').length} gelesen`,reise:()=>`${visited().length} Länder · Bucketlist ${D.bucket.filter(b=>b.done).length}/${D.bucket.length}`,bewerbungen:()=>{ const st=jStats(); return `${st.sent} beworben · ${st.open} offen`; },einstellungen:()=>'Sicherung, Name, Backup'};
   v.innerHTML=topbar('Alle Bereiche')+`<div class="areas">${NAV.filter(n=>n[0]!=='-'&&n[0]!=='start').map(n=>`<button class="card area ${n[3]?'soonA':''}" data-go="${n[0]}"><span class="aic">${I(n[2])}</span><b>${n[1]}</b><span class="muted">${n[3]?'kommt bald':(sub[n[0]]?sub[n[0]]():'')}</span></button>`).join('')}</div>`;
 }
 /* ================= EINSTELLUNGEN ================= */
@@ -1107,7 +1634,7 @@ let SY={}; try{ SY=JSON.parse(localStorage.getItem(SYNC_KEY)||'{}'); }catch(e){ 
 const sySave=()=>{ try{ localStorage.setItem(SYNC_KEY,JSON.stringify(SY)); }catch(e){} };
 const syncOn=()=>!!(SY.owner&&SY.repo&&SY.token);
 let syState='idle', syMsg='', syT=null, syBusy=null;
-const COLLS=['tasks','countdowns','apps','subjects','grades','learn','cats','fixed','tx','pending','recipes','meals','preps','shopx','shopck'];
+const COLLS=['tasks','countdowns','apps','subjects','grades','learn','cats','fixed','tx','pending','recipes','meals','preps','shopx','shopck','books','sleep','lands','bucket','jobs','goals'];
 function cloudDot(){ const c=!syncOn()?'#d97706':syState==='err'?'#dc2626':syState==='sync'?'#185fa5':'#0f6e56';
   const t=!syncOn()?'Nur auf diesem Gerät':syState==='err'?'Sync-Fehler':syState==='sync'?'Synchronisiere …':'Gesichert';
   return `<span class="dot" style="background:${c}"></span>${t}`; }
