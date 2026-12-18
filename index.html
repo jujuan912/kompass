@@ -212,6 +212,20 @@ textarea.inp{resize:vertical;min-height:80px}
 .ring{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#9fe1cb calc(var(--p)*1%),rgba(255,255,255,.18) 0)}
 .ring b{width:84px;height:84px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:24px;color:#fff}
 @media (max-width:900px){ .bookTop,.sleepTop,.atlasTop{grid-template-columns:minmax(0,1fr)} .bookTop>.card,.sleepTop>.card{grid-column:auto!important} .cmp{grid-template-columns:1fr} }
+.lchips{display:flex;flex-wrap:wrap;gap:8px}
+.lchip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 9px;border-radius:999px;background:#f2f7f5;border:1.5px solid var(--line);font-size:14px;font-weight:600}.lchip:hover{border-color:var(--accMid)}.lchip .fl{font-size:19px;line-height:1}
+.yearcard{margin-bottom:12px}.yhead{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}.yy{font-size:26px;font-weight:800;color:var(--acc);letter-spacing:-.5px}
+.newtag{color:#b7791f;font-weight:700}.newtag.sm{font-style:normal;font-size:10.5px;background:#fdf0d9;padding:1px 6px;border-radius:6px}
+.ychips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.ychips span{font-size:11.5px;font-weight:650;background:var(--accSoft);color:var(--acc);padding:1px 7px;border-radius:6px}.ychips span.cnt{background:#fdf0d9;color:#b7791f}.ychips span.muted{background:#f2f2f2;color:var(--ink3)}
+.lnote{font-size:12px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rhero{background:var(--acc);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-bottom:16px}.rbig{font-size:54px;font-weight:800;line-height:1;letter-spacing:-1px}
+.rhs{display:flex;flex-wrap:wrap;gap:12px;flex:1}.rhs>div{flex:1;min-width:120px;background:rgba(255,255,255,.13);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}.rhs b{font-size:22px}.rhs span{font-size:12.5px;opacity:.85}
+.statTop{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}.statHero{background:var(--acc);color:#fff;display:flex;align-items:center;gap:20px}
+.hbars{display:flex;flex-direction:column;gap:8px}.hbars>div{display:grid;grid-template-columns:96px 1fr 52px;align-items:center;gap:10px;font-size:13.5px}.hbars i{display:block;height:12px;border-radius:6px;background:#e8eeec;overflow:hidden}.hbars u{display:block;height:100%;background:var(--acc);border-radius:6px}.hbars u.gr{background:#b9c6c1}.hbars b{text-align:right}.hbars small{color:var(--ink3);font-weight:500}
+.ybars{display:flex;gap:6px;height:150px;align-items:flex-end;margin-top:10px}.ybars>div{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}.ybars i{display:flex;flex-direction:column;justify-content:flex-end;width:100%;max-width:38px;background:#a7dcc8;border-radius:7px 7px 3px 3px;overflow:hidden;min-height:0}.ybars u{display:block;width:100%;background:var(--acc)}.ybars b{font-size:12px}.ybars span{font-size:11px;color:var(--ink3);font-weight:650}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.facts .card{padding:12px 14px}.fv{font-size:16px;font-weight:700;margin-top:4px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.badge{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px;opacity:.75}.badge.ok{opacity:1;box-shadow:0 0 0 2px var(--accMid),var(--sh)}.badge .bi{font-size:26px;filter:grayscale(1)}.badge.ok .bi{filter:none}.badge .muted{font-size:12px}.badge .prog{width:100%;margin-top:4px}.bdone{font-size:12px;font-weight:700;color:var(--acc)}
+@media (max-width:900px){ .statTop{grid-template-columns:minmax(0,1fr)} .facts{grid-template-columns:1fr 1fr} .rbig{font-size:44px} .rhero{gap:14px} .rhs{flex-basis:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} .rhs>div{min-width:0;padding:8px 10px} .rhs b{font-size:19px} .rhs span{font-size:11.5px} }
 .jstats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.jstats .card{padding:12px 14px}
 .jchip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:20px;border:1.5px solid var(--line);font-size:12.5px;font-weight:600;background:#fff}
 .jchip.off{opacity:.4;text-decoration:line-through}.jchip.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
@@ -276,7 +290,7 @@ textarea.inp{resize:vertical;min-height:80px}
    Daten: localStorage „kompass_v1“ + GitHub-Sicherung (kompass-daten.json)
    Formkurve: wird nur gelesen (formkurve-daten.json im Repo formkurve-daten)
    ===================================================================== */
-const VERSION='6.0 · Etappe 6';
+const VERSION='6.1 · Etappe 6';
 const KEY='kompass_v1', SYNC_KEY='kompass_sync', FK_CACHE='kompass_fk_cache', DATA_PATH='kompass-daten.json';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1269,29 +1283,29 @@ function buildPaths(A){ if(atlasPaths) return atlasPaths;
   atlasPaths=W.objects.countries.geometries.map(g=>{ const polys=g.type==='Polygon'?[g.arcs]:g.type==='MultiPolygon'?g.arcs:[]; return {id:g.properties.a,d:polys.map(p=>p.map(ring).join('')).join('')}; });
   return atlasPaths; }
 function viewReise(v){
-  const tabs=[['karte','Weltkarte'],['bucket',`Bucketlist (${D.bucket.filter(b=>b.done).length}/${D.bucket.length})`]];
+  const tabs=[['karte','Weltkarte'],['reisen',`Reisen (${visited().length})`],['stats','Statistik'],['bucket',`Bucketlist (${D.bucket.filter(b=>b.done).length}/${D.bucket.length})`]];
   v.innerHTML=topbar('Reiseatlas','Wo du warst – und wo du noch hinwillst',ui.rTab==='bucket'?`<button class="btn pri" id="bkNew">${I('plus')}Ziel</button>`:`<label class="btn">${I('arrowd')}Aus altem Reiseatlas übernehmen<input type="file" id="raImp" accept=".json,.html,.htm" hidden></label>`)+
    `<div class="seg" style="margin-bottom:16px">${tabs.map(t=>`<button data-rt="${t[0]}" class="${ui.rTab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div id="rBody"><div class="card empty">Karte wird geladen …</div></div>`;
   $$('[data-rt]',v).forEach(b=>b.onclick=()=>{ ui.rTab=b.dataset.rt; render(); });
   if(ui.rTab==='bucket') return viewBucket($('#rBody',v));
   $('#raImp',v).onchange=e=>importReiseatlas(e.target.files[0]);
-  loadAtlas().then(A=>{ if(ui.view!=='reise'||ui.rTab!=='karte') return; drawAtlas($('#rBody'),A); }).catch(e=>{ $('#rBody').innerHTML=`<div class="card empty">${esc(e.message)} – bist du online?</div>`; });
+  const tab=ui.rTab; loadAtlas().then(A=>{ if(ui.view!=='reise'||ui.rTab!==tab) return; (tab==='reisen'?drawReisen:tab==='stats'?drawRStats:drawAtlas)($('#rBody'),A); }).catch(e=>{ $('#rBody').innerHTML=`<div class="card empty">${esc(e.message)} – bist du online?</div>`; });
 }
 function drawAtlas(el,A){
   const M=A.M, paths=buildPaths(A), vis=visited(), wish=D.lands.filter(x=>x.st==='wish');
   const sov=Object.keys(M).filter(k=>M[k][4]).length, visSov=vis.filter(x=>M[x.id]&&M[x.id][4]).length;
   const byC={}; vis.forEach(x=>{ const c=contOf(M,x.id); byC[c]=(byC[c]||0)+1; });
   const col=id=>{ const l=landOf(id); return !l?'#dfe7e4':l.st==='home'?'#085041':l.st==='visited'?'#1d9e75':l.st==='wish'?'#f0b35a':'#dfe7e4'; };
-  el.innerHTML=`<div class="atlasTop"><div class="card"><div class="lbl">Länder bereist</div><div class="big" style="margin-top:6px;color:var(--acc)">${visSov}</div><div class="muted" style="font-size:13px">von ${sov} Staaten · ${Math.round(visSov/sov*100)} % der Welt</div><div class="prog" style="margin-top:8px"><i style="width:${Math.max(1,visSov/sov*100)}%"></i></div></div>
+  el.innerHTML=`<div class="atlasTop"><div class="card"><div class="lbl">Länder bereist</div><div class="big" style="margin-top:6px;color:var(--acc)">${visSov}</div><div class="muted" style="font-size:13px">von ${sov} Staaten · ${Math.round(visSov/sov*100)} % der Welt${(()=>{ const ys=travelYears(); return ys.length?` · seit ${ys[0]}`:''; })()}</div><div class="prog" style="margin-top:8px"><i style="width:${Math.max(1,visSov/sov*100)}%"></i></div></div>
      <div class="card"><div class="lbl">Wunschländer</div><div class="big" style="margin-top:6px;color:#b7791f">${wish.length}</div><div class="muted" style="font-size:13px">${wish.slice(0,4).map(x=>esc((M[x.id]||[x.id])[0])).join(', ')||'Tippe ein Land auf der Karte an'}</div></div>
      <div class="card"><div class="lbl">Kontinente</div><div style="margin-top:6px;font-size:13.5px">${Object.entries(byC).map(([c,n])=>`<div class="row"><span style="flex:1">${c}</span><b>${n}</b></div>`).join('')||'<span class="muted">noch keine</span>'}</div></div></div>
    <div class="card mapcard"><div class="mapwrap"><svg viewBox="0 0 980 560" class="worldmap" id="wmap" role="img" aria-label="Weltkarte">${paths.map(p=>`<path d="${p.d}" data-land="${p.id}" fill="${col(p.id)}"><title>${esc((M[p.id]||[p.id])[0])}</title></path>`).join('')}</svg>
      <div class="mapbtns"><button class="ibtn" id="zIn" aria-label="Hineinzoomen">${I('plus')}</button><button class="ibtn" id="zOut" aria-label="Herauszoomen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><button class="ibtn" id="zEu" aria-label="Europa" style="font-size:11px;font-weight:700;width:auto;padding:0 8px">EU</button><button class="ibtn" id="zRe" aria-label="Ganze Welt" style="font-size:11px;font-weight:700;width:auto;padding:0 8px">Welt</button></div></div>
      <div class="row wrap" style="gap:14px;font-size:12.5px;margin-top:8px"><span><i class="dot" style="display:inline-block;background:#085041"></i> Zuhause</span><span><i class="dot" style="display:inline-block;background:#1d9e75"></i> Besucht</span><span><i class="dot" style="display:inline-block;background:#f0b35a"></i> Will ich hin</span><span class="muted" style="margin-left:auto">Ziehen zum Verschieben · Mausrad / zwei Finger zum Zoomen · Land antippen zum Eintragen</span></div></div>
-   <div class="row wrap" style="margin:18px 0 10px;gap:10px"><div class="weekhead" style="margin:0;flex:1">Besuchte Länder</div><input class="inp" id="lq" placeholder="Land suchen und eintragen …" style="max-width:280px" list="landlist"><datalist id="landlist">${Object.entries(M).sort((a,b)=>a[1][0].localeCompare(b[1][0],'de')).map(([k,m])=>`<option value="${esc(m[0])}">`).join('')}</datalist></div>
-   <div class="landgrid">${vis.sort((a,b)=>(M[a.id]||[a.id])[0].localeCompare((M[b.id]||[b.id])[0],'de')).map(l=>`<button class="card land" data-land="${l.id}"><span style="font-size:24px">${(M[l.id]||[])[3]||'🏳️'}</span><div style="flex:1;min-width:0;text-align:left"><b>${esc((M[l.id]||[l.id])[0])}</b><div class="muted" style="font-size:12px">${l.st==='home'?'Zuhause':(l.years||[]).filter(y=>y!=='?').join(', ')||'Jahr unbekannt'}</div></div>${l.r?stars(l.r):''}</button>`).join('')||'<div class="empty">Noch keine Länder eingetragen.</div>'}</div>`;
+   <div class="row wrap" style="margin:14px 0 0;gap:10px"><input class="inp" id="lq" placeholder="Land suchen und eintragen …" style="max-width:320px" list="landlist"><datalist id="landlist">${Object.entries(M).sort((a,b)=>a[1][0].localeCompare(b[1][0],'de')).map(([k,m])=>`<option value="${esc(m[0])}">`).join('')}</datalist><span class="muted" style="font-size:13px">Alle Länder mit Jahren findest du unter <a href="#" id="toReisen" style="color:var(--acc);font-weight:650">Reisen</a>.</span></div>`;
   const svg=$('#wmap',el); const moved=mapZoom(svg);
   $$('[data-land]',el).forEach(p=>p.onclick=()=>{ if(moved()) return; editLand(p.dataset.land,M); });
+  $('#toReisen',el).onclick=e=>{ e.preventDefault(); ui.rTab='reisen'; render(); };
   const lq=$('#lq',el); lq.onchange=()=>{ const k=Object.keys(M).find(k=>M[k][0].toLowerCase()===lq.value.trim().toLowerCase()); if(k) editLand(k,M); else toast('Land nicht gefunden'); };
 }
 ui.mapVB=ui.mapVB||[0,0,980,560];
@@ -1339,6 +1353,64 @@ function importReiseatlas(f){ if(!f) return; f.text().then(t=>{ let st=null;
     const notes=dets.map(d=>[d.w,d.c,d.n].filter(Boolean).join(' – ')).filter(Boolean); if(notes.length&&!l.note) l.note=notes.join('\n'); l.u=u; n++; }
   for(const k of Object.keys(st.wish||{})){ if(landOf(k)) continue; D.lands.push({id:k,st:'wish',years:[],u}); n++; }
   save(); render(); toast(`${n} Länder übernommen`); }); }
+
+/* ---- Reisen & Statistik (wie im alten Reiseatlas) ---- */
+ui.rSub=ui.rSub||'jahre';
+const lName=(M,id)=>(M[id]||[id])[0], lFlag=(M,id)=>(M[id]||[])[3]||'🏳️';
+const yrsOf=l=>(l.years||[]).filter(y=>/^\d{4}$/.test(y));
+function travelYears(){ return [...new Set(D.lands.filter(l=>l.st==='visited'||l.st==='home').flatMap(yrsOf))].sort(); }
+function firstYear(l){ const y=yrsOf(l); return y.length?y[0]:null; }
+function landChip(M,l,extra=''){ return `<button class="lchip" data-land="${l.id}"><span class="fl">${lFlag(M,l.id)}</span><span>${esc(lName(M,l.id))}</span>${extra}</button>`; }
+function drawReisen(el,A){
+  const M=A.M, vis=visited(), home=vis.find(l=>l.st==='home');
+  const yMap={}; vis.forEach(l=>yrsOf(l).forEach(y=>(yMap[y]=yMap[y]||[]).push(l)));
+  const years=Object.keys(yMap).sort().reverse(), noY=vis.filter(l=>l.st!=='home'&&!yrsOf(l).length);
+  const sub=`<div class="seg" style="margin-bottom:14px"><button data-rs="jahre" class="${ui.rSub==='jahre'?'on':''}">Jahresübersicht</button><button data-rs="laender" class="${ui.rSub==='laender'?'on':''}">Länder</button></div>`;
+  let body='';
+  if(!vis.length) body='<div class="card empty">Noch keine Länder eingetragen. Tippe auf der Weltkarte ein Land an.</div>';
+  else if(ui.rSub==='jahre'){
+    body=years.map(y=>{ const ls=yMap[y].sort((a,b)=>lName(M,a.id).localeCompare(lName(M,b.id),'de')); const nw=ls.filter(l=>l.st!=='home'&&firstYear(l)===y).length;
+      return `<div class="card yearcard"><div class="yhead"><b class="yy">${y}</b><span class="muted">${ls.length} ${ls.length===1?'Land':'Länder'}${nw?` · <span class="newtag">${nw} neu</span>`:''}</span></div><div class="lchips">${ls.map(l=>landChip(M,l,firstYear(l)===y&&l.st!=='home'?'<em class="newtag sm">neu</em>':'')).join('')}</div></div>`; }).join('')
+     +(noY.length?`<div class="card yearcard"><div class="yhead"><b class="yy" style="font-size:18px">Ohne Jahr</b><span class="muted">${noY.length} – antippen, um das Jahr nachzutragen</span></div><div class="lchips">${noY.map(l=>landChip(M,l)).join('')}</div></div>`:'');
+  } else {
+    const byC={}; vis.forEach(l=>{ const c=l.st==='home'?'Zuhause':contOf(M,l.id)||'Sonstige'; (byC[c]=byC[c]||[]).push(l); });
+    const order=['Zuhause','Europa','Asien','Afrika','Nordamerika','Südamerika','Ozeanien','Antarktis','Sonstige'];
+    body=order.filter(c=>byC[c]).map(c=>`<div class="weekhead" style="margin:16px 0 8px">${c} <span class="muted" style="font-weight:500">· ${byC[c].length}</span></div><div class="landgrid">${byC[c].sort((a,b)=>lName(M,a.id).localeCompare(lName(M,b.id),'de')).map(l=>{ const y=yrsOf(l);
+      return `<button class="card land" data-land="${l.id}"><span style="font-size:26px">${lFlag(M,l.id)}</span><div style="flex:1;min-width:0;text-align:left"><b>${esc(lName(M,l.id))}</b><div class="ychips">${l.st==='home'?'<span>Zuhause</span>':y.length?y.map(x=>`<span>${x}</span>`).join('')+(y.length>1?`<span class="cnt">${y.length}×</span>`:''):'<span class="muted">Jahr fehlt</span>'}</div>${l.note?`<div class="muted lnote">${esc(l.note.replace(/\n/g,', '))}</div>`:''}</div>${l.r?stars(l.r):''}</button>`; }).join('')}</div>`).join('');
+  }
+  const foreign=vis.filter(l=>l.st!=='home').length;
+  el.innerHTML=`<div class="card rhero"><div><div class="lbl" style="color:rgba(255,255,255,.75)">Länder besucht</div><div class="rbig">${vis.length}</div></div><div class="rhs"><div><b>${foreign}</b><span>im Ausland${home?` (außer ${esc(lName(M,home.id))})`:''}</span></div><div><b>${years.length}</b><span>Reisejahre${years.length?` · ${years[years.length-1]}–${years[0]}`:''}</span></div><div><b>${vis.reduce((n,l)=>n+(l.st==='home'?0:yrsOf(l).length),0)}</b><span>Reisen gesamt</span></div></div></div>${sub}${body}`;
+  $$('[data-rs]',el).forEach(b=>b.onclick=()=>{ ui.rSub=b.dataset.rs; drawReisen(el,A); });
+  $$('[data-land]',el).forEach(b=>b.onclick=()=>editLand(b.dataset.land,M));
+}
+const AVG_DE=10;
+function drawRStats(el,A){
+  const M=A.M, vis=visited(), n=vis.length, foreign=vis.filter(l=>l.st!=='home');
+  const sov=Object.keys(M).filter(k=>M[k][4]).length, visSov=vis.filter(l=>M[l.id]&&M[l.id][4]).length, pct=visSov/sov*100;
+  const yMap={}, newMap={}; foreign.forEach(l=>{ yrsOf(l).forEach(y=>yMap[y]=(yMap[y]||0)+1); const f=firstYear(l); if(f) newMap[f]=(newMap[f]||0)+1; });
+  const ys=Object.keys(yMap).sort(); let chart='<div class="muted" style="font-size:13px">Trag bei deinen Ländern Jahre ein, dann erscheint hier dein Verlauf.</div>';
+  if(ys.length){ const all=[]; for(let y=+ys[0]; y<=+ys[ys.length-1]; y++) all.push(String(y)); const mx=Math.max(...all.map(y=>yMap[y]||0),1);
+    chart=`<div class="ybars">${all.map(y=>{ const t=yMap[y]||0, nw=newMap[y]||0; return `<div title="${y}: ${t} Länder, davon ${nw} neu"><b>${t||''}</b><i style="height:${t/mx*100}%"><u style="height:${t?nw/t*100:0}%"></u></i><span>${all.length>9?'’'+y.slice(2):y}</span></div>`; }).join('')}</div>
+      <div class="row wrap" style="gap:14px;font-size:12.5px;margin-top:8px"><span><i class="dot" style="display:inline-block;background:var(--acc)"></i> davon neue Länder</span><span><i class="dot" style="display:inline-block;background:#a7dcc8"></i> schon mal dort gewesen</span></div>`; }
+  const CONTS=['Europa','Asien','Afrika','Nordamerika','Südamerika','Ozeanien'];
+  const tot={}, got={}; Object.keys(M).filter(k=>M[k][4]).forEach(k=>{ const c=contOf(M,k); tot[c]=(tot[c]||0)+1; }); vis.forEach(l=>{ if(!M[l.id]||!M[l.id][4]) return; const c=contOf(M,l.id); got[c]=(got[c]||0)+1; });
+  const conts=CONTS.filter(c=>got[c]).length;
+  const trips=l=>yrsOf(l).length, top=foreign.filter(l=>trips(l)>=2).sort((a,b)=>trips(b)-trips(a))[0], fav=foreign.filter(l=>l.r).sort((a,b)=>b.r-a.r||trips(b)-trips(a))[0];
+  const bestY=ys.slice().sort((a,b)=>yMap[b]-yMap[a]||b-a)[0];
+  let streak=0, run=0, prev=null; ys.forEach(y=>{ run=prev&&+y===+prev+1?run+1:1; streak=Math.max(streak,run); prev=y; });
+  const thisY=String(new Date().getFullYear()), thisN=yMap[thisY]||0;
+  const B=[['✈️','Erste Reise','1 Land im Ausland',foreign.length,1],['🧭','Entdecker','5 Länder besucht',n,5],['🎒','Weltenbummler','10 Länder besucht',n,10],['🗺️','Globetrotter','25 Länder besucht',n,25],['🌟','Reiseprofi','50 Länder besucht',n,50],['👑','Legende','100 Länder besucht',n,100],
+    ['🌍','Kontinentspringer','3 Kontinente',conts,3],['🌐','Weltreisender','5 Kontinente',conts,5],['🔁','Wiederholungstäter','Ein Land 3× besucht',top?trips(top):0,3],['📅','Dranbleiber','3 Jahre in Folge verreist',streak,3],['🔥','Reisejahr','4 Länder in einem Jahr',bestY?yMap[bestY]:0,4],['🏝️','Fernweh','Ein Land außerhalb Europas',foreign.filter(l=>contOf(M,l.id)!=='Europa').length,1]];
+  const bOk=B.filter(b=>b[3]>=b[4]).length, diff=n-AVG_DE, mxB=Math.max(n,AVG_DE);
+  el.innerHTML=`<div class="statTop"><div class="card statHero"><div class="ring" style="--p:${pct}"><b>${n}</b></div><div><div class="lbl" style="color:rgba(255,255,255,.75)">Länder besucht</div><div style="font-size:22px;font-weight:750;margin:2px 0 4px">${pct.toLocaleString('de-DE',{maximumFractionDigits:1})} % der Welt</div><div style="font-size:13.5px;opacity:.85">${visSov} von ${sov} Staaten · ${conts} ${conts===1?'Kontinent':'Kontinente'} · ${bOk} von ${B.length} Abzeichen</div></div></div>
+     <div class="card"><div class="lbl">Im Vergleich</div><div style="font-size:14px;margin:6px 0 10px">${diff>0?`Du hast <b>${diff}</b> ${diff===1?'Land':'Länder'} mehr besucht als der Durchschnitt.`:diff===0?'Du liegst genau im Durchschnitt.':`Noch <b>${-diff}</b> ${diff===-1?'Land':'Länder'}, dann hast du den Durchschnitt erreicht.`}</div>
+       <div class="hbars"><div><span>Du</span><i><u style="width:${n/mxB*100}%"></u></i><b>${n}</b></div><div><span>Ø Deutsche</span><i><u class="gr" style="width:${AVG_DE/mxB*100}%"></u></i><b>${AVG_DE}</b></div></div><div class="muted" style="font-size:11.5px;margin-top:6px">Quelle Durchschnitt: YouGov-Umfrage (wie im alten Reiseatlas)</div></div></div>
+   <div class="card" style="margin-top:16px"><div class="row"><div class="weekhead" style="margin:0;flex:1">Länderbesuche pro Jahr</div>${thisN?`<span class="pill">${thisY}: ${thisN} ${thisN===1?'Land':'Länder'}</span>`:''}</div>${chart}</div>
+   <div class="facts">${[['Reisen gesamt',foreign.reduce((s,l)=>s+trips(l),0)],['Erstes Reisejahr',ys[0]||'–'],['Bestes Reisejahr',bestY?`${bestY} · ${yMap[bestY]} Länder`:'–'],['Meistbesucht',top?`${lFlag(M,top.id)} ${esc(lName(M,top.id))} · ${trips(top)}×`:'–'],['Lieblingsland',fav?`${lFlag(M,fav.id)} ${esc(lName(M,fav.id))} · ★ ${fav.r}`:'Noch keine Sterne vergeben'],['Längste Serie',streak?`${streak} ${streak===1?'Jahr':'Jahre'} in Folge`:'–']].map(([k,v])=>`<div class="card"><div class="lbl">${k}</div><div class="fv">${v}</div></div>`).join('')}</div>
+   <div class="card" style="margin-top:16px"><div class="weekhead" style="margin:0 0 10px">Kontinente</div><div class="hbars">${CONTS.map(c=>`<div><span>${c}</span><i><u style="width:${(got[c]||0)/tot[c]*100}%"></u></i><b>${got[c]||0}<small>/${tot[c]}</small></b></div>`).join('')}</div></div>
+   <div class="weekhead" style="margin:20px 0 10px">Abzeichen <span class="muted" style="font-weight:500">· ${bOk}/${B.length}</span></div>
+   <div class="badges">${B.map(([i,t,d,h,q])=>{ const ok=h>=q; return `<div class="card badge ${ok?'ok':''}"><span class="bi">${i}</span><b>${t}</b><span class="muted">${d}</span>${ok?'<span class="bdone">✓ geschafft</span>':`<div class="prog"><i style="width:${Math.min(100,h/q*100)}%"></i></div><span class="muted" style="font-size:11.5px">${Math.min(h,q)}/${q}</span>`}</div>`; }).join('')}</div>`;
+}
 function viewBucket(el){
   const all=D.bucket.slice().sort((a,b)=>(a.done-b.done)||((a.ord??0)-(b.ord??0))||(a.u-b.u)), done=all.filter(b=>b.done).length, p=all.length?done/all.length*100:0;
   const open=all.filter(b=>!b.done), fin=all.filter(b=>b.done);
