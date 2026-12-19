@@ -290,7 +290,7 @@ textarea.inp{resize:vertical;min-height:80px}
    Daten: localStorage „kompass_v1“ + GitHub-Sicherung (kompass-daten.json)
    Formkurve: wird nur gelesen (formkurve-daten.json im Repo formkurve-daten)
    ===================================================================== */
-const VERSION='6.4 · Etappe 6';
+const VERSION='6.5 · Etappe 6';
 const KEY='kompass_v1', SYNC_KEY='kompass_sync', FK_CACHE='kompass_fk_cache', DATA_PATH='kompass-daten.json';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -854,19 +854,34 @@ function upcoming(days=14){ const t=today(), end=addDays(t,days);
   const man=D.pending.filter(p=>!p.done);
   return [...man,...auto].sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')); }
 function pendingHtml(p){ const d=p.date?diffDays(today(),p.date):null;
-  return `<div class="task" ${p.auto?'':`data-pend="${p.id}"`}>${p.auto?`<span class="tick" style="border-style:dashed" title="Automatisch aus Fixkosten"></span>`:`<button class="tick" data-pk="toggle" aria-label="Erledigt">${I('check')}</button>`}
-    <div class="tt">${esc(p.text)}<div class="muted" style="font-size:12px">${p.date?(d===0?'heute':d===1?'morgen':d<0?`seit ${-d} T fällig`:`in ${d} Tagen · ${fmtShort(p.date)}`):'ohne Datum'}${p.auto?' · Fixkosten':''}</div></div>
+  return `<div class="task" ${p.auto?'':`data-pend="${p.id}"`}>${p.auto?`<span class="tick" style="border-style:dashed" title="Automatisch aus Fixkosten"></span>`:`<button class="tick" data-pk="toggle" aria-label="Abgebucht – jetzt buchen" title="Abgebucht – jetzt buchen">${I('check')}</button>`}
+    <div class="tt">${esc(p.text)}<div class="muted" style="font-size:12px">${p.date?(d===0?'heute':d===1?'morgen':d<0?`seit ${-d} T fällig`:`in ${d} Tagen · ${fmtShort(p.date)}`):'ohne Datum'}${p.auto?' · Fixkosten':p.cat?' · '+esc(catOf(p.cat).icon+' '+catOf(p.cat).name):''}</div></div>
     <b style="white-space:nowrap;${p.auto?'color:var(--ink2)':''}">${p.amount!=null?eur(p.amount):''}</b>${p.auto?'':`<div class="tact"><button class="ibtn" data-pk="edit">${I('edit')}</button></div>`}</div>`; }
 function bindFin(v){
   $$('[data-pk]',v).forEach(b=>b.onclick=e=>{ e.stopPropagation(); const p=D.pending.find(x=>x.id===b.closest('[data-pend]').dataset.pend); if(!p) return;
-    if(b.dataset.pk==='toggle'){ p.done=true; touch(p); save(); render(); toast('Als abgebucht markiert'); } else editPending(p); });
+    if(b.dataset.pk==='toggle') bookPending(p); else editPending(p); });
+}
+function bookPending(p){ // Haken = jetzt wirklich abgebucht → wird als Ausgabe gebucht und zählt ab jetzt in der Statistik
+  const fin=(amount,cat,date)=>{ const t={id:uid(),kind:'out',amount,cat:cat||'k_sonst',date:date||today(),note:p.text,from:p.id}; touch(t); D.tx.push(t);
+    p.done=true; p.tx=t.id; touch(p); save(); closeSheet(); render(); toast(`Gebucht: ${eur(amount)} · ${catOf(t.cat).name}`); };
+  if(p.amount>0&&p.cat) return fin(p.amount,p.cat,today());
+  const st={cat:p.cat||'k_sonst'};
+  const sb=sheet('Abgebucht – jetzt buchen',`<div class="field"><span>„${esc(p.text)}“ – wie viel wurde abgebucht?</span><input class="inp" id="bA" inputmode="decimal" value="${p.amount!=null?String(p.amount).replace('.',','):''}" placeholder="0,00" style="font-size:24px;font-weight:700"></div>
+    <div class="field"><span>Kategorie</span><div class="catpick">${sortedCats().map(c=>`<button data-bc="${c.id}" class="${c.id===st.cat?'on':''}" style="--c:${c.color}"><span>${esc(c.icon)}</span>${esc(c.name)}</button>`).join('')}</div></div>
+    <div class="field" style="max-width:180px"><span>Abgebucht am</span><input class="inp" type="date" id="bD" value="${today()}"></div>
+    <div class="row"><div class="grow"></div><button class="btn pri" id="bOk">${I('check')}Buchen</button></div>`);
+  $$('[data-bc]',sb).forEach(b=>b.onclick=()=>{ st.cat=b.dataset.bc; $$('[data-bc]',sb).forEach(x=>x.classList.toggle('on',x===b)); });
+  $('#bOk',sb).onclick=()=>{ const a=parseEur($('#bA',sb).value); if(!a||a<0){ toast('Bitte einen Betrag eingeben'); return; } fin(a,st.cat,$('#bD',sb).value); };
 }
 function editPending(p){
-  const o=p; p=p?{...p}:{id:uid(),text:'',amount:null,date:'',done:false};
+  const o=p; p=p?{...p}:{id:uid(),text:'',amount:null,date:'',cat:'k_sonst',done:false};
   const sb=sheet(o?'Merker bearbeiten':'Bald abgebucht',`<div class="field"><span>Was wird abgebucht?</span><input class="inp" id="pT" value="${esc(p.text)}" placeholder="z. B. Kfz-Steuer, Klassenfahrt, Amazon-Bestellung"></div>
    <div class="row" style="gap:10px"><div class="field" style="flex:1"><span>Betrag (optional)</span><input class="inp" id="pA" inputmode="decimal" value="${p.amount!=null?String(p.amount).replace('.',','):''}" placeholder="0,00"></div>
    <div class="field" style="flex:1"><span>Ungefähr wann (optional)</span><input class="inp" type="date" id="pD" value="${p.date||''}"></div></div>
+   <div class="field"><span>Kategorie</span><div class="catpick">${sortedCats().map(c=>`<button data-pc="${c.id}" class="${c.id===(p.cat||'k_sonst')?'on':''}" style="--c:${c.color}"><span>${esc(c.icon)}</span>${esc(c.name)}</button>`).join('')}</div></div>
+   <p class="muted" style="font-size:12.5px;margin:-4px 0 12px">Steht erst unter „Bald abgebucht“. Sobald du den Haken setzt, wird es als Ausgabe gebucht und zählt in der Statistik.</p>
    <div class="row">${o?`<button class="btn danger" id="pX">${I('trash')}Löschen</button>`:''}<div class="grow"></div><button class="btn pri" id="pOk">Speichern</button></div>`);
+  $$('[data-pc]',sb).forEach(b=>b.onclick=()=>{ p.cat=b.dataset.pc; $$('[data-pc]',sb).forEach(x=>x.classList.toggle('on',x===b)); });
   $('#pOk',sb).onclick=()=>{ p.text=$('#pT',sb).value.trim(); if(!p.text){ toast('Text fehlt'); return; } p.amount=parseEur($('#pA',sb).value); p.date=$('#pD',sb).value; touch(p); if(o) Object.assign(o,p); else D.pending.push(p); save(); closeSheet(); render(); };
   if(o) $('#pX',sb).onclick=()=>{ D.pending=D.pending.filter(x=>x.id!==o.id); save(); closeSheet(); render(); };
 }
@@ -934,11 +949,17 @@ function editTx(t,kind){
    <div id="xErr" style="color:var(--warn);font-size:13px;margin:-6px 0 8px"></div>
    ${t.kind==='in'?'':`<div class="field"><span>Kategorie</span><div class="catpick">${sortedCats().map(c=>`<button data-xc="${c.id}" class="${c.id===t.cat?'on':''}" style="--c:${c.color}"><span>${esc(c.icon)}</span>${esc(c.name)}</button>`).join('')}</div></div>`}
    <div class="row" style="gap:10px"><div class="field" style="flex:1"><span>Notiz (optional)</span><input class="inp" id="xN" value="${esc(t.note||'')}" placeholder="${t.kind==='in'?'z. B. Nebenjob, Rückzahlung':'z. B. Edeka, Kino'}"></div><div class="field" style="width:160px"><span>Datum</span><input class="inp" type="date" id="xD" value="${t.date}"></div></div>
+   ${!o&&t.kind!=='in'?`<div class="field"><span>Schon abgebucht?</span><div class="seg" id="xW"><button data-xw="0" class="on">Ja, schon abgebucht</button><button data-xw="1">Nein, kommt noch</button></div><div class="muted" id="xWh" style="font-size:12.5px;margin-top:6px;display:none">Kommt unter „Bald abgebucht“ und wird erst gebucht, wenn du dort den Haken setzt.</div></div>`:''}
    <div class="row">${o?`<button class="btn danger" id="xX">${I('trash')}Löschen</button>`:''}<div class="grow"></div><button class="btn pri" id="xOk">Speichern</button></div>`);
+  let later=false; const setW=v=>{ later=v; $$('[data-xw]',sb).forEach(x=>x.classList.toggle('on',+x.dataset.xw===+v)); const h=$('#xWh',sb); if(h) h.style.display=v?'':'none'; };
+  $$('[data-xw]',sb).forEach(b=>b.onclick=()=>setW(b.dataset.xw==='1'));
+  if($('#xW',sb)) $('#xD',sb).onchange=()=>{ if($('#xD',sb).value>today()) setW(true); };
   $$('[data-xc]',sb).forEach(b=>b.onclick=()=>{ t.cat=b.dataset.xc; $$('[data-xc]',sb).forEach(x=>x.classList.toggle('on',x===b)); });
   $('#xA',sb).oninput=()=>$('#xErr',sb).textContent='';
   $('#xOk',sb).onclick=()=>{ const a=parseEur($('#xA',sb).value); if(!a||a<0){ $('#xErr',sb).textContent='Bitte einen Betrag eingeben, z. B. 12,50'; return; }
-    t.amount=a; t.note=$('#xN',sb).value.trim(); t.date=$('#xD',sb).value||today(); touch(t); if(o) Object.assign(o,t); else D.tx.push(t); save(); closeSheet(); render(); toast('Gespeichert'); };
+    t.amount=a; t.note=$('#xN',sb).value.trim(); t.date=$('#xD',sb).value||today();
+    if(later){ const p={id:uid(),text:t.note||catOf(t.cat).name,amount:a,cat:t.cat,date:t.date>today()?t.date:'',done:false}; touch(p); D.pending.push(p); save(); closeSheet(); render(); toast('Unter „Bald abgebucht“ gemerkt'); return; }
+    touch(t); if(o) Object.assign(o,t); else D.tx.push(t); save(); closeSheet(); render(); toast('Gespeichert'); };
   if(o) $('#xX',sb).onclick=()=>{ D.tx=D.tx.filter(x=>x.id!==o.id); save(); closeSheet(); render(); toast('Gelöscht'); };
 }
 function editFixed(f,kind){
