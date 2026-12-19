@@ -290,7 +290,7 @@ textarea.inp{resize:vertical;min-height:80px}
    Daten: localStorage „kompass_v1“ + GitHub-Sicherung (kompass-daten.json)
    Formkurve: wird nur gelesen (formkurve-daten.json im Repo formkurve-daten)
    ===================================================================== */
-const VERSION='6.3 · Etappe 6';
+const VERSION='6.4 · Etappe 6';
 const KEY='kompass_v1', SYNC_KEY='kompass_sync', FK_CACHE='kompass_fk_cache', DATA_PATH='kompass-daten.json';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -378,12 +378,12 @@ const WTYPES={
  ziele:{n:'Jahresziele',d:'Ziele des Jahres mit Fortschritt je Bereich',span:2}
 };
 const DEFAULT_SUBJECTS=[['f_ema','Elektrische Maschinen und Antriebe','#185fa5'],['f_robo','Robotertechnik','#7c3aed']];
-const DEFAULT_CATS=[['k_leb','Lebensmittel','🛒','#4d7c0f',0,0],['k_ess','Essen gehen','🍕','#c2410c',0,0],['k_frei','Freizeit','🎉','#be185d',0,0],
+const DEFAULT_CATS=[['k_leb','Lebensmittel','🛒','#4d7c0f',0,0],['k_ess','Essen gehen','🍕','#c2410c',0,0],['k_frei','Freizeit','🎉','#be185d',0,0],['k_urlaub','Urlaub','✈️','#0284c7',0,0],
  ['k_sport','Sport','🏋️','#0f6e56',0,0],['k_kleid','Kleidung','👕','#7c3aed',0,0],['k_mob','Mobilität','🚗','#185fa5',0,0],
  ['k_wohn','Wohnen','🏠','#b7791f',0,1],['k_abo','Abos & Handy','📱','#0e7490',0,1],['k_vers','Versicherungen','🛡️','#475569',0,1],['k_sonst','Sonstiges','📦','#64748b',0,0],['k_spar','Sparen','💰','#15803d',0,0]];
 function defaults(){
   const t=0; // Standardwerte gelten als „uralt“, damit beim ersten Abgleich die gesicherten Daten gewinnen
-  return {v:7,mod:0,
+  return {v:8,mod:0,
     settings:{name:'Julian',motto:'Schritt für Schritt zum Techniker.',u:t},
     dash:[{id:'w1',type:'clock',span:2},{id:'w18',type:'ziele',span:2},{id:'w2',type:'countdown',span:1,opt:{}},{id:'w3',type:'fk_today',span:1},
           {id:'w4',type:'today',span:1},{id:'w5',type:'week',span:1},{id:'w6',type:'fk_week',span:2},
@@ -432,6 +432,10 @@ function load(){
   if(raw&&(raw.v||1)<7){ // Finanzen: Kategorie Sparen
     if(!D.cats.some(c=>c.id==='k_spar'||/^spar/i.test(c.name||''))) D.cats.push({id:'k_spar',name:'Sparen',icon:'💰',color:'#15803d',budget:0,fix:0,save:1,ord:D.cats.length,u:Date.now()});
     D.v=7; D.mod=Date.now(); try{ localStorage.setItem(KEY,JSON.stringify(D)); }catch(e){}
+  }
+  if(raw&&(raw.v||1)<8){ // Finanzen: Kategorie Urlaub (direkt nach Freizeit)
+    if(!D.cats.some(c=>c.id==='k_urlaub'||/^urlaub/i.test(c.name||''))){ const fr=D.cats.find(c=>c.id==='k_frei'); D.cats.push({id:'k_urlaub',name:'Urlaub',icon:'✈️',color:'#0284c7',budget:0,fix:0,ord:fr?(fr.ord??2)+0.5:D.cats.length,u:Date.now()}); }
+    D.v=8; D.mod=Date.now(); try{ localStorage.setItem(KEY,JSON.stringify(D)); }catch(e){}
   }
 }
 function save(silent){
