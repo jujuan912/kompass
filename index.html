@@ -290,7 +290,7 @@ textarea.inp{resize:vertical;min-height:80px}
    Daten: localStorage „kompass_v1“ + GitHub-Sicherung (kompass-daten.json)
    Formkurve: wird nur gelesen (formkurve-daten.json im Repo formkurve-daten)
    ===================================================================== */
-const VERSION='6.5 · Etappe 6';
+const VERSION='6.6 · Etappe 6';
 const KEY='kompass_v1', SYNC_KEY='kompass_sync', FK_CACHE='kompass_fk_cache', DATA_PATH='kompass-daten.json';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -831,11 +831,13 @@ function monthStats(mk){
   const inc=fx.filter(f=>f.kind==='in').reduce((s,f)=>s+f.amount,0)+tx.filter(t=>t.kind==='in').reduce((s,t)=>s+t.amount,0);
   const out=x=>x.kind!=='in'&&!isSaveCat(x.cat), sv=x=>x.kind!=='in'&&isSaveCat(x.cat);
   const fixOut=fx.filter(out).reduce((s,f)=>s+f.amount,0), varOut=tx.filter(out).reduce((s,t)=>s+t.amount,0);
-  const saved=fx.filter(sv).reduce((s,f)=>s+f.amount,0)+tx.filter(sv).reduce((s,t)=>s+t.amount,0);
+  const sAmt=x=>x.wd?-x.amount:x.amount; // wd = vom Sparkonto geholt
+  const saved=fx.filter(sv).reduce((s,f)=>s+sAmt(f),0)+tx.filter(sv).reduce((s,t)=>s+sAmt(t),0);
+  const savedIn=fx.filter(sv).filter(x=>!x.wd).reduce((s,f)=>s+f.amount,0)+tx.filter(sv).filter(x=>!x.wd).reduce((s,t)=>s+t.amount,0), savedOut=savedIn-saved;
   const byCat={}; fx.filter(out).forEach(f=>byCat[f.cat]=(byCat[f.cat]||0)+f.amount); tx.filter(out).forEach(t=>byCat[t.cat]=(byCat[t.cat]||0)+t.amount);
-  const varByCat={}; tx.filter(t=>t.kind!=='in').forEach(t=>varByCat[t.cat]=(varByCat[t.cat]||0)+t.amount);
+  const varByCat={}; tx.filter(t=>t.kind!=='in').forEach(t=>varByCat[t.cat]=(varByCat[t.cat]||0)+(t.wd?-t.amount:t.amount));
   fx.filter(sv).forEach(f=>varByCat[f.cat]=(varByCat[f.cat]||0)+f.amount);
-  return {inc,fixOut,varOut,saved,left:inc-fixOut-varOut-saved,byCat,varByCat,tx};
+  return {inc,fixOut,varOut,saved,savedIn,savedOut,left:inc-fixOut-varOut-saved,byCat,varByCat,tx};
 }
 function donut(byCat,size=150){
   const ent=Object.entries(byCat).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]); const tot=ent.reduce((s,e)=>s+e[1],0);
@@ -896,8 +898,8 @@ function viewFinanzen(v){
     const budgeted=sortedCats().filter(c=>c.budget>0);
     h+=`<div class="finTop">
       <div class="card"><div class="lbl">Übrig im ${MON[m-1]}</div><div class="big" style="margin-top:8px;color:${st.left<0?'#dc2626':'var(--acc)'}">${eur0(st.left)}</div>
-        <div class="finRows"><div><span>Einnahmen</span><b style="color:var(--acc)">${eur(st.inc)}</b></div><div><span>Fixkosten</span><b>− ${eur(st.fixOut)}</b></div><div><span>Ausgaben</span><b>− ${eur(st.varOut)}</b></div><div><span>💰 Gespart</span><b style="color:#15803d">− ${eur(st.saved)}</b></div></div>${st.saved&&st.inc?`<div class="muted" style="font-size:12px;margin-top:6px">Sparquote: <b style="color:#15803d">${Math.round(st.saved/st.inc*100)} %</b> der Einnahmen</div>`:''}
-        ${st.inc?`<div class="prog" style="margin-top:12px;height:10px"><i style="width:${Math.min(100,(st.fixOut+st.varOut+st.saved)/st.inc*100)}%;background:${st.left<0?'#dc2626':'var(--acc)'}"></i></div><div class="muted" style="font-size:12px;margin-top:4px">${Math.round((st.fixOut+st.varOut)/st.inc*100)} % ausgegeben${st.saved?` · ${Math.round(st.saved/st.inc*100)} % gespart`:''}</div>`:'<div class="muted" style="font-size:12.5px;margin-top:10px">Trag unter „Fixkosten & Einnahmen“ dein regelmäßiges Einkommen ein.</div>'}</div>
+        <div class="finRows"><div><span>Einnahmen</span><b style="color:var(--acc)">${eur(st.inc)}</b></div><div><span>Fixkosten</span><b>− ${eur(st.fixOut)}</b></div><div><span>Ausgaben</span><b>− ${eur(st.varOut)}</b></div>${st.savedOut?`<div><span>💰 Aufs Sparkonto</span><b style="color:#15803d">− ${eur(st.savedIn)}</b></div><div><span>↩ Vom Sparkonto geholt</span><b style="color:var(--acc)">+ ${eur(st.savedOut)}</b></div>`:`<div><span>💰 Gespart</span><b style="color:#15803d">− ${eur(st.saved)}</b></div>`}</div>${st.saved>0&&st.inc?`<div class="muted" style="font-size:12px;margin-top:6px">Sparquote: <b style="color:#15803d">${Math.round(st.saved/st.inc*100)} %</b> der Einnahmen</div>`:''}
+        ${st.inc?`<div class="prog" style="margin-top:12px;height:10px"><i style="width:${Math.max(0,Math.min(100,(st.fixOut+st.varOut+st.saved)/st.inc*100))}%;background:${st.left<0?'#dc2626':'var(--acc)'}"></i></div><div class="muted" style="font-size:12px;margin-top:4px">${Math.round((st.fixOut+st.varOut)/st.inc*100)} % ausgegeben${st.saved>0?` · ${Math.round(st.saved/st.inc*100)} % gespart`:''}</div>`:'<div class="muted" style="font-size:12.5px;margin-top:10px">Trag unter „Fixkosten & Einnahmen“ dein regelmäßiges Einkommen ein.</div>'}</div>
       <div class="card"><div class="lbl" style="margin-bottom:10px">Ausgaben nach Kategorie</div><div class="row" style="gap:16px;align-items:center;flex-wrap:wrap">${donut(st.byCat)}<div style="flex:1;min-width:220px">${legend(st.byCat)||'<div class="empty">Noch keine Ausgaben in diesem Monat.</div>'}</div></div></div>
       <div class="card"><div class="wh" style="display:flex;margin-bottom:8px"><div class="lbl" style="flex:1">Bald abgebucht</div><button class="btn sm ghost" id="addPend">${I('plus')}Merker</button></div>${upcoming().map(pendingHtml).join('')||'<div class="empty">Nichts in den nächsten 14 Tagen.</div>'}</div>
       <div class="card"><div class="wh" style="display:flex;margin-bottom:8px"><div class="lbl" style="flex:1">Budgets (variabel)</div><a class="go" href="#" id="toBud" style="font-size:12.5px;color:var(--acc);font-weight:650;text-decoration:none">Einstellen →</a></div>
@@ -906,7 +908,7 @@ function viewFinanzen(v){
   }
   if(ui.finTab==='buchungen'){
     const tx=st.tx.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.u-a.u);
-    h+=`<div class="card">${tx.length?tx.map(t=>{const c=catOf(t.cat);return `<button class="txrow" data-tx="${t.id}"><span class="ic" style="background:${t.kind==='in'?'#e1f5ee':c.color+'1f'}">${t.kind==='in'?'💶':esc(c.icon)}</span><div style="flex:1;min-width:0;text-align:left"><b>${esc(t.note||(t.kind==='in'?'Einnahme':c.name))}</b><div class="muted" style="font-size:12.5px">${fmtShort(t.date)} · ${t.kind==='in'?'Einnahme':esc(c.name)}</div></div><b style="color:${t.kind==='in'?'var(--acc)':'var(--ink)'}">${t.kind==='in'?'+':'−'} ${eur(t.amount)}</b></button>`;}).join(''):'<div class="empty">Keine Buchungen in diesem Monat. Oben rechts „Ausgabe“ tippen.</div>'}</div>`;
+    h+=`<div class="card">${tx.length?tx.map(t=>{const c=catOf(t.cat);return `<button class="txrow" data-tx="${t.id}"><span class="ic" style="background:${t.kind==='in'?'#e1f5ee':c.color+'1f'}">${t.kind==='in'?'💶':esc(c.icon)}</span><div style="flex:1;min-width:0;text-align:left"><b>${esc(t.note||(t.kind==='in'?'Einnahme':c.name))}</b><div class="muted" style="font-size:12.5px">${fmtShort(t.date)} · ${t.kind==='in'?'Einnahme':t.wd?'Vom Sparkonto geholt':esc(c.name)}</div></div><b style="color:${t.kind==='in'||t.wd?'var(--acc)':'var(--ink)'}">${t.kind==='in'||t.wd?'+':'−'} ${eur(t.amount)}</b></button>`;}).join(''):'<div class="empty">Keine Buchungen in diesem Monat. Oben rechts „Ausgabe“ tippen.</div>'}</div>`;
   }
   if(ui.finTab==='fixkosten'){
     const outs=D.fixed.filter(f=>f.kind!=='in').sort((a,b)=>monthEq(b)-monthEq(a)), ins=D.fixed.filter(f=>f.kind==='in');
@@ -939,7 +941,7 @@ function viewFinanzen(v){
   bindFin(v);
 }
 function budgetBar(c,spent){ if(isSaveCat(c.id)){ const p=c.budget?spent/c.budget*100:0;
-    return `<div style="margin:8px 0"><div class="row" style="font-size:13.5px"><span style="flex:1">${esc(c.icon)} ${esc(c.name)} <span class="muted" style="font-size:12px">· Sparziel</span></span><b style="color:#15803d">${eur0(spent)}</b><span class="muted">&nbsp;/ ${eur0(c.budget)}</span></div><div class="prog" style="margin-top:4px"><i style="width:${Math.min(100,p)}%;background:#15803d"></i></div>${p>=100?`<div style="font-size:12px;color:#15803d;margin-top:2px">✓ Sparziel erreicht${spent>c.budget?` (+${eur0(spent-c.budget)})`:''}</div>`:''}</div>`; }
+    return `<div style="margin:8px 0"><div class="row" style="font-size:13.5px"><span style="flex:1">${esc(c.icon)} ${esc(c.name)} <span class="muted" style="font-size:12px">· Sparziel</span></span><b style="color:#15803d">${eur0(spent)}</b><span class="muted">&nbsp;/ ${eur0(c.budget)}</span></div><div class="prog" style="margin-top:4px"><i style="width:${Math.max(0,Math.min(100,p))}%;background:#15803d"></i></div>${p>=100?`<div style="font-size:12px;color:#15803d;margin-top:2px">✓ Sparziel erreicht${spent>c.budget?` (+${eur0(spent-c.budget)})`:''}</div>`:''}</div>`; }
   const p=c.budget?spent/c.budget*100:0, col=p>100?'#dc2626':p>85?'#b7791f':c.color;
   return `<div style="margin:8px 0"><div class="row" style="font-size:13.5px"><span style="flex:1">${esc(c.icon)} ${esc(c.name)}</span><b>${eur0(spent)}</b><span class="muted">&nbsp;/ ${eur0(c.budget)}</span></div><div class="prog" style="margin-top:4px"><i style="width:${Math.min(100,p)}%;background:${col}"></i></div>${p>100?`<div style="font-size:12px;color:#dc2626;margin-top:2px">${eur0(spent-c.budget)} über Budget</div>`:''}</div>`; }
 function catSelect(sel,onlyVar){ return sortedCats().map(c=>`<option value="${c.id}" ${c.id===sel?'selected':''}>${esc(c.icon)} ${esc(c.name)}</option>`).join(''); }
@@ -949,15 +951,18 @@ function editTx(t,kind){
    <div id="xErr" style="color:var(--warn);font-size:13px;margin:-6px 0 8px"></div>
    ${t.kind==='in'?'':`<div class="field"><span>Kategorie</span><div class="catpick">${sortedCats().map(c=>`<button data-xc="${c.id}" class="${c.id===t.cat?'on':''}" style="--c:${c.color}"><span>${esc(c.icon)}</span>${esc(c.name)}</button>`).join('')}</div></div>`}
    <div class="row" style="gap:10px"><div class="field" style="flex:1"><span>Notiz (optional)</span><input class="inp" id="xN" value="${esc(t.note||'')}" placeholder="${t.kind==='in'?'z. B. Nebenjob, Rückzahlung':'z. B. Edeka, Kino'}"></div><div class="field" style="width:160px"><span>Datum</span><input class="inp" type="date" id="xD" value="${t.date}"></div></div>
-   ${!o&&t.kind!=='in'?`<div class="field"><span>Schon abgebucht?</span><div class="seg" id="xW"><button data-xw="0" class="on">Ja, schon abgebucht</button><button data-xw="1">Nein, kommt noch</button></div><div class="muted" id="xWh" style="font-size:12.5px;margin-top:6px;display:none">Kommt unter „Bald abgebucht“ und wird erst gebucht, wenn du dort den Haken setzt.</div></div>`:''}
+   ${t.kind!=='in'?`<div class="field" id="xSv" style="display:${isSaveCat(t.cat)?'':'none'}"><span>Sparkonto</span><div class="seg"><button data-xs="0" class="${t.wd?'':'on'}">💰 Einzahlen (+ sparen)</button><button data-xs="1" class="${t.wd?'on':''}">↩ Geld geholt (− sparen)</button></div><div class="muted" style="font-size:12.5px;margin-top:6px">„Geld geholt“ zieht es vom Gesparten ab – dein „Übrig“ wächst entsprechend.</div></div>`:''}
+   ${!o&&t.kind!=='in'?`<div class="field" id="xWf"><span>Schon abgebucht?</span><div class="seg" id="xW"><button data-xw="0" class="on">Ja, schon abgebucht</button><button data-xw="1">Nein, kommt noch</button></div><div class="muted" id="xWh" style="font-size:12.5px;margin-top:6px;display:none">Kommt unter „Bald abgebucht“ und wird erst gebucht, wenn du dort den Haken setzt.</div></div>`:''}
    <div class="row">${o?`<button class="btn danger" id="xX">${I('trash')}Löschen</button>`:''}<div class="grow"></div><button class="btn pri" id="xOk">Speichern</button></div>`);
   let later=false; const setW=v=>{ later=v; $$('[data-xw]',sb).forEach(x=>x.classList.toggle('on',+x.dataset.xw===+v)); const h=$('#xWh',sb); if(h) h.style.display=v?'':'none'; };
   $$('[data-xw]',sb).forEach(b=>b.onclick=()=>setW(b.dataset.xw==='1'));
   if($('#xW',sb)) $('#xD',sb).onchange=()=>{ if($('#xD',sb).value>today()) setW(true); };
-  $$('[data-xc]',sb).forEach(b=>b.onclick=()=>{ t.cat=b.dataset.xc; $$('[data-xc]',sb).forEach(x=>x.classList.toggle('on',x===b)); });
+  const upSv=()=>{ const sv=isSaveCat(t.cat), e=$('#xSv',sb); if(e) e.style.display=sv?'':'none'; if(!sv) t.wd=0; const w=$('#xWf',sb); if(w) w.style.display=sv&&t.wd?'none':''; if(sv&&t.wd) setW(false); };
+  $$('[data-xs]',sb).forEach(b=>b.onclick=()=>{ t.wd=+b.dataset.xs; $$('[data-xs]',sb).forEach(x=>x.classList.toggle('on',x===b)); upSv(); });
+  $$('[data-xc]',sb).forEach(b=>b.onclick=()=>{ t.cat=b.dataset.xc; $$('[data-xc]',sb).forEach(x=>x.classList.toggle('on',x===b)); upSv(); });
   $('#xA',sb).oninput=()=>$('#xErr',sb).textContent='';
   $('#xOk',sb).onclick=()=>{ const a=parseEur($('#xA',sb).value); if(!a||a<0){ $('#xErr',sb).textContent='Bitte einen Betrag eingeben, z. B. 12,50'; return; }
-    t.amount=a; t.note=$('#xN',sb).value.trim(); t.date=$('#xD',sb).value||today();
+    t.amount=a; t.note=$('#xN',sb).value.trim(); t.date=$('#xD',sb).value||today(); if(!isSaveCat(t.cat)||!t.wd) delete t.wd;
     if(later){ const p={id:uid(),text:t.note||catOf(t.cat).name,amount:a,cat:t.cat,date:t.date>today()?t.date:'',done:false}; touch(p); D.pending.push(p); save(); closeSheet(); render(); toast('Unter „Bald abgebucht“ gemerkt'); return; }
     touch(t); if(o) Object.assign(o,t); else D.tx.push(t); save(); closeSheet(); render(); toast('Gespeichert'); };
   if(o) $('#xX',sb).onclick=()=>{ D.tx=D.tx.filter(x=>x.id!==o.id); save(); closeSheet(); render(); toast('Gelöscht'); };
