@@ -290,7 +290,7 @@ textarea.inp{resize:vertical;min-height:80px}
    Daten: localStorage „kompass_v1“ + GitHub-Sicherung (kompass-daten.json)
    Formkurve: wird nur gelesen (formkurve-daten.json im Repo formkurve-daten)
    ===================================================================== */
-const VERSION='6.2 · Etappe 6';
+const VERSION='6.3 · Etappe 6';
 const KEY='kompass_v1', SYNC_KEY='kompass_sync', FK_CACHE='kompass_fk_cache', DATA_PATH='kompass-daten.json';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -380,10 +380,10 @@ const WTYPES={
 const DEFAULT_SUBJECTS=[['f_ema','Elektrische Maschinen und Antriebe','#185fa5'],['f_robo','Robotertechnik','#7c3aed']];
 const DEFAULT_CATS=[['k_leb','Lebensmittel','🛒','#4d7c0f',0,0],['k_ess','Essen gehen','🍕','#c2410c',0,0],['k_frei','Freizeit','🎉','#be185d',0,0],
  ['k_sport','Sport','🏋️','#0f6e56',0,0],['k_kleid','Kleidung','👕','#7c3aed',0,0],['k_mob','Mobilität','🚗','#185fa5',0,0],
- ['k_wohn','Wohnen','🏠','#b7791f',0,1],['k_abo','Abos & Handy','📱','#0e7490',0,1],['k_vers','Versicherungen','🛡️','#475569',0,1],['k_sonst','Sonstiges','📦','#64748b',0,0]];
+ ['k_wohn','Wohnen','🏠','#b7791f',0,1],['k_abo','Abos & Handy','📱','#0e7490',0,1],['k_vers','Versicherungen','🛡️','#475569',0,1],['k_sonst','Sonstiges','📦','#64748b',0,0],['k_spar','Sparen','💰','#15803d',0,0]];
 function defaults(){
   const t=0; // Standardwerte gelten als „uralt“, damit beim ersten Abgleich die gesicherten Daten gewinnen
-  return {v:6,mod:0,
+  return {v:7,mod:0,
     settings:{name:'Julian',motto:'Schritt für Schritt zum Techniker.',u:t},
     dash:[{id:'w1',type:'clock',span:2},{id:'w18',type:'ziele',span:2},{id:'w2',type:'countdown',span:1,opt:{}},{id:'w3',type:'fk_today',span:1},
           {id:'w4',type:'today',span:1},{id:'w5',type:'week',span:1},{id:'w6',type:'fk_week',span:2},
@@ -394,7 +394,7 @@ function defaults(){
     apps:DEFAULT_APPS.map(([name,icon,url,color,desc],i)=>({id:'app'+i,name,icon,url,color,desc,ord:i,u:t})),
     note:{text:'',u:t},
     subjects:DEFAULT_SUBJECTS.map(([id,name,color],i)=>({id,name,color,ord:i,u:t,def:1})), grades:[], learn:[],
-    cats:DEFAULT_CATS.map(([id,name,icon,color,budget,fix],i)=>({id,name,icon,color,budget,fix,ord:i,u:t,def:1})),
+    cats:DEFAULT_CATS.map(([id,name,icon,color,budget,fix],i)=>({id,name,icon,color,budget,fix,ord:i,u:t,def:1,...(id==='k_spar'?{save:1}:{})})),
     fixed:[], tx:[], pending:[], recipes:[], meals:[], preps:[], shopx:[], shopck:[], books:[], sleep:[], lands:[], bucket:[], jobs:[], goals:[]};
 }
 let D;
@@ -428,6 +428,10 @@ function load(){
   if(raw&&(raw.v||1)<6){ // Jahresziele: Kachel direkt nach Uhr & Datum
     if(!D.dash.some(w=>w.type==='ziele')){ const at=D.dash.findIndex(w=>w.type==='clock'); D.dash.splice(at+1,0,{id:'w18',type:'ziele',span:2}); }
     D.v=6; D.dashU=Date.now(); D.mod=Date.now(); try{ localStorage.setItem(KEY,JSON.stringify(D)); }catch(e){}
+  }
+  if(raw&&(raw.v||1)<7){ // Finanzen: Kategorie Sparen
+    if(!D.cats.some(c=>c.id==='k_spar'||/^spar/i.test(c.name||''))) D.cats.push({id:'k_spar',name:'Sparen',icon:'💰',color:'#15803d',budget:0,fix:0,save:1,ord:D.cats.length,u:Date.now()});
+    D.v=7; D.mod=Date.now(); try{ localStorage.setItem(KEY,JSON.stringify(D)); }catch(e){}
   }
 }
 function save(silent){
@@ -816,14 +820,18 @@ const RHY={m:'monatlich',q:'vierteljährlich',h:'halbjährlich',y:'jährlich'}, 
 function fixedInMonth(f,mk){ const n=RHYN[f.rhythm||'m']; if(n===1) return true; const m=+mk.slice(5,7); return ((m-(f.month||1))%n+n)%n===0; }
 const monthEq=f=>f.amount/RHYN[f.rhythm||'m'];
 const sortedCats=()=>D.cats.slice().sort((a,b)=>(a.ord??99)-(b.ord??99));
+const isSaveCat=id=>{ const c=D.cats.find(x=>x.id===id); return !!c&&(c.save||/^spar/i.test(c.name||'')); };
 const catOf=id=>D.cats.find(c=>c.id===id)||{name:'Ohne Kategorie',icon:'📦',color:'#94a3b8'};
 function monthStats(mk){
   const fx=D.fixed.filter(f=>fixedInMonth(f,mk)), tx=D.tx.filter(t=>ym(t.date)===mk);
   const inc=fx.filter(f=>f.kind==='in').reduce((s,f)=>s+f.amount,0)+tx.filter(t=>t.kind==='in').reduce((s,t)=>s+t.amount,0);
-  const fixOut=fx.filter(f=>f.kind!=='in').reduce((s,f)=>s+f.amount,0), varOut=tx.filter(t=>t.kind!=='in').reduce((s,t)=>s+t.amount,0);
-  const byCat={}; fx.filter(f=>f.kind!=='in').forEach(f=>byCat[f.cat]=(byCat[f.cat]||0)+f.amount); tx.filter(t=>t.kind!=='in').forEach(t=>byCat[t.cat]=(byCat[t.cat]||0)+t.amount);
+  const out=x=>x.kind!=='in'&&!isSaveCat(x.cat), sv=x=>x.kind!=='in'&&isSaveCat(x.cat);
+  const fixOut=fx.filter(out).reduce((s,f)=>s+f.amount,0), varOut=tx.filter(out).reduce((s,t)=>s+t.amount,0);
+  const saved=fx.filter(sv).reduce((s,f)=>s+f.amount,0)+tx.filter(sv).reduce((s,t)=>s+t.amount,0);
+  const byCat={}; fx.filter(out).forEach(f=>byCat[f.cat]=(byCat[f.cat]||0)+f.amount); tx.filter(out).forEach(t=>byCat[t.cat]=(byCat[t.cat]||0)+t.amount);
   const varByCat={}; tx.filter(t=>t.kind!=='in').forEach(t=>varByCat[t.cat]=(varByCat[t.cat]||0)+t.amount);
-  return {inc,fixOut,varOut,left:inc-fixOut-varOut,byCat,varByCat,tx};
+  fx.filter(sv).forEach(f=>varByCat[f.cat]=(varByCat[f.cat]||0)+f.amount);
+  return {inc,fixOut,varOut,saved,left:inc-fixOut-varOut-saved,byCat,varByCat,tx};
 }
 function donut(byCat,size=150){
   const ent=Object.entries(byCat).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]); const tot=ent.reduce((s,e)=>s+e[1],0);
@@ -869,8 +877,8 @@ function viewFinanzen(v){
     const budgeted=sortedCats().filter(c=>c.budget>0);
     h+=`<div class="finTop">
       <div class="card"><div class="lbl">Übrig im ${MON[m-1]}</div><div class="big" style="margin-top:8px;color:${st.left<0?'#dc2626':'var(--acc)'}">${eur0(st.left)}</div>
-        <div class="finRows"><div><span>Einnahmen</span><b style="color:var(--acc)">${eur(st.inc)}</b></div><div><span>Fixkosten</span><b>− ${eur(st.fixOut)}</b></div><div><span>Ausgaben</span><b>− ${eur(st.varOut)}</b></div></div>
-        ${st.inc?`<div class="prog" style="margin-top:12px;height:10px"><i style="width:${Math.min(100,(st.fixOut+st.varOut)/st.inc*100)}%;background:${st.left<0?'#dc2626':'var(--acc)'}"></i></div><div class="muted" style="font-size:12px;margin-top:4px">${Math.round((st.fixOut+st.varOut)/st.inc*100)} % der Einnahmen ausgegeben</div>`:'<div class="muted" style="font-size:12.5px;margin-top:10px">Trag unter „Fixkosten & Einnahmen“ dein regelmäßiges Einkommen ein.</div>'}</div>
+        <div class="finRows"><div><span>Einnahmen</span><b style="color:var(--acc)">${eur(st.inc)}</b></div><div><span>Fixkosten</span><b>− ${eur(st.fixOut)}</b></div><div><span>Ausgaben</span><b>− ${eur(st.varOut)}</b></div><div><span>💰 Gespart</span><b style="color:#15803d">− ${eur(st.saved)}</b></div></div>${st.saved&&st.inc?`<div class="muted" style="font-size:12px;margin-top:6px">Sparquote: <b style="color:#15803d">${Math.round(st.saved/st.inc*100)} %</b> der Einnahmen</div>`:''}
+        ${st.inc?`<div class="prog" style="margin-top:12px;height:10px"><i style="width:${Math.min(100,(st.fixOut+st.varOut+st.saved)/st.inc*100)}%;background:${st.left<0?'#dc2626':'var(--acc)'}"></i></div><div class="muted" style="font-size:12px;margin-top:4px">${Math.round((st.fixOut+st.varOut)/st.inc*100)} % ausgegeben${st.saved?` · ${Math.round(st.saved/st.inc*100)} % gespart`:''}</div>`:'<div class="muted" style="font-size:12.5px;margin-top:10px">Trag unter „Fixkosten & Einnahmen“ dein regelmäßiges Einkommen ein.</div>'}</div>
       <div class="card"><div class="lbl" style="margin-bottom:10px">Ausgaben nach Kategorie</div><div class="row" style="gap:16px;align-items:center;flex-wrap:wrap">${donut(st.byCat)}<div style="flex:1;min-width:220px">${legend(st.byCat)||'<div class="empty">Noch keine Ausgaben in diesem Monat.</div>'}</div></div></div>
       <div class="card"><div class="wh" style="display:flex;margin-bottom:8px"><div class="lbl" style="flex:1">Bald abgebucht</div><button class="btn sm ghost" id="addPend">${I('plus')}Merker</button></div>${upcoming().map(pendingHtml).join('')||'<div class="empty">Nichts in den nächsten 14 Tagen.</div>'}</div>
       <div class="card"><div class="wh" style="display:flex;margin-bottom:8px"><div class="lbl" style="flex:1">Budgets (variabel)</div><a class="go" href="#" id="toBud" style="font-size:12.5px;color:var(--acc);font-weight:650;text-decoration:none">Einstellen →</a></div>
@@ -892,7 +900,7 @@ function viewFinanzen(v){
   }
   if(ui.finTab==='budgets'){
     h+=`<div class="card" style="max-width:720px"><p class="muted" style="margin:0 0 12px;font-size:13.5px">Monatsbudget für deine variablen Ausgaben. 0 = kein Budget. Balken zeigen den aktuellen Monat.</p>
-      ${sortedCats().map(c=>`<div class="row" style="padding:8px 0;border-bottom:1px solid #eef2f1;gap:10px"><span style="font-size:20px;width:28px">${esc(c.icon)}</span><button style="flex:1;text-align:left;font-weight:600" data-cat="${c.id}">${esc(c.name)}${c.fix?' <span class="muted" style="font-size:12px;font-weight:500">· meist Fixkosten</span>':''}</button>
+      ${sortedCats().map(c=>`<div class="row" style="padding:8px 0;border-bottom:1px solid #eef2f1;gap:10px"><span style="font-size:20px;width:28px">${esc(c.icon)}</span><button style="flex:1;text-align:left;font-weight:600" data-cat="${c.id}">${esc(c.name)}${isSaveCat(c.id)?' <span class="muted" style="font-size:12px;font-weight:500">· Sparziel pro Monat</span>':c.fix?' <span class="muted" style="font-size:12px;font-weight:500">· meist Fixkosten</span>':''}</button>
         <span class="muted" style="font-size:13px;white-space:nowrap">${eur0(st.varByCat[c.id]||0)} /</span><input class="inp" data-bud="${c.id}" inputmode="decimal" value="${c.budget?String(c.budget).replace('.',','):''}" placeholder="0" style="width:90px;text-align:right"></div>`).join('')}
       <div class="row" style="margin-top:14px"><button class="btn" id="addCat">${I('plus')}Kategorie</button><div class="grow"></div><span class="muted" style="font-size:13px">Summe: <b>${eur0(D.cats.reduce((s,c)=>s+(c.budget||0),0))}</b> / Monat</span></div></div>`;
   }
@@ -911,7 +919,9 @@ function viewFinanzen(v){
   $('#addCat')?.addEventListener('click',()=>editCat());
   bindFin(v);
 }
-function budgetBar(c,spent){ const p=c.budget?spent/c.budget*100:0, col=p>100?'#dc2626':p>85?'#b7791f':c.color;
+function budgetBar(c,spent){ if(isSaveCat(c.id)){ const p=c.budget?spent/c.budget*100:0;
+    return `<div style="margin:8px 0"><div class="row" style="font-size:13.5px"><span style="flex:1">${esc(c.icon)} ${esc(c.name)} <span class="muted" style="font-size:12px">· Sparziel</span></span><b style="color:#15803d">${eur0(spent)}</b><span class="muted">&nbsp;/ ${eur0(c.budget)}</span></div><div class="prog" style="margin-top:4px"><i style="width:${Math.min(100,p)}%;background:#15803d"></i></div>${p>=100?`<div style="font-size:12px;color:#15803d;margin-top:2px">✓ Sparziel erreicht${spent>c.budget?` (+${eur0(spent-c.budget)})`:''}</div>`:''}</div>`; }
+  const p=c.budget?spent/c.budget*100:0, col=p>100?'#dc2626':p>85?'#b7791f':c.color;
   return `<div style="margin:8px 0"><div class="row" style="font-size:13.5px"><span style="flex:1">${esc(c.icon)} ${esc(c.name)}</span><b>${eur0(spent)}</b><span class="muted">&nbsp;/ ${eur0(c.budget)}</span></div><div class="prog" style="margin-top:4px"><i style="width:${Math.min(100,p)}%;background:${col}"></i></div>${p>100?`<div style="font-size:12px;color:#dc2626;margin-top:2px">${eur0(spent-c.budget)} über Budget</div>`:''}</div>`; }
 function catSelect(sel,onlyVar){ return sortedCats().map(c=>`<option value="${c.id}" ${c.id===sel?'selected':''}>${esc(c.icon)} ${esc(c.name)}</option>`).join(''); }
 function editTx(t,kind){
