@@ -1,5 +1,5 @@
 // Kompass Service Worker – App offline nutzbar, Updates kommen beim nächsten Öffnen an
-const APP='kompass-app-20261219e';
+const APP='kompass-app-20261223a';
 const CORE=['./','index.html','manifest.json','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(APP).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())); });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('kompass-app-')&&k!==APP).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });

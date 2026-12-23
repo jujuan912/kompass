@@ -290,7 +290,7 @@ textarea.inp{resize:vertical;min-height:80px}
    Daten: localStorage „kompass_v1“ + GitHub-Sicherung (kompass-daten.json)
    Formkurve: wird nur gelesen (formkurve-daten.json im Repo formkurve-daten)
    ===================================================================== */
-const VERSION='6.7 · Etappe 6';
+const VERSION='6.8 · Etappe 6';
 const KEY='kompass_v1', SYNC_KEY='kompass_sync', FK_CACHE='kompass_fk_cache', DATA_PATH='kompass-daten.json';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -564,7 +564,7 @@ const WB={
  faellig(){ const u=upcoming(); return wh('Bald abgebucht','finanzen')+(u.length?u.slice(0,5).map(pendingHtml).join(''):'<div class="empty">Nichts in den nächsten 14 Tagen.</div>')+(u.length?`<div class="row" style="margin-top:8px;font-size:13px"><span class="muted" style="flex:1">Summe</span><b>${eur(u.reduce((s,p)=>s+(p.amount||0),0))}</b></div>`:''); },
  essen(){ const t=today(), pr=prepsOf(monday(t)).filter(Boolean).map(p=>recipeOf(p.recipe)).filter(Boolean);
    return wh('Essensplan','kueche')+`<div style="margin-bottom:10px;padding:8px 10px;border-radius:11px;background:#f1f6f4"><div class="muted" style="font-size:12px;font-weight:700">🍱 MEAL PREP DIESE WOCHE</div><div style="font-size:14px;font-weight:600;margin-top:2px">${pr.length?pr.map(r=>esc(r.name)).join(' · '):'<span style="color:var(--ink3);font-weight:500">noch nicht gewählt</span>'}</div></div>`+[0,1].map(i=>{ const d=addDays(t,i); return `<div style="margin-bottom:8px"><div class="muted" style="font-size:12px;font-weight:700">${i?'MORGEN':'HEUTE'}</div>${SLOTS.map(([k,n])=>{ const m=mealAt(d,k); return `<button class="row" data-ms="${d}|${k}" style="width:100%;padding:4px 0;font-size:14px;text-align:left"><span class="muted" style="width:52px;font-size:12.5px">${n}</span><span style="flex:1;${m?'font-weight:600':'color:var(--ink3)'}">${m?esc(mealLabel(m)):'– planen'}</span></button>`; }).join('')}</div>`; }).join(''); },
- einkauf(){ const l=shopList(7), open=l.filter(x=>!x.state); return wh(`Einkaufsliste · ${open.length} offen`,'kueche')+(open.length?open.slice(0,6).map(shopRow).join('')+(open.length>6?`<div class="muted" style="font-size:12.5px;margin-top:6px">+ ${open.length-6} weitere</div>`:''):'<div class="empty">Nichts offen.</div>')+`<div class="add"><input id="shopAdd" placeholder="+ Artikel (Enter)"></div>`; },
+ einkauf(){ const l=shopList(), open=l.filter(x=>!x.state); return wh(`Einkaufsliste · ${open.length} offen`,'kueche')+(open.length?open.slice(0,6).map(shopRow).join('')+(open.length>6?`<div class="muted" style="font-size:12.5px;margin-top:6px">+ ${open.length-6} weitere</div>`:''):'<div class="empty">Nichts offen.</div>')+`<div class="add"><input id="shopAdd" placeholder="+ Artikel (Enter)"></div>`; },
  schlaf(){ const t=today(), e=D.sleep.find(x=>x.id===t), st=sleepStats(7), tn=sleepTonight();
    return wh('Schlaf','schlaf')+(e?`<div class="row" style="align-items:baseline;gap:6px"><span class="cdnum" style="font-size:34px;color:${sleepDur(e)>=sleepGoal()?'var(--acc)':'#b7791f'}">${fmtH(sleepDur(e))}</span><span class="muted" style="font-size:13px">letzte Nacht</span></div>`:`<button class="btn sm pri" id="wSl">🌙 Letzte Nacht eintragen</button>`)+
    `<div class="muted" style="font-size:13px;margin-top:6px">Ø 7 Tage: <b style="color:var(--ink)">${fmtH(st.avg)}</b></div><div style="margin-top:10px;padding:8px 10px;border-radius:11px;background:#f1f6f4;font-size:13.5px">Heute bis <b>${fmtMin(tn.bed)}</b> ins Bett<div class="muted" style="font-size:12px">${esc(tn.why)}</div></div>`; },
@@ -580,7 +580,7 @@ const WB={
  ziele(){ const y=ui.gYear, gs=goalsOf(y); if(!gs.length) return wh(`Ziele ${y}`,'ziele','Anlegen')+'<div class="empty">Noch keine Jahresziele – leg fest, was du dieses Jahr erreichen willst.</div>';
    return wh(`Ziele ${y} · ${gs.filter(g=>gPct(g)>=100).length}/${gs.length} erreicht`,'ziele')+`<div class="gwid">${GCATS.map(([k,n,c,ic])=>{ const cg=gs.filter(g=>g.cat===k); if(!cg.length) return ''; const p=Math.round(avg(cg.map(gPct)));
      return `<div><div class="row" style="font-size:13.5px"><span style="flex:1;font-weight:650">${ic} ${n}</span><b style="color:${c}">${p}%</b></div><div class="prog" style="margin:4px 0 2px"><i style="width:${p}%;background:${c}"></i></div><div class="muted" style="font-size:12px">${cg.length} Ziel${cg.length>1?'e':''} · ${cg.filter(g=>gPct(g)>=100).length} erreicht</div></div>`; }).join('')}</div>`; },
- note(w){ return wh('Schnellnotiz')+`<textarea class="inp" data-note style="flex:1;min-height:110px;border:0;background:#f6f9f8" placeholder="Gedanken, Ideen, Merker …">${esc(D.note.text||'')}</textarea>`; }
+ note(w){ return wh('Schnellnotiz')+`<textarea class="inp" data-note style="flex:1;min-height:110px;border:0;background:#f6f9f8;line-height:1.55" placeholder="• Gedanken, Ideen, Merker …">${esc(bulletize(D.note.text||''))}</textarea>`; }
 };
 function fkMissing(){ return `<div class="empty">Formkurve ist noch nicht verbunden.<br><a href="#" data-go="einstellungen" style="color:var(--acc);font-weight:650">In den Einstellungen verbinden →</a></div>`; }
 function appTile(a){ const has=!!a.url;
@@ -594,7 +594,13 @@ function bindWidgets(v){
     if(a==='opt'){ return widgetOpt(w); }
     D.dashU=Date.now(); save(); render(); });
   bindTasks(v); bindLearn(v); bindFin(v); bindShop(v); $('#wSl',v)?.addEventListener('click',()=>editSleep()); $$('[data-ms]',v).forEach(b=>b.onclick=()=>{ const [d,s2]=b.dataset.ms.split('|'); planMeal(d,s2); });
-  const n=$('[data-note]',v); if(n){ let t; n.oninput=()=>{ clearTimeout(t); t=setTimeout(()=>{ D.note={text:n.value,u:Date.now()}; save(); },600); }; }
+  const n=$('[data-note]',v); if(n){ let t; const keep=()=>{ clearTimeout(t); t=setTimeout(()=>{ D.note={text:n.value,u:Date.now()}; save(); },600); };
+    const ins=str=>{ const a=n.selectionStart,b=n.selectionEnd; n.value=n.value.slice(0,a)+str+n.value.slice(b); n.selectionStart=n.selectionEnd=a+str.length; keep(); };
+    n.onfocus=()=>{ if(!n.value.trim()){ n.value=BUL; n.selectionStart=n.selectionEnd=BUL.length; } };
+    n.onblur=()=>{ const c=n.value.split('\n').filter(l=>l.replace(/^•\s*/,'').trim()).join('\n'); if(c!==n.value){ n.value=c; keep(); } };
+    n.onkeydown=e=>{ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){ e.preventDefault(); const a=n.selectionStart, ls=n.value.lastIndexOf('\n',a-1)+1, line=n.value.slice(ls,a);
+        if(line.trim()==='•'){ n.value=n.value.slice(0,ls)+n.value.slice(a); n.selectionStart=n.selectionEnd=ls; keep(); return; } ins('\n'+BUL); } };
+    n.oninput=e=>{ if(e.inputType==='insertLineBreak'||e.inputType==='insertParagraph'){} const p=n.selectionStart, nv=bulletize(n.value); if(nv!==n.value){ const d=nv.length-n.value.length; n.value=nv; n.selectionStart=n.selectionEnd=p+d; } keep(); }; }
   $$('[data-applink]',v).forEach(a=>a.onclick=e=>{ e.preventDefault(); const ap=D.apps.find(x=>x.id===a.dataset.applink); if(ap) editApp(ap); });
 }
 function addWidget(){
@@ -1020,9 +1026,12 @@ const sortedRecipes=()=>D.recipes.slice().sort((a,b)=>a.name.localeCompare(b.nam
 const recipeOf=id=>D.recipes.find(r=>r.id===id);
 const mealAt=(d,slot)=>D.meals.find(m=>m.date===d&&m.slot===slot);
 function mealLabel(m){ if(!m) return ''; const r=m.recipe&&recipeOf(m.recipe); return r?r.name:(m.text||''); }
-ui.kTab='plan'; ui.shopDays=7; ui.rq='';
-function shopList(days){
-  const from=today(), to=addDays(from,days-1), agg={};
+ui.kTab='plan'; ui.rq='';
+// Einkaufsliste: alles ab einem wählbaren Datum (wird mitsynchronisiert; liegt es in der Vergangenheit, gilt heute)
+function shopFrom(){ const f=D.settings&&D.settings.shopFrom; return f&&f>today()?f:today(); }
+function setShopFrom(d){ D.settings.shopFrom=d&&d>today()?d:''; touch(D.settings); save(); render(); }
+function shopList(){
+  const from=shopFrom(), to='9999-12-31', agg={};
   for(const m of D.meals){ if(m.date<from||m.date>to||!m.recipe) continue; const r=recipeOf(m.recipe); if(!r) continue; const f=(m.servings||1)/(r.servings||1);
     for(const z of r.ings||[]){ let q=z.qty, u=z.unit||''; if(q!=null){ q*=f; if(u==='kg'){q*=1000;u='g';} if(u==='l'){q*=1000;u='ml';} }
       const key=(z.name.trim().toLowerCase())+'|'+u; const a=agg[key]||(agg[key]={key,name:z.name.trim(),unit:u,qty:null,from:new Set()});
@@ -1039,7 +1048,7 @@ function shopList(days){
 function setShopState(it,state){ if(it.auto){ let c=D.shopck.find(x=>x.id===it.key); if(!c){ c={id:it.key}; D.shopck.push(c); } c.state=c.state===state?'':state; touch(c); }
   else { const x=D.shopx.find(y=>y.id===it.key); x.state=x.state===state?'':state; touch(x); } save(); render(); }
 function shopText(list){ const open=list.filter(x=>!x.state); const by={}; open.forEach(x=>(by[x.aisle]=by[x.aisle]||[]).push(x));
-  return `Einkaufsliste (${fmtShort(today())})\n`+Object.entries(by).map(([a,xs])=>`\n${a}\n`+xs.map(x=>`- ${x.qty!=null?fmtQ(Math.ceil(x.qty*10)/10)+' ':''}${x.unit?x.unit+' ':''}${x.name}`).join('\n')).join('\n'); }
+  return `Einkaufsliste (ab ${fmtShort(shopFrom())})\n`+Object.entries(by).map(([a,xs])=>`\n${a}\n`+xs.map(x=>`- ${x.qty!=null?fmtQ(Math.ceil(x.qty*10)/10)+' ':''}${x.unit?x.unit+' ':''}${x.name}`).join('\n')).join('\n'); }
 function viewKueche(v){
   const tabs=[['plan','Essensplan'],['einkauf','Einkaufsliste'],['rezepte',`Rezepte (${D.recipes.length})`]];
   let h=topbar('Küche','Rezepte, Essensplan und Einkaufsliste',`<button class="btn pri" id="newRec">${I('plus')}Rezept</button>`)+
@@ -1058,10 +1067,10 @@ function viewKueche(v){
       h+='</div>'; }
   }
   if(ui.kTab==='einkauf'){
-    const list=shopList(ui.shopDays), open=list.filter(x=>!x.state), done=list.filter(x=>x.state);
+    const list=shopList(), open=list.filter(x=>!x.state), done=list.filter(x=>x.state);
     const by={}; open.forEach(x=>(by[x.aisle]=by[x.aisle]||[]).push(x));
     const order=[...AISLES.map(a=>a[0]),'Sonstiges'];
-    h+=`<div class="row wrap" style="gap:10px;margin-bottom:14px"><span class="muted" style="font-size:13.5px">Aus dem Essensplan für</span><div class="seg">${[3,7,14].map(n=>`<button data-sd="${n}" class="${ui.shopDays===n?'on':''}">${n} Tage</button>`).join('')}</div><div class="grow"></div>
+    h+=`<div class="row wrap" style="gap:10px;margin-bottom:14px"><span class="muted" style="font-size:13.5px">Alles aus dem Essensplan ab</span><input class="inp" type="date" id="shopFrom" value="${shopFrom()}" min="${today()}" style="width:auto;padding:8px 10px"><div class="seg">${[['Heute',today()],['Morgen',addDays(today(),1)]].map(([l,d])=>`<button data-sf="${d}" class="${shopFrom()===d?'on':''}">${l}</button>`).join('')}</div><div class="grow"></div>
       <button class="btn" id="shopShare">${I('out')}Teilen</button></div>
       <div class="shopgrid"><div class="card"><div class="add" style="margin:0 0 8px;padding:0"><input id="shopAdd" placeholder="+ Artikel ergänzen, z. B. 2 l Milch (Enter)"></div>
       ${open.length?order.filter(a=>by[a]).map(a=>`<div class="aisle">${aisleIcon(a)} ${a}</div>`+by[a].sort((x,y)=>x.name.localeCompare(y.name,'de')).map(shopRow).join('')).join(''):'<div class="empty" style="padding:14px 0">Alles erledigt – oder noch nichts geplant. Plane Gerichte im Essensplan oder ergänze Artikel oben.</div>'}</div>
@@ -1083,7 +1092,8 @@ function viewKueche(v){
   $('#newRec').onclick=()=>editRecipe(); $('#newRec2')?.addEventListener('click',()=>editRecipe());
   $$('[data-ms]',v).forEach(b=>b.onclick=()=>{ const [d,s]=b.dataset.ms.split('|'); planMeal(d,s); });
   $$('[data-prep]',v).forEach(b=>b.onclick=()=>{ const [w,n]=b.dataset.prep.split('|'); planPrep(w,+n); });
-  $$('[data-sd]',v).forEach(b=>b.onclick=()=>{ ui.shopDays=+b.dataset.sd; render(); });
+  $$('[data-sf]',v).forEach(b=>b.onclick=()=>setShopFrom(b.dataset.sf));
+  const sf=$('#shopFrom',v); if(sf) sf.onchange=()=>setShopFrom(sf.value);
   $$('[data-rec]',v).forEach(b=>b.onclick=()=>viewRecipe(recipeOf(b.dataset.rec)));
   const rq=$('#rq',v); if(rq){ rq.oninput=()=>{ ui.rq=rq.value; const p=rq.selectionStart; render(); const n=$('#rq'); n.focus(); n.setSelectionRange(p,p); }; }
   $('#fkImp')?.addEventListener('click',importFkRecipes);
@@ -1094,7 +1104,7 @@ function shopRow(x){ return `<div class="task shop ${x.state?'done':''}" data-sh
   <div class="tt"><b style="font-weight:650">${x.qty!=null?fmtQ(Math.ceil(x.qty*10)/10)+' ':''}${x.unit?esc(x.unit)+' ':''}</b>${esc(x.name)}${x.auto?`<div class="muted" style="font-size:11.5px">${esc(x.from.join(', '))}</div>`:''}</div>
   <button class="ibtn" data-sh="have" title="Habe ich daheim" style="font-size:15px">🏠</button>${x.auto?'':`<button class="ibtn" data-sh="del" title="Entfernen">${I('x')}</button>`}</div>`; }
 function bindShop(v){
-  const list=()=>shopList(ui.shopDays);
+  const list=()=>shopList();
   $$('[data-sh]',v).forEach(b=>b.onclick=()=>{ const it=list().find(x=>x.key===b.closest('[data-shop]').dataset.shop); if(!it) return;
     if(b.dataset.sh==='del'){ D.shopx=D.shopx.filter(x=>x.id!==it.key); save(); render(); return; } setShopState(it,b.dataset.sh); });
   const a=$('#shopAdd',v); if(a) a.onkeydown=e=>{ if(e.key==='Enter'&&a.value.trim()){ const p=parseIngLine(a.value)||{name:a.value.trim()}; D.shopx.push({id:uid(),name:p.name||a.value.trim(),qty:p.qty,unit:p.unit,state:'',u:Date.now()}); save(); render(); $('#shopAdd')?.focus(); } };
@@ -1739,6 +1749,7 @@ function sheet(title,html){ closeSheet(); const o=document.createElement('div');
   o.onclick=e=>{ if(e.target===o) closeSheet(); }; document.body.appendChild(o); $('#ovX').onclick=closeSheet; const f=$('input:not([type=hidden]):not([type=file])',o); if(f&&matchMedia('(pointer:fine)').matches) f.focus(); return o; }
 function closeSheet(){ $('#ov')?.remove(); }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
+const BUL='• '; function bulletize(t){ return t?t.split('\n').map(l=>l.trim()===''?l:/^[•\-*]\s?/.test(l)?BUL+l.replace(/^[•\-*]\s?/,''):BUL+l).join('\n'):''; }
 let toastT; function toast(m){ $('.toast')?.remove(); const t=document.createElement('div'); t.className='toast'; t.textContent=m; document.body.appendChild(t); clearTimeout(toastT); toastT=setTimeout(()=>t.remove(),2200); }
 
 /* ================= SYNC (GitHub, wie Formkurve) ================= */
